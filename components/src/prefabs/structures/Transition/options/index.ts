@@ -28,7 +28,7 @@ export const categories = [
   {
     label: 'Visibility',
     expanded: true,
-    members: ['visible', 'displayLogic'],
+    members: ['visible'],
   },
   {
     label: 'Show transition',
@@ -38,7 +38,6 @@ export const categories = [
       'showDirection',
       'showCollapsedSize',
       'showDuration',
-      'mountOnEnter',
     ],
   },
   {
@@ -50,7 +49,13 @@ export const categories = [
       'hideCollapsedSize',
       'hideDuration',
       'unmountOnExit',
+      'mountOnEnter',
     ],
+  },
+  {
+    label: 'Display logic',
+    expanded: true,
+    members: ['displayLogic'],
   },
   {
     label: 'Advanced Options',
