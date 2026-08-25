@@ -29,9 +29,11 @@
       collapse: Collapse,
     };
 
-    // TransitionIn/Out/Toggle can be called with a { type, duration } object
-    // (or a bare number as a duration shorthand) to override the configured
-    // transition for that one call. 'none' means "no transition".
+    // Betty Blocks interactions only support a single primitive argument
+    // (no objects), so type and duration can't travel together through one
+    // function. Each type gets its own "In" interaction instead, taking an
+    // optional numeric duration override; Out/Toggle stay type-agnostic and
+    // just act on whichever type is currently active.
     const [override, setOverride] = useState({});
     const activeType = override.type !== undefined ? override.type : transitionType;
     const activeDuration =
@@ -59,24 +61,33 @@
     const open = visible && logic;
 
     useEffect(() => {
-      const applyOverride = (params) => {
-        if (params && typeof params === 'object') {
-          setOverride((prev) => ({ ...prev, ...params }));
-        } else if (typeof params === 'number') {
-          setOverride((prev) => ({ ...prev, duration: params }));
-        }
+      const enterAs = (type) => (durationOverride) => {
+        setOverride((prev) => ({
+          ...prev,
+          type,
+          ...(typeof durationOverride === 'number'
+            ? { duration: durationOverride }
+            : {}),
+        }));
+        setVisible(true);
       };
 
-      B.defineFunction('TransitionIn', (params) => {
-        applyOverride(params);
-        setVisible(true);
-      });
-      B.defineFunction('TransitionOut', (params) => {
-        applyOverride(params);
+      B.defineFunction('FadeIn', enterAs('fade'));
+      B.defineFunction('GrowIn', enterAs('grow'));
+      B.defineFunction('SlideIn', enterAs('slide'));
+      B.defineFunction('ZoomIn', enterAs('zoom'));
+      B.defineFunction('CollapseIn', enterAs('collapse'));
+
+      B.defineFunction('TransitionOut', (durationOverride) => {
+        if (typeof durationOverride === 'number') {
+          setOverride((prev) => ({ ...prev, duration: durationOverride }));
+        }
         setVisible(false);
       });
-      B.defineFunction('ToggleTransition', (params) => {
-        applyOverride(params);
+      B.defineFunction('ToggleTransition', (durationOverride) => {
+        if (typeof durationOverride === 'number') {
+          setOverride((prev) => ({ ...prev, duration: durationOverride }));
+        }
         setVisible((prev) => !prev);
       });
 
