@@ -17,7 +17,7 @@
       hideDirection,
       hideCollapsedSize,
       hideDuration,
-      unmountOnExit,
+      hiddenBehavior,
       mountOnEnter,
       dataComponentAttribute,
     } = options;
@@ -50,10 +50,17 @@
     };
     const isAnimated = (phase) => Boolean(phase.type) && phase.type !== 'none';
 
+    // "Collapse space" keeps the element mounted but removes it from layout
+    // (display: none) once fully hidden, rather than reserving its box
+    // (reserve-space) or removing it from the DOM entirely (remove-from-dom,
+    // via react-transition-group's own unmountOnExit).
+    const isCollapseMode = hiddenBehavior === 'collapse-space';
+
     const [phase, setPhase] = useState(showPhase);
     const [visible, setVisible] = useState(
       initVisible && isAnimated(showPhase) ? false : initVisible,
     );
+    const [collapsed, setCollapsed] = useState(isCollapseMode && !initVisible);
     const open = visible && logic;
 
     const TransitionComponent = isAnimated(phase)
@@ -85,6 +92,12 @@
       // and no animation plays.
       const runPhase = (nextPhase, nextVisible) => {
         setPhase(nextPhase);
+        if (nextVisible) {
+          // Back in layout right away so there's a box to animate into;
+          // collapsing back out (if configured) happens after the hide
+          // animation finishes, in handleExited below.
+          setCollapsed(false);
+        }
         if (!isAnimated(nextPhase)) {
           setVisible(nextVisible);
           return;
@@ -118,7 +131,12 @@
     }, []);
 
     const handleEntered = () => B.triggerEvent('OnEntered');
-    const handleExited = () => B.triggerEvent('OnExited');
+    const handleExited = () => {
+      if (isCollapseMode) {
+        setCollapsed(true);
+      }
+      B.triggerEvent('OnExited');
+    };
 
     const content = (
       <div
@@ -142,11 +160,11 @@
       return open ? content : null;
     }
 
-    return (
+    const transitionElement = (
       <TransitionComponent
         in={open}
         timeout={phase.duration || undefined}
-        unmountOnExit={unmountOnExit}
+        unmountOnExit={hiddenBehavior === 'remove-from-dom'}
         mountOnEnter={mountOnEnter}
         onEntered={handleEntered}
         onExited={handleExited}
@@ -154,6 +172,16 @@
       >
         {content}
       </TransitionComponent>
+    );
+
+    if (!isCollapseMode) {
+      return transitionElement;
+    }
+
+    return (
+      <div style={collapsed ? { display: 'none' } : undefined}>
+        {transitionElement}
+      </div>
     );
   })(),
   styles: () => () => ({

@@ -48,7 +48,7 @@ export const categories = [
       'hideDirection',
       'hideCollapsedSize',
       'hideDuration',
-      'unmountOnExit',
+      'hiddenBehavior',
       'mountOnEnter',
     ],
   },
@@ -120,16 +120,28 @@ export const transitionOptions = {
   hideDuration: number('Hide duration (ms)', {
     value: 300,
   }),
+  hiddenBehavior: dropdown(
+    'Hidden behavior',
+    [
+      ['Reserve space', 'reserve-space'],
+      ['Collapse space', 'collapse-space'],
+      ['Remove from DOM', 'remove-from-dom'],
+    ],
+    {
+      value: 'remove-from-dom',
+      configuration: {
+        dataType: 'string',
+      },
+    },
+  ),
   mountOnEnter: toggle('Mount on first show', {
     value: false,
     configuration: {
-      // Only meaningful when hidden content stays mounted (reserving space)
-      // between shows; if it unmounts on hide anyway, this has no effect.
-      condition: showIf('unmountOnExit', 'EQ', false),
+      // Only meaningful when hidden content stays mounted and reserves
+      // space between shows; the other two behaviors already avoid taking
+      // space before the first show too, so this wouldn't change anything.
+      condition: showIf('hiddenBehavior', 'EQ', 'reserve-space'),
     },
-  }),
-  unmountOnExit: toggle('Unmount when hidden', {
-    value: true,
   }),
   ...advanced('Transition'),
 };
