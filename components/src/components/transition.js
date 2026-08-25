@@ -9,10 +9,14 @@
     const {
       visible: initVisible,
       displayLogic,
-      transitionType,
-      direction,
-      collapsedSize,
-      duration,
+      showTransitionType,
+      showDirection,
+      showCollapsedSize,
+      showDuration,
+      hideTransitionType,
+      hideDirection,
+      hideCollapsedSize,
+      hideDuration,
       unmountOnExit,
       mountOnEnter,
       dataComponentAttribute,
@@ -29,112 +33,86 @@
       collapse: Collapse,
     };
 
-    // Betty Blocks interactions only support a single primitive argument
-    // (no objects), so type and duration can't travel together through one
-    // function. Each type gets its own "In" interaction instead, taking an
-    // optional numeric duration override; Out/Toggle stay type-agnostic and
-    // just act on whichever type is currently active.
-    const [override, setOverride] = useState({});
-    const activeType = override.type !== undefined ? override.type : transitionType;
-    const activeDuration =
-      override.duration !== undefined ? override.duration : duration;
-    const hasTransition = Boolean(activeType) && activeType !== 'none';
+    // Show and hide are configured (type + duration) independently, so e.g.
+    // "fade in" / "slide out" is a single component. `phase` tracks whichever
+    // of the two is currently in effect.
+    const showPhase = {
+      type: showTransitionType,
+      duration: showDuration,
+      direction: showDirection,
+      collapsedSize: showCollapsedSize,
+    };
+    const hidePhase = {
+      type: hideTransitionType,
+      duration: hideDuration,
+      direction: hideDirection,
+      collapsedSize: hideCollapsedSize,
+    };
+    const isAnimated = (phase) => Boolean(phase.type) && phase.type !== 'none';
 
-    const TransitionComponent = hasTransition
-      ? transitionComponents[activeType] || Fade
-      : null;
-
-    const typeProps = {};
-    if (activeType === 'slide') {
-      typeProps.direction = direction;
-    }
-    if (activeType === 'collapse') {
-      typeProps.collapsedSize = collapsedSize;
-    }
-
-    // A transition type is always played on render; leaving the type set to
-    // "None" is the only way to skip the enter animation entirely.
-    const hasConfiguredTransition = Boolean(transitionType) && transitionType !== 'none';
+    const [phase, setPhase] = useState(showPhase);
     const [visible, setVisible] = useState(
-      hasConfiguredTransition ? false : initVisible,
+      isAnimated(showPhase) ? false : initVisible,
     );
     const open = visible && logic;
 
+    const TransitionComponent = isAnimated(phase)
+      ? transitionComponents[phase.type] || Fade
+      : null;
+
+    const typeProps = {};
+    if (phase.type === 'slide') {
+      typeProps.direction = phase.direction;
+    }
+    if (phase.type === 'collapse') {
+      typeProps.collapsedSize = phase.collapsedSize;
+    }
+
+    // Tracks the latest `visible` value for ShowHide, which is registered
+    // once (empty-deps effect below) and would otherwise close over a stale
+    // value.
+    const visibleRef = useRef(visible);
     useEffect(() => {
-      const enterAs = (type) => (durationOverride) => {
-        setOverride((prev) => ({
-          ...prev,
-          type,
-          ...(typeof durationOverride === 'number'
-            ? { duration: durationOverride }
-            : {}),
-        }));
-        setVisible(true);
+      visibleRef.current = visible;
+    }, [visible]);
+
+    useEffect(() => {
+      let mounted = true;
+      let pendingId = 0;
+
+      // Switching phase (type) needs to settle for a tick before flipping
+      // visibility, otherwise the new type mounts already at its end state
+      // and no animation plays.
+      const runPhase = (nextPhase, nextVisible) => {
+        setPhase(nextPhase);
+        if (!isAnimated(nextPhase)) {
+          setVisible(nextVisible);
+          return;
+        }
+        pendingId += 1;
+        const id = pendingId;
+        setTimeout(() => {
+          if (mounted && id === pendingId) {
+            setVisible(nextVisible);
+          }
+        }, 50);
       };
 
-      /**
-       * @name FadeIn
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('FadeIn', enterAs('fade'));
-      /**
-       * @name GrowIn
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('GrowIn', enterAs('grow'));
-      /**
-       * @name SlideIn
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('SlideIn', enterAs('slide'));
-      /**
-       * @name ZoomIn
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('ZoomIn', enterAs('zoom'));
-      /**
-       * @name CollapseIn
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('CollapseIn', enterAs('collapse'));
-
-      /**
-       * @name TransitionOut
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('TransitionOut', (durationOverride) => {
-        if (typeof durationOverride === 'number') {
-          setOverride((prev) => ({ ...prev, duration: durationOverride }));
-        }
-        setVisible(false);
-      });
-      /**
-       * @name ToggleTransition
-       * @param {Number} duration
-       * @returns {Void}
-       */
-      B.defineFunction('ToggleTransition', (durationOverride) => {
-        if (typeof durationOverride === 'number') {
-          setOverride((prev) => ({ ...prev, duration: durationOverride }));
-        }
-        setVisible((prev) => !prev);
+      B.defineFunction('Show', () => runPhase(showPhase, true));
+      B.defineFunction('Hide', () => runPhase(hidePhase, false));
+      B.defineFunction('ShowHide', () => {
+        const next = !visibleRef.current;
+        runPhase(next ? showPhase : hidePhase, next);
       });
 
       B.triggerEvent('OnRender');
-      if (hasConfiguredTransition) {
-        // A macrotask delay (rather than requestAnimationFrame) guarantees the
-        // hidden state is actually painted before flipping to visible, even
-        // when the initial render is produced by SSR/hydration.
-        const timer = setTimeout(() => setVisible(true), 50);
-        return () => clearTimeout(timer);
+      if (isAnimated(showPhase)) {
+        runPhase(showPhase, true);
       }
-      return undefined;
+
+      return () => {
+        mounted = false;
+      };
     }, []);
 
     const handleEntered = () => B.triggerEvent('OnEntered');
@@ -165,7 +143,7 @@
     return (
       <TransitionComponent
         in={open}
-        timeout={activeDuration || undefined}
+        timeout={phase.duration || undefined}
         unmountOnExit={unmountOnExit}
         mountOnEnter={mountOnEnter}
         onEntered={handleEntered}

@@ -8,6 +8,22 @@ import {
 } from '@betty-blocks/component-sdk';
 import { advanced } from '../../advanced';
 
+const transitionTypeChoices: [string, string][] = [
+  ['None', 'none'],
+  ['Fade', 'fade'],
+  ['Grow', 'grow'],
+  ['Slide', 'slide'],
+  ['Zoom', 'zoom'],
+  ['Collapse', 'collapse'],
+];
+
+const directionChoices: [string, string][] = [
+  ['Up', 'up'],
+  ['Down', 'down'],
+  ['Left', 'left'],
+  ['Right', 'right'],
+];
+
 export const categories = [
   {
     label: 'Visibility',
@@ -15,14 +31,24 @@ export const categories = [
     members: ['visible', 'displayLogic'],
   },
   {
-    label: 'Transition',
+    label: 'Show transition',
     expanded: true,
     members: [
-      'transitionType',
-      'direction',
-      'collapsedSize',
-      'duration',
+      'showTransitionType',
+      'showDirection',
+      'showCollapsedSize',
+      'showDuration',
       'mountOnEnter',
+    ],
+  },
+  {
+    label: 'Hide transition',
+    expanded: true,
+    members: [
+      'hideTransitionType',
+      'hideDirection',
+      'hideCollapsedSize',
+      'hideDuration',
       'unmountOnExit',
     ],
   },
@@ -43,47 +69,50 @@ export const transitionOptions = {
   displayLogic: displayLogic('Display logic', {
     value: {},
   }),
-  transitionType: dropdown(
-    'Transition type',
-    [
-      ['None', 'none'],
-      ['Fade', 'fade'],
-      ['Grow', 'grow'],
-      ['Slide', 'slide'],
-      ['Zoom', 'zoom'],
-      ['Collapse', 'collapse'],
-    ],
-    {
-      value: 'fade',
-      configuration: {
-        dataType: 'string',
-      },
+  showTransitionType: dropdown('Show transition', transitionTypeChoices, {
+    value: 'fade',
+    configuration: {
+      dataType: 'string',
     },
-  ),
-  direction: dropdown(
-    'Direction',
-    [
-      ['Up', 'up'],
-      ['Down', 'down'],
-      ['Left', 'left'],
-      ['Right', 'right'],
-    ],
-    {
-      value: 'up',
-      configuration: {
-        dataType: 'string',
-        condition: showIf('transitionType', 'EQ', 'slide'),
-      },
+  }),
+  showDirection: dropdown('Show direction', directionChoices, {
+    value: 'up',
+    configuration: {
+      dataType: 'string',
+      condition: showIf('showTransitionType', 'EQ', 'slide'),
     },
-  ),
-  collapsedSize: size('Collapsed size', {
+  }),
+  showCollapsedSize: size('Show collapsed size', {
     value: '0px',
     configuration: {
       as: 'UNIT',
-      condition: showIf('transitionType', 'EQ', 'collapse'),
+      condition: showIf('showTransitionType', 'EQ', 'collapse'),
     },
   }),
-  duration: number('Duration (ms)', {
+  showDuration: number('Show duration (ms)', {
+    value: 300,
+  }),
+  hideTransitionType: dropdown('Hide transition', transitionTypeChoices, {
+    value: 'fade',
+    configuration: {
+      dataType: 'string',
+    },
+  }),
+  hideDirection: dropdown('Hide direction', directionChoices, {
+    value: 'up',
+    configuration: {
+      dataType: 'string',
+      condition: showIf('hideTransitionType', 'EQ', 'slide'),
+    },
+  }),
+  hideCollapsedSize: size('Hide collapsed size', {
+    value: '0px',
+    configuration: {
+      as: 'UNIT',
+      condition: showIf('hideTransitionType', 'EQ', 'collapse'),
+    },
+  }),
+  hideDuration: number('Hide duration (ms)', {
     value: 300,
   }),
   mountOnEnter: toggle('Mount on first show', {
