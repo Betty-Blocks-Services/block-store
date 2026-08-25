@@ -52,7 +52,7 @@
 
     const [phase, setPhase] = useState(showPhase);
     const [visible, setVisible] = useState(
-      isAnimated(showPhase) ? false : initVisible,
+      initVisible && isAnimated(showPhase) ? false : initVisible,
     );
     const open = visible && logic;
 
@@ -100,13 +100,15 @@
 
       B.defineFunction('Show', () => runPhase(showPhase, true));
       B.defineFunction('Hide', () => runPhase(hidePhase, false));
-      B.defineFunction('ShowHide', () => {
+      B.defineFunction('Show/Hide', () => {
         const next = !visibleRef.current;
         runPhase(next ? showPhase : hidePhase, next);
       });
 
       B.triggerEvent('OnRender');
-      if (isAnimated(showPhase)) {
+      // Only auto-play the entrance transition when the component is meant
+      // to start visible; "Initial visibility" off means stay hidden.
+      if (initVisible && isAnimated(showPhase)) {
         runPhase(showPhase, true);
       }
 
