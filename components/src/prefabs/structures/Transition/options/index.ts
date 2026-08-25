@@ -119,7 +119,7 @@ export const transitionOptions = {
     value: false,
   }),
   unmountOnExit: toggle('Unmount when hidden', {
-    value: false,
+    value: true,
   }),
   ...advanced('Transition'),
 };
