@@ -12,7 +12,6 @@
       transitionType,
       direction,
       collapsedSize,
-      transitionInOnRender,
       duration,
       unmountOnExit,
       mountOnEnter,
@@ -29,28 +28,60 @@
       zoom: Zoom,
       collapse: Collapse,
     };
-    const TransitionComponent = transitionComponents[transitionType] || Fade;
+
+    // TransitionIn/Out/Toggle can be called with a { type, duration } object
+    // (or a bare number as a duration shorthand) to override the configured
+    // transition for that one call. 'none' means "no transition".
+    const [override, setOverride] = useState({});
+    const activeType = override.type !== undefined ? override.type : transitionType;
+    const activeDuration =
+      override.duration !== undefined ? override.duration : duration;
+    const hasTransition = Boolean(activeType) && activeType !== 'none';
+
+    const TransitionComponent = hasTransition
+      ? transitionComponents[activeType] || Fade
+      : null;
 
     const typeProps = {};
-    if (transitionType === 'slide') {
+    if (activeType === 'slide') {
       typeProps.direction = direction;
     }
-    if (transitionType === 'collapse') {
+    if (activeType === 'collapse') {
       typeProps.collapsedSize = collapsedSize;
     }
 
+    // A transition type is always played on render; leaving the type set to
+    // "None" is the only way to skip the enter animation entirely.
+    const hasConfiguredTransition = Boolean(transitionType) && transitionType !== 'none';
     const [visible, setVisible] = useState(
-      transitionInOnRender ? false : initVisible,
+      hasConfiguredTransition ? false : initVisible,
     );
     const open = visible && logic;
 
     useEffect(() => {
-      B.defineFunction('TransitionIn', () => setVisible(true));
-      B.defineFunction('TransitionOut', () => setVisible(false));
-      B.defineFunction('ToggleTransition', () => setVisible((prev) => !prev));
+      const applyOverride = (params) => {
+        if (params && typeof params === 'object') {
+          setOverride((prev) => ({ ...prev, ...params }));
+        } else if (typeof params === 'number') {
+          setOverride((prev) => ({ ...prev, duration: params }));
+        }
+      };
+
+      B.defineFunction('TransitionIn', (params) => {
+        applyOverride(params);
+        setVisible(true);
+      });
+      B.defineFunction('TransitionOut', (params) => {
+        applyOverride(params);
+        setVisible(false);
+      });
+      B.defineFunction('ToggleTransition', (params) => {
+        applyOverride(params);
+        setVisible((prev) => !prev);
+      });
 
       B.triggerEvent('OnRender');
-      if (transitionInOnRender) {
+      if (hasConfiguredTransition) {
         // A macrotask delay (rather than requestAnimationFrame) guarantees the
         // hidden state is actually painted before flipping to visible, even
         // when the initial render is produced by SSR/hydration.
@@ -81,10 +112,14 @@
       return content;
     }
 
+    if (!TransitionComponent) {
+      return open ? content : null;
+    }
+
     return (
       <TransitionComponent
         in={open}
-        timeout={duration || undefined}
+        timeout={activeDuration || undefined}
         unmountOnExit={unmountOnExit}
         mountOnEnter={mountOnEnter}
         onEntered={handleEntered}

@@ -21,7 +21,6 @@ export const categories = [
       'transitionType',
       'direction',
       'collapsedSize',
-      'transitionInOnRender',
       'duration',
       'mountOnEnter',
       'unmountOnExit',
@@ -47,6 +46,7 @@ export const transitionOptions = {
   transitionType: dropdown(
     'Transition type',
     [
+      ['None', 'none'],
       ['Fade', 'fade'],
       ['Grow', 'grow'],
       ['Slide', 'slide'],
@@ -82,9 +82,6 @@ export const transitionOptions = {
       as: 'UNIT',
       condition: showIf('transitionType', 'EQ', 'collapse'),
     },
-  }),
-  transitionInOnRender: toggle('Transition in on render', {
-    value: false,
   }),
   duration: number('Duration (ms)', {
     value: 300,
