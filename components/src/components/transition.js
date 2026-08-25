@@ -72,18 +72,53 @@
         setVisible(true);
       };
 
+      /**
+       * @name FadeIn
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('FadeIn', enterAs('fade'));
+      /**
+       * @name GrowIn
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('GrowIn', enterAs('grow'));
+      /**
+       * @name SlideIn
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('SlideIn', enterAs('slide'));
+      /**
+       * @name ZoomIn
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('ZoomIn', enterAs('zoom'));
+      /**
+       * @name CollapseIn
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('CollapseIn', enterAs('collapse'));
 
+      /**
+       * @name TransitionOut
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('TransitionOut', (durationOverride) => {
         if (typeof durationOverride === 'number') {
           setOverride((prev) => ({ ...prev, duration: durationOverride }));
         }
         setVisible(false);
       });
+      /**
+       * @name ToggleTransition
+       * @param {Number} duration
+       * @returns {Void}
+       */
       B.defineFunction('ToggleTransition', (durationOverride) => {
         if (typeof durationOverride === 'number') {
           setOverride((prev) => ({ ...prev, duration: durationOverride }));
