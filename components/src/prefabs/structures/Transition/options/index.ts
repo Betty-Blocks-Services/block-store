@@ -49,7 +49,7 @@ export const categories = [
       'hideCollapsedSize',
       'hideDuration',
       'hiddenBehavior',
-      'mountOnEnter',
+      'reserveSpaceBeforeFirstShow',
     ],
   },
   {
@@ -134,8 +134,8 @@ export const transitionOptions = {
       },
     },
   ),
-  mountOnEnter: toggle('Mount on first show', {
-    value: false,
+  reserveSpaceBeforeFirstShow: toggle('Reserve space before first show', {
+    value: true,
     configuration: {
       // Only meaningful when hidden content stays mounted and reserves
       // space between shows; the other two behaviors already avoid taking

@@ -18,7 +18,7 @@
       hideCollapsedSize,
       hideDuration,
       hiddenBehavior,
-      mountOnEnter,
+      reserveSpaceBeforeFirstShow,
       dataComponentAttribute,
     } = options;
     const isDev = env === 'dev';
@@ -165,7 +165,7 @@
         in={open}
         timeout={phase.duration || undefined}
         unmountOnExit={hiddenBehavior === 'remove-from-dom'}
-        mountOnEnter={mountOnEnter}
+        mountOnEnter={!reserveSpaceBeforeFirstShow}
         onEntered={handleEntered}
         onExited={handleExited}
         {...typeProps}
