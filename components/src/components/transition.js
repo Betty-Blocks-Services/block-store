@@ -4,11 +4,10 @@
   allowedTypes: ['BODY_COMPONENT', 'CONTAINER_COMPONENT', 'CONTENT_COMPONENT'],
   orientation: 'HORIZONTAL',
   jsx: (() => {
-    const { env, useText, useLogic } = B;
+    const { env, useText } = B;
     const { Fade, Grow, Slide, Zoom, Collapse } = window.MaterialUI.Core;
     const {
       visible: initVisible,
-      displayLogic,
       showTransitionType,
       showDirection,
       showCollapsedSize,
@@ -23,7 +22,6 @@
     } = options;
     const isDev = env === 'dev';
     const isEmpty = isDev && children.length === 0;
-    const logic = useLogic(displayLogic);
 
     const transitionComponents = {
       fade: Fade,
@@ -61,7 +59,7 @@
       initVisible && isAnimated(showPhase) ? false : initVisible,
     );
     const [collapsed, setCollapsed] = useState(isCollapseMode && !initVisible);
-    const open = visible && logic;
+    const open = visible;
 
     const TransitionComponent = isAnimated(phase)
       ? transitionComponents[phase.type] || Fade

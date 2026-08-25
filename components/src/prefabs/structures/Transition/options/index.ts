@@ -1,5 +1,4 @@
 import {
-  displayLogic,
   dropdown,
   number,
   showIf,
@@ -53,11 +52,6 @@ export const categories = [
     ],
   },
   {
-    label: 'Display logic',
-    expanded: true,
-    members: ['displayLogic'],
-  },
-  {
     label: 'Advanced Options',
     expanded: false,
     members: ['dataComponentAttribute'],
@@ -70,9 +64,6 @@ export const transitionOptions = {
     configuration: {
       as: 'VISIBILITY',
     },
-  }),
-  displayLogic: displayLogic('Display logic', {
-    value: {},
   }),
   showTransitionType: dropdown('Show transition', transitionTypeChoices, {
     value: 'fade',
