@@ -117,6 +117,11 @@ export const transitionOptions = {
   }),
   mountOnEnter: toggle('Mount on first show', {
     value: false,
+    configuration: {
+      // Only meaningful when hidden content stays mounted (reserving space)
+      // between shows; if it unmounts on hide anyway, this has no effect.
+      condition: showIf('unmountOnExit', 'EQ', false),
+    },
   }),
   unmountOnExit: toggle('Unmount when hidden', {
     value: true,
