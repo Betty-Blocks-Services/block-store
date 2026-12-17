@@ -1,0 +1,411 @@
+<widget_library>
+  <common_props>
+    <parent>children: ReactNode</parent>
+    <url_props>href: string, homeUrl?: string, actionUrl?: string</url_props>
+    <user_props>userName: string, userEmail?: string, userAvatarUrl?: string</user_props>
+    <image_props>logoUrl: string, logoAlt?: string, avatarUrl?: string</image_props>
+  </common_props>
+
+  <page_layouts>
+    <component>
+      <name>HolyGrailPageLayout</name>
+      <desc>Classic Holy Grail layout with header, footer, left sidebar, right sidebar, and main
+        content area. Includes options to cut header/footer width to exclude sidebars.</desc>
+      <extends>parent</extends>
+      <props>
+        header: ReactNode (null) - Header content
+        leftSidebar: ReactNode (null) - Left sidebar content
+        rightSidebar: ReactNode (null) - Right sidebar content
+        footer: ReactNode (null) - Footer content
+        headerSticky: boolean (false) - Whether the header is sticky when scrolling
+        leftWidth: string (0) - Width of the left sidebar (required when having a left sidebar)
+        rightWidth: string (0) - Width of the right sidebar (required when having a right sidebar)
+        leftFullHeight: boolean (false) - Whether the left sidebar is full height
+        rightFullHeight: boolean (false) - Whether the right sidebar is full height
+      </props>
+      <use>Dashboard layouts, admin panels, content management systems requiring multiple navigation
+        areas</use>
+    </component>
+  </page_layouts>
+
+  <breadcrumbs>
+    <component>
+      <name>ChevronBreadcrumbs</name>
+      <desc>Simple breadcrumb navigation with chevron separators and home icon</desc>
+      <props>
+        homeUrl: string - URL for the home link
+        homeLabel: string (Home) - Screen reader label for home icon
+        items: JSON - Breadcrumb items format: {label: string, url: string, current?: boolean}
+      </props>
+      <use>Navigation hierarchy and current page location</use>
+    </component>
+  </breadcrumbs>
+
+  <navigation_bars>
+    <component>
+      <name>QuickActionNavbar</name>
+      <desc>Responsive navigation bar with logo, menu items, quick action button, notifications, and
+        user profile dropdown</desc>
+      <extends>user_props, image_props</extends>
+      <props>
+        quickActionText: string - Text displayed on the quick action button
+        menuItems: JSON - Main navigation menu items format: {label: string, href: string, isActive:
+        boolean}
+        userMenuItems: JSON - User dropdown menu items format: {label: string, href: string}
+      </props>
+      <use>Main navigation for applications requiring prominent call-to-action functionality for a
+        logged in user</use>
+    </component>
+
+    <component>
+      <name>FlyoutMenuNavbar</name>
+      <desc>Navigation bar with full width flyout menu containing feature cards and action links</desc>
+      <props>
+        logoText: string - Screen reader text for the logo
+        logoSrc: string - URL for the logo image
+        dropdownTitle: string - Title text for the dropdown menu
+        loginText: string - Text for the login link
+        navLinks: JSON - Navigation links format: array of strings
+        features: JSON - Feature cards in flyout menu format: array with title, description,
+        iconPath properties
+        quickLinks: JSON - Quick action links in flyout footer format: array with title, iconPath
+        properties
+      </props>
+      <use>Main site navigation with detailed feature showcases in dropdown menus</use>
+    </component>
+  </navigation_bars>
+
+  <sidebar_navigation>
+    <component>
+      <name>QuickLinksSidebarMenu</name>
+      <desc>Sidebar with logo, main navigation items, quick links section, and bottom content area</desc>
+      <extends>image_props</extends>
+      <props>
+        quickLinksTitle: string - Title text for the quick links section
+        profileHref: string - URL for the profile link
+        profileImageUrl: string - URL of the user profile image
+        profileName: string - Display name of the user
+        menuItems: JSON - Main menu format: {href: string, label: string, iconPath: string, active:
+        boolean, badge?: string}
+        quickLinks: JSON - Quick links format: {href: string, name: string, initial: string}
+      </props>
+      <use>Primary navigation for dashboard layouts and admin interfaces</use>
+    </component>
+  </sidebar_navigation>
+
+  <hero_sections>
+    <component>
+      <name>CenteredLandingHero</name>
+      <desc>Full-page hero section with centered content, call-to-action, and decorative background
+        elements. Important: Navbar also included</desc>
+      <props>
+        announcementText: string - Text for the announcement banner
+        title: string - Main hero title text
+        description: string - Hero description text
+        primaryButtonText: string - Text for the primary call-to-action button
+        secondaryButtonText: string - Text for the secondary action link
+      </props>
+      <use>Landing page hero to introduce a product or service with call-to-action buttons</use>
+    </component>
+  </hero_sections>
+
+  <page_headings>
+    <component>
+      <name>MetaActionsPageHeading</name>
+      <desc>Page header with breadcrumb navigation, title, metadata items with icons, and action
+        buttons</desc>
+      <props>
+        title: string - The main heading text
+        breadcrumbs: JSON - Navigation breadcrumb items format: {text: string, href: string}
+        metadata: JSON - Metadata items with icons format: {text: string, iconPath: string,
+        iconFillRule?: string, iconClipRule?: string, iconSecondPath?: string}
+        actions: JSON - Action buttons format: {text: string, variant: 'primary'|'secondary',
+        hideOnSmall?: boolean, iconPath: string, iconFillRule?: string, iconClipRule?: string}
+        mobileDropdown: JSON - Mobile dropdown menu configuration format: {buttonText: string,
+        items: {text: string, href: string}}
+      </props>
+      <use>Page headers with navigation context, metadata information, and available actions</use>
+    </component>
+
+    <component>
+      <name>HeaderStatsCard</name>
+      <desc>Card with avatar and stats displaying user information with optional statistical data</desc>
+      <extends>user_props, url_props</extends>
+      <props>
+        title: string - Screen reader title for overview section
+        avatarUrl: string - URL for the user avatar image
+        welcomeText: string - Welcome message text
+        userRole: string - Role or title of the user
+        actionText: string - Text displayed on the action button
+        stats: JSON - Statistical data format: {value: string, label: string}
+      </props>
+      <use>Dashboard headers, user overviews, profile summaries</use>
+    </component>
+  </page_headings>
+
+  <feed_lists>
+    <component>
+      <name>CommentedTimelineFeedList</name>
+      <desc>Timeline feed with comments functionality showing activity items with timestamps and
+        comment form</desc>
+      <extends>parent</extends>
+      <props>
+        activities: JSON - Timeline data format: {type: 'action'|'comment'|'completion', author:
+        string, content: string, datetime: string, time: string, avatar?: string}
+        currentUserAvatar: string - Avatar URL for the current user posting comments
+        commentPlaceholder: string (Add your comment...) - Placeholder text for the comment textarea
+        selectedMood: object - Currently selected mood format: {label: string, color: string,
+        iconPath: string}
+        moodOptions: JSON - Available mood options format: {label: string, color: string, iconPath?:
+        string}
+        submitButtonText: string (Comment) - Text for the submit button
+      </props>
+      <use>Activity history, project updates, chronological events with user interactions</use>
+    </component>
+  </feed_lists>
+
+  <containers>
+    <component>
+      <name>ResponsiveContainer</name>
+      <desc>Full-width on mobile, constrained with padded content above small breakpoint</desc>
+      <extends>parent</extends>
+      <props>
+        maxWidth: string (80rem) - Maximum width of the container
+        paddingSm: string (1.5rem) - Horizontal padding on small screens and above
+        paddingLg: string (2rem) - Horizontal padding on large screens and above
+      </props>
+      <use>Content wrapper needing responsive padding and max-width constraints</use>
+    </component>
+
+    <component>
+      <name>Division</name>
+      <desc>Representation of the div element</desc>
+      <extends>parent</extends>
+      <props>
+        style: JSON - Optional styling for div element
+      </props>
+      <use>Last resort generic container</use>
+    </component>
+  </containers>
+
+  <content>
+    <component>
+      <name>Typography</name>
+      <desc>Flexible typography component supporting various text styles and semantic HTML elements
+        with consistent spacing</desc>
+      <extends>parent</extends>
+      <props>
+        content: string - Text content to render
+        variant: string (p) - HTML element type (h1, h2, h3, h4, h5, h6, p, span, small, div, etc.)
+        weight: string (normal) - Font weight override (light, normal, medium, semibold, bold,
+        extrabold)
+        color: string (inherit) - Text color (CSS color value or inherit)
+        align: string (left) - Text alignment (left, center, right, justify)
+        transform: string (none) - Text transform (none, uppercase, lowercase, capitalize)
+        fontFamily: string (inherit) - Font family (CSS font-family value)
+        letterSpacing: string (normal) - Letter spacing (CSS letter-spacing value)
+        display: string (block) - CSS display property
+        truncate: boolean (false) - Truncate text with ellipsis
+        bold: boolean (false) - Apply bold font weight
+        italic: boolean (false) - Apply italic font style
+        underline: boolean (false) - Apply underline text decoration
+        gutterBottom: boolean (false) - Add bottom margin spacing
+      </props>
+      <use>Displaying text content with proper typography hierarchy from headings to body text</use>
+    </component>
+
+    <component>
+      <name>Link</name>
+      <desc>Representation of the a element</desc>
+      <props>
+        content: string - Text content to render
+        href: string (#) - The destination of the link
+        style: JSON - Optional styling for the a element
+      </props>
+      <use>Navigation between pages, sections, or external resources with consistent styling and
+        accessibility</use>
+    </component>
+  </content>
+
+  <stats>
+    <component>
+      <name>TrendingStats</name>
+      <desc>Responsive grid displaying statistics with optional trending indicators</desc>
+      <extends>parent</extends>
+      <props>
+        statsItems: dropzone - Container for statistics items
+      </props>
+      <use>Key metrics, financial data, performance indicators with trend analysis</use>
+    </component>
+
+    <component>
+      <name>SimpleCardStats</name>
+      <desc>Simple statistics display in card format with title and metrics grid</desc>
+      <props>
+        title: string - Main title displayed above the stats
+        stats: JSON - Array of statistics to display format: array of objects with 'label' and
+        'value' properties
+      </props>
+      <use>Key metrics and statistics in organized card layout</use>
+    </component>
+  </stats>
+
+  <tables>
+    <component>
+      <name>DetailedDataTable</name>
+      <desc>Data table with optional avatars, multi-line content, status badges, and action buttons</desc>
+      <props>
+        title: string - Main heading text
+        description: string - Descriptive text below the title
+        actionButtonText: string - Text for the primary action button
+        columns: JSON - Table column definitions format: {label: string}
+        rows: JSON - Table row data with various cell content types format: {cells: {primary?:
+        string, secondary?: string, avatar?: string, text?: string, badge?: boolean, multiLine?:
+        boolean, href?: string}}
+      </props>
+      <use>Detailed records with primary/secondary information, status indicators, row actions</use>
+    </component>
+
+    <component>
+      <name>CardTableLayout</name>
+      <desc>Data table layout with header section, action button, and tabular content displayed
+        within a card container</desc>
+      <props>
+        title: string - Main heading text
+        description: string - Descriptive text below the title
+        actionLabel: string - Text for the primary action button
+        columns: JSON - Table column definitions format: array of objects with 'key' and 'label'
+        properties
+        rows: JSON - Table row data format: array of objects with properties matching column keys
+      </props>
+      <use>Structured data with header information and primary action</use>
+    </component>
+  </tables>
+
+  <cards>
+    <component>
+      <name>ThreeSectionCard</name>
+      <desc>Card with optional header, main content, and footer sections</desc>
+      <extends>parent</extends>
+      <props>
+        header: ReactNode - Optional header content
+        footer: ReactNode - Optional footer content
+      </props>
+      <use>Structured content with distinct header, body, and footer areas</use>
+    </component>
+  </cards>
+
+  <stacked_lists>
+    <component>
+      <name>LinkableItemStackedList</name>
+      <desc>Vertical list of items with clickable links, optional avatars, and optional status
+        information</desc>
+      <props>
+        items: JSON - Items format: {primaryText: string, primaryLink: string, secondaryText?:
+        string, secondaryLink?: string, avatar?: string, stats?: {title: string, subtitle?: string,
+        lastSeen?: boolean, time?: string, dateTime?: string, status?: string}}
+        showAvatars: boolean (true) - Whether to display avatar images
+        showStats: boolean (true) - Whether to display stats information on the right side
+      </props>
+      <use>Collection of linkable items such as contacts, team members, products, or resources</use>
+    </component>
+
+    <component>
+      <name>ActionableItemsList</name>
+      <desc>Vertical list of items with avatars, inline links, optional stats, dropdown action menus</desc>
+      <props>
+        items: JSON - Items format: {avatar?: string, primaryText: string, primaryLink: string,
+        secondaryText?: string, secondaryLink?: string, stats?: {title: string, detail?: string,
+        status?: string}, actions: {label: string, href: string}}
+      </props>
+      <use>Entity lists with quick access to actions and detailed information</use>
+    </component>
+  </stacked_lists>
+
+  <grid_lists>
+    <component>
+      <name>IconCardGrid</name>
+      <desc>Responsive grid layout displaying cards with colored icon badges, titles, and optional
+        statistics</desc>
+      <props>
+        title: string - The section title displayed above the grid
+        items: JSON - Card items format: {badgeText: string, badgeColor: string, title: string,
+        href: string, stats?: string}
+      </props>
+      <use>Collections of items like projects, categories, or any grouped content with visual
+        identifiers</use>
+    </component>
+
+    <component>
+      <name>ActionTileGridList</name>
+      <desc>Responsive grid of action tiles with icons, titles, descriptions, navigation arrows</desc>
+      <props>
+        actions: JSON - Action objects format: {title: string, description: string, href: string,
+        iconPath: string, iconBgColor: string, iconColor: string}
+      </props>
+      <use>Quick actions, navigation shortcuts, feature highlights in grid layout</use>
+    </component>
+  </grid_lists>
+
+  <logo_clouds>
+    <component>
+      <name>LeftAlignedLogoCloud</name>
+      <desc>Logo cloud section with heading (left-aligned) and grid of company logos</desc>
+      <props>
+        heading: string - Main heading text for the logo cloud section
+        logos: JSON - Collection of logo objects format: {src: string, alt: string, width: number,
+        height: number}
+      </props>
+      <use>Showcase trusted partners, clients, or featured companies</use>
+    </component>
+  </logo_clouds>
+
+  <pricing>
+    <component>
+      <name>TwoTierPricingSection</name>
+      <desc>Pricing section with two tiers displayed side by side with features and call-to-action
+        buttons</desc>
+      <props>
+        subtitle: string - Section subtitle text
+        title: string - Main heading text
+        description: string - Descriptive text below the title
+        tiers: JSON - Array of pricing tier objects format: {name: string, price: string, frequency:
+        string, description: string, features: string[], buttonText: string, buttonLink: string}
+      </props>
+      <use>Present pricing options with feature comparisons to help users choose between different
+        service tiers</use>
+    </component>
+  </pricing>
+
+  <footers>
+    <component>
+      <name>FourColumnNewsletterFooter</name>
+      <desc>Footer with four columns of navigation links, newsletter subscription section, and
+        social media links</desc>
+      <props>
+        logoUrl: string - URL of the logo image
+        logoAlt: string - Alt text for the logo
+        newsletterTitle: string - Title for the newsletter subscription section
+        newsletterDescription: string - Description text for the newsletter
+        emailPlaceholder: string - Placeholder text for the email input field
+        subscribeButtonText: string - Text for the subscribe button
+        copyrightText: string - Copyright notice text
+        linkColumns: JSON - Navigation link columns format: array of objects with title and links
+        array containing url and text
+        socialLinks: JSON - Social media links format: array of objects with name, url, and iconPath
+      </props>
+      <use>Comprehensive site navigation and user engagement through newsletter signup</use>
+    </component>
+
+    <component>
+      <name>SimpleSocialFooter</name>
+      <desc>Simple footer with copyright text and social media links</desc>
+      <props>
+        copyrightText: string - Copyright text to display
+        socialLinks: JSON - Array of social media links format: {href: string, label: string,
+        viewBox: string, fillRule?: string, path: string, clipRule?: string}
+      </props>
+      <use>Display company information and social media presence at the bottom of pages</use>
+    </component>
+  </footers>
+</widget_library>

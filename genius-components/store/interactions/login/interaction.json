@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "login",
+  "label": "Login",
+  "description": "Stores the access and refresh tokens in local storage",
+  "index": 7,
+  "options": [
+    {
+      "meta": {
+        "type": "Value",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "accessToken",
+      "label": "Access Token",
+      "info": "The access token returned by the authenticate action"
+    },
+    {
+      "meta": {
+        "type": "Value"
+      },
+      "name": "refreshToken",
+      "label": "Refresh Token",
+      "info": "The refresh token returned by the authenticate action"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "value",
+      "option": "accessToken"
+    },
+    {
+      "type": "value",
+      "option": "refreshToken"
+    }
+  ]
+}

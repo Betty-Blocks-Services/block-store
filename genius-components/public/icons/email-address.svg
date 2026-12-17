@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/email_address</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/email_address" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Rectangle-31" stroke="#DADDE4" fill="#F7F8FA" x="10.5" y="14.5" width="66" height="19" rx="2"></rect>
+        <text id="john@doe.nl" font-family="Fustat-Bold, Fustat" font-size="10" font-weight="bold" fill="#666D85">
+            <tspan x="14" y="28">john@doe.nl</tspan>
+        </text>
+    </g>
+</svg>

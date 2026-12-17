@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "logout",
+  "label": "Logout",
+  "description": "Removes the access and refresh tokens and clears the session cookie",
+  "index": 8,
+  "options": [],
+  "arguments": []
+}

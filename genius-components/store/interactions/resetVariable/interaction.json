@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "resetVariable",
+  "label": "Reset values",
+  "description": "Resets a page variable to its initial state",
+  "index": 1,
+  "options": [
+    {
+      "meta": {
+        "type": "Component",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "variable",
+      "label": "Component",
+      "info": "The form component to reset to its initial state"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "variableSetter",
+      "option": "variable"
+    }
+  ]
+}

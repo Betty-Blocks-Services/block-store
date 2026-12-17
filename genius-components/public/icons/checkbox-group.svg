@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Material-UI / Checkbox-group</title>
+    <g id="Icon-/-Material-UI-/-Checkbox-group" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Checkbox" transform="translate(8.000000, 4.000000)">
+            <path d="M16,11.2 L16,16 C16,16.8836556 15.2836556,17.6 14.4,17.6 L1.6,17.6 C0.7163444,17.6 -3.3587261e-16,16.8836556 0,16 L0,3.2 C-1.082166e-16,2.3163444 0.7163444,1.6 1.6,1.6 L13.6,1.6 L13.6,1.6" id="Rectangle-31" stroke="#DADDE4" stroke-width="0.8"></path>
+            <polygon id="Shape" fill="#666D85" points="4.72727273 6.49552239 2.4 8.71641791 8.50909091 14.4 21.6 2.22089552 19.2727273 0 8.50909091 10"></polygon>
+            <path d="M27.375,8 L68.625,8 C69.3843915,8 70,8.67157288 70,9.5 C70,10.3284271 69.3843915,11 68.625,11 L27.375,11 C26.6156085,11 26,10.3284271 26,9.5 C26,8.67157288 26.6156085,8 27.375,8 Z" id="Rectangle" fill="#AFB5C8"></path>
+        </g>
+        <g id="Checkbox" transform="translate(8.000000, 26.000000)">
+            <path d="M16,11.2 L16,16 C16,16.8836556 15.2836556,17.6 14.4,17.6 L1.6,17.6 C0.7163444,17.6 -3.3587261e-16,16.8836556 0,16 L0,3.2 C-1.082166e-16,2.3163444 0.7163444,1.6 1.6,1.6 L13.6,1.6 L13.6,1.6" id="Rectangle-31" stroke="#DADDE4" stroke-width="0.8"></path>
+            <polygon id="Shape" fill="#666D85" points="4.72727273 6.49552239 2.4 8.71641791 8.50909091 14.4 21.6 2.22089552 19.2727273 0 8.50909091 10"></polygon>
+            <path d="M27.375,8 L68.625,8 C69.3843915,8 70,8.67157288 70,9.5 C70,10.3284271 69.3843915,11 68.625,11 L27.375,11 C26.6156085,11 26,10.3284271 26,9.5 C26,8.67157288 26.6156085,8 27.375,8 Z" id="Rectangle" fill="#AFB5C8"></path>
+        </g>
+    </g>
+</svg>

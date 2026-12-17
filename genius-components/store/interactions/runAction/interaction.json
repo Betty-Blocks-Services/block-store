@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "runAction",
+  "label": "Run Action",
+  "description": "Runs an action",
+  "index": 0,
+  "options": [
+    {
+      "meta": {
+        "type": "PageAction",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "pageAction",
+      "label": "Page action",
+      "info": "The page action that needs to be executed"
+    },
+    {
+      "meta": {
+        "type": "InputVariableMap",
+        "source": "pageAction"
+      },
+      "configuration": {
+        "dependsOn": [
+          {
+            "option": "pageAction",
+            "action": "CLEAR"
+          }
+        ]
+      },
+      "name": "input",
+      "label": "Input Variables",
+      "info": "The input variables passed to the page action"
+    },
+    {
+      "meta": {
+        "type": "ActionResponse",
+        "source": "pageAction"
+      },
+      "configuration": {
+        "dependsOn": [
+          {
+            "option": "pageAction",
+            "action": "CLEAR"
+          }
+        ]
+      },
+      "name": "response",
+      "label": "Variable returned from the action",
+      "info": "The variable returned from the action"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "mutationFunction",
+      "option": "pageAction"
+    },
+    {
+      "type": "mutationVariables",
+      "option": "input"
+    }
+  ]
+}

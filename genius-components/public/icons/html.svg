@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/html</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/html" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="8.5" y="8.5" width="69" height="31" rx="2"></rect>
+        <text id="&lt;-/-&gt;" font-family="Fustat-Regular, Fustat" font-size="14" font-weight="normal" fill="#666D85">
+            <tspan x="30" y="29">&lt; / &gt;</tspan>
+        </text>
+    </g>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "refetchPageVariable",
+  "label": "Refetch page variable",
+  "description": "Refetch a page variable",
+  "index": 3,
+  "options": [
+    {
+      "meta": {
+        "type": "PageVariable",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "pageVariable",
+      "label": "Page variable",
+      "info": "The page variable to refetch"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "pageVariable",
+      "option": "pageVariable"
+    }
+  ]
+}

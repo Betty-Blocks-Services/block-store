@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "type": "NATIVE",
+  "name": "redirect",
+  "label": "Redirect",
+  "description": "Redirect user to another page",
+  "index": 2,
+  "options": [
+    {
+      "meta": {
+        "type": "Navigation",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "redirectTo",
+      "label": "Redirect to",
+      "info": "The page to redirect to"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "navigation",
+      "option": "redirectTo"
+    }
+  ]
+}

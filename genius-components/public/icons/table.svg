@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/table</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/table" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M10,4 L76,4 C77.1045695,4 78,4.8954305 78,6 L78,17 L8,17 L8,6 C8,4.8954305 8.8954305,4 10,4 Z" id="Path" fill="#F0F1F5"></path>
+        <rect id="Rectangle-2" fill="#666D85" x="13" y="9" width="14" height="3" rx="1.5"></rect>
+        <rect id="Rectangle-2-Copy" fill="#666D85" x="36" y="9" width="14" height="3" rx="1.5"></rect>
+        <rect id="Rectangle-2-Copy-2" fill="#666D85" x="59" y="9" width="14" height="3" rx="1.5"></rect>
+        <rect id="Rectangle-19" stroke="#DADDE4" x="8.5" y="4.5" width="69" height="39" rx="2"></rect>
+        <rect id="Rectangle" fill="#DADDE4" x="8" y="16" width="70" height="1"></rect>
+        <rect id="Rectangle-Copy" fill="#DADDE4" x="8" y="25" width="70" height="1"></rect>
+        <rect id="Rectangle-Copy-3" fill="#DADDE4" x="8" y="34" width="70" height="1"></rect>
+        <rect id="Rectangle-25" fill="#DADDE4" x="31" y="4" width="1" height="40"></rect>
+        <rect id="Rectangle-25-Copy" fill="#DADDE4" x="54" y="4" width="1" height="40"></rect>
+    </g>
+</svg>

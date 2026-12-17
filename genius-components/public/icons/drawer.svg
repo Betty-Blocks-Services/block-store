@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Material-UI / Drawer</title>
+    <g id="Icon-/-Material-UI-/-Drawer" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M31.5,6.5 L12,6.5 C11.0335017,6.5 10.1585017,6.89175084 9.52512627,7.52512627 C8.89175084,8.15850169 8.5,9.03350169 8.5,10 L8.5,38 C8.5,38.9664983 8.89175084,39.8414983 9.52512627,40.4748737 C10.1585017,41.1082492 11.0335017,41.5 12,41.5 L31.5,41.5 L31.5,6.5 Z" id="Rectangle" stroke="#AFB5C8" fill="#E1E3EB"></path>
+        <rect id="Rectangle" fill="#666D85" x="11" y="14" width="17" height="2" rx="1"></rect>
+        <rect id="Rectangle" fill="#666D85" x="11" y="20" width="17" height="2" rx="1"></rect>
+        <rect id="Rectangle" fill="#666D85" x="11" y="26" width="17" height="2" rx="1"></rect>
+        <path d="M74,6.5 L30.5,6.5 L30.5,41.5 L74,41.5 C74.9664983,41.5 75.8414983,41.1082492 76.4748737,40.4748737 C77.1082492,39.8414983 77.5,38.9664983 77.5,38 L77.5,10 C77.5,9.03350169 77.1082492,8.15850169 76.4748737,7.52512627 C75.8414983,6.89175084 74.9664983,6.5 74,6.5 Z" id="Rectangle" stroke="#AFB5C8" fill="#F0F1F5"></path>
+        <g id="Arrow" transform="translate(20.000000, 32.000000)" fill="#666D85">
+            <polygon id="Path" transform="translate(5.000000, 4.285714) rotate(-180.000000) translate(-5.000000, -4.285714) " points="5.375 1.01694915 7.5625 3.55932203 0 3.55932203 0 5.01210654 7.5625 5.01210654 5.375 7.55447942 6.25 8.57142857 10 4.28571429 6.25 0"></polygon>
+        </g>
+        <g id="Arrow" transform="translate(36.000000, 36.500000) scale(-1, 1) translate(-36.000000, -36.500000) translate(31.000000, 32.000000)" fill="#AFB5C8">
+            <polygon id="Path" transform="translate(5.000000, 4.285714) rotate(-180.000000) translate(-5.000000, -4.285714) " points="5.375 1.01694915 7.5625 3.55932203 0 3.55932203 0 5.01210654 7.5625 5.01210654 5.375 7.55447942 6.25 8.57142857 10 4.28571429 6.25 0"></polygon>
+        </g>
+    </g>
+</svg>

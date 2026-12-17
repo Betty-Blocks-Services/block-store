@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "updateVariables",
+  "label": "Set values",
+  "description": "Sets one or more page variables or component state values to given values",
+  "index": 4,
+  "options": [
+    {
+      "meta": {
+        "type": "VariableValueMap",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "variables",
+      "label": "Variables",
+      "info": "The (page) variables to set with their values"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "variableSetterMap",
+      "option": "variables"
+    }
+  ]
+}

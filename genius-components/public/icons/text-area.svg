@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/text_area</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/text_area" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Rectangle-31" stroke="#DADDE4" fill="#F7F8FA" x="10.5" y="8.5" width="66" height="31" rx="2"></rect>
+        <text id="Multi-line-text-area" font-family="Fustat-Bold, Fustat" font-size="10" font-weight="bold" fill="#666D85">
+            <tspan x="16" y="22">Multi line</tspan>
+            <tspan x="16" y="34">text area</tspan>
+        </text>
+        <g id="Group-2" transform="translate(73.474874, 36.474874) rotate(-45.000000) translate(-73.474874, -36.474874) translate(71.474874, 34.974874)" fill="#DADDE4">
+            <rect id="Rectangle-50" x="0" y="0" width="4" height="1"></rect>
+            <rect id="Rectangle-50-Copy" x="1" y="2" width="2" height="1"></rect>
+        </g>
+    </g>
+</svg>

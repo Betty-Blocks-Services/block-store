@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 54.1 (76490) - https://sketchapp.com -->
+    <title>Icon / Bootstrap / data-table-column</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <path d="M2,0 L68,0 C69.1045695,-2.02906125e-16 70,0.8954305 70,2 L70,13 L0,13 L0,2 C-1.3527075e-16,0.8954305 0.8954305,2.02906125e-16 2,0 Z" id="path-1"></path>
+        <mask id="mask-2" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="70" height="13" fill="white">
+            <use xlink:href="#path-1"></use>
+        </mask>
+        <rect id="path-3" x="23" y="12" width="24" height="28"></rect>
+        <mask id="mask-4" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="24" height="28" fill="white">
+            <use xlink:href="#path-3"></use>
+        </mask>
+        <rect id="path-5" x="8" y="25" width="70" height="10"></rect>
+        <mask id="mask-6" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="70" height="10" fill="white">
+            <use xlink:href="#path-5"></use>
+        </mask>
+        <path d="M8,25 L78,25 L78,42.0025781 C78,43.1057238 77.1021838,44 75.9992008,44 L10.0007992,44 C8.8957883,44 8,43.1090746 8,42.0025781 L8,25 Z" id="path-7"></path>
+        <mask id="mask-8" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="70" height="19" fill="white">
+            <use xlink:href="#path-7"></use>
+        </mask>
+        <path d="M8,5.99729162 C8,4.89421792 8.89702623,4 10.0049466,4 L32,4 L32,44 L10.0049466,44 C8.89764516,44 8,43.1084602 8,42.0027084 L8,5.99729162 Z" id="path-9"></path>
+        <mask id="mask-10" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="24" height="40" fill="white">
+            <use xlink:href="#path-9"></use>
+        </mask>
+    </defs>
+    <g id="Icon-/-Bootstrap-/-data-table-column" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="PB-Light/Component-icon/Table" transform="translate(8.000000, 4.000000)">
+            <rect id="Rectangle" fill="#FFFFFF" x="1" y="13" width="68" height="26"></rect>
+            <use id="Path" stroke="#DADDE4" mask="url(#mask-2)" stroke-width="2" fill="#F0F1F5" stroke-dasharray="2,2" xlink:href="#path-1"></use>
+            <rect id="Rectangle-2" fill="#DADDE4" x="5" y="5" width="14" height="3" rx="1.5"></rect>
+            <rect id="Rectangle-2-Copy" fill="#DADDE4" x="28" y="5" width="14" height="3" rx="1.5"></rect>
+            <rect id="Rectangle-2-Copy-2" fill="#DADDE4" x="51" y="5" width="14" height="3" rx="1.5"></rect>
+            <rect id="Rectangle" fill="#DADDE4" x="0" y="12" width="70" height="1"></rect>
+            <rect id="Rectangle-25" fill="#DADDE4" x="23" y="0" width="1" height="13"></rect>
+            <use id="Rectangle-25-Copy-2" stroke="#DADDE4" mask="url(#mask-4)" stroke-width="2" stroke-dasharray="2,2" xlink:href="#path-3"></use>
+            <rect id="Rectangle-25-Copy" fill="#DADDE4" x="46" y="0" width="1" height="13"></rect>
+        </g>
+        <use id="Rectangle-19-Copy-2" stroke="#DADDE4" mask="url(#mask-6)" stroke-width="2" stroke-dasharray="2,2" xlink:href="#path-5"></use>
+        <use id="Rectangle-19-Copy-3" stroke="#DADDE4" mask="url(#mask-8)" stroke-width="2" stroke-dasharray="2,2" xlink:href="#path-7"></use>
+        <use id="Rectangle-19-Copy-3" stroke="#666D85" mask="url(#mask-10)" stroke-width="2" stroke-dasharray="2,2" xlink:href="#path-9"></use>
+    </g>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Bootstrap / Update form</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="25" height="11" rx="2"></rect>
+        <filter x="-4.0%" y="-9.1%" width="108.0%" height="118.2%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="-2" in="SourceAlpha" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.854901961   0 0 0 0 0.866666667   0 0 0 0 0.894117647  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <path d="M4.196875,0.69625 C2.460625,1.005625 1.048125,2.38875 0.71125,4.120625 L0.71125,4.120625 C0.165,6.9225 2.295625,9.375 5,9.375 L5,9.375 C6.619375,9.375 8.0325,8.494375 8.7875,7.186875 L8.7875,7.186875 C9.028125,6.771875 8.720625,6.25 8.24125,6.25 L8.24125,6.25 C8.026875,6.25 7.819375,6.355 7.71375,6.540625 L7.71375,6.540625 C7.079375,7.654375 5.783125,8.345 4.361875,8.06125 L4.361875,8.06125 C3.1675,7.8225 2.195,6.865 1.94625,5.671875 L1.94625,5.671875 C1.523125,3.65625 3.0575,1.875 5,1.875 L5,1.875 C6.183125,1.875 7.204375,2.54375 7.733125,3.516875 L7.733125,3.516875 L7.316875,3.933125 C6.923125,4.326875 7.201875,5 7.75875,5 L7.75875,5 L9.375,5 C9.720625,5 10,4.720625 10,4.375 L10,4.375 L10,2.75875 C10,2.2025 9.326875,1.923125 8.933125,2.316875 L8.933125,2.316875 L8.65375,2.596875 C7.87125,1.409375 6.528125,0.625 4.999375,0.625 L4.999375,0.625 C4.736875,0.625 4.46875,0.648125 4.196875,0.69625 L4.196875,0.69625 Z" id="path-3"></path>
+    </defs>
+    <g id="Icon-/-Bootstrap-/-Update-form" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-3" transform="translate(11.000000, 6.000000)">
+            <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="0.5" y="0.5" width="63" height="10" rx="2"></rect>
+            <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                <rect id="Rectangle" x="0" y="0" width="30" height="3" rx="1.5"></rect>
+            </g>
+        </g>
+        <g id="Group-3-Copy" transform="translate(11.000000, 19.000000)">
+            <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="0.5" y="0.5" width="63" height="10" rx="2"></rect>
+            <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                <rect id="Rectangle" x="0" y="0" width="21" height="3" rx="1.5"></rect>
+            </g>
+        </g>
+        <g id="Group-3-Copy-2" transform="translate(11.000000, 32.000000)">
+            <g id="Rectangle-19">
+                <use fill="#F7F8FA" fill-rule="evenodd" xlink:href="#path-1"></use>
+                <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                <rect stroke="#DADDE4" stroke-width="1" stroke-linejoin="square" x="0.5" y="0.5" width="24" height="10" rx="2"></rect>
+            </g>
+            <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                <rect id="Rectangle" x="0" y="0" width="15" height="2" rx="1"></rect>
+            </g>
+        </g>
+        <g id="Icon-/-16-/-Badge-collection" transform="translate(65.000000, 28.000000)">
+            <g id="🎨-Background" transform="translate(1.250000, 1.250000)" fill="#FFFFFF">
+                <path d="M8.75,0 C13.5824916,-8.87714298e-16 17.5,3.91750844 17.5,8.75 C17.5,13.5824916 13.5824916,17.5 8.75,17.5 C3.91750844,17.5 -9.08902892e-13,13.5824916 -9.09494702e-13,8.75 C-9.10086511e-13,3.91750844 3.91750844,8.87714298e-16 8.75,0 Z" id="Background-color"></path>
+            </g>
+            <path d="M10,2 C14.418278,2 18,5.581722 18,10 C18,14.418278 14.418278,18 10,18 C5.581722,18 2,14.418278 2,10 C2,5.581722 5.581722,2 10,2 Z M10,3 C6.13400675,3 3,6.13400675 3,10 C3,13.8659932 6.13400675,17 10,17 C13.8659932,17 17,13.8659932 17,10 C17,6.13400675 13.8659932,3 10,3 Z" id="💄-Border-color" fill="#77D413"></path>
+            <g id="Icon" transform="translate(5.000000, 5.000000)">
+                <mask id="mask-4" fill="white">
+                    <use xlink:href="#path-3"></use>
+                </mask>
+                <use id="Clip-2" fill="#4EAF00" xlink:href="#path-3"></use>
+            </g>
+        </g>
+    </g>
+</svg>

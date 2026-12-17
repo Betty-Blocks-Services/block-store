@@ -1,0 +1,277 @@
+{
+  "type": "component",
+  "name": "MultiFileUpload",
+  "icon": "FileInputIcon",
+  "category": "Inputs & Controls",
+  "description": "Uploads several files at once, each with its own row: progress while it uploads, a link once done, and the reason in plain words when it fails.",
+  "purpose": "Use in a Form to attach files to a record, such as the documents of a step or a request, when one file at a time is too slow.",
+  "instructions": "Place it in a Form and pick a File (multiple) property: the component gives the form the references of the uploaded files. Choose a model and a File property of that model as Asset property: the presigned upload request is made for that property, so the files are stored the way that property stores them. Each file goes straight to storage while the person fills in the rest of the form; the form cannot be sent while a file is still uploading. Files that fail stay in the list with the reason, a button to choose another file and a button to take them away.",
+  "tags": "form, input, file, upload, fileupload, multi, multiple, attachments, dropzone",
+  "params": [
+    {
+      "name": "className",
+      "type": "string",
+      "description": "One or more ReactJSS based class names"
+    },
+    {
+      "name": "visible",
+      "type": "boolean",
+      "value": true,
+      "description": "Controls visibility in design mode",
+      "configuration": {
+        "as": "VISIBILITY"
+      }
+    },
+    {
+      "name": "property",
+      "label": "Property",
+      "type": "schemaProperty",
+      "key": "schemaProperty",
+      "configuration": {
+        "generatesSchemaProperty": true,
+        "showOnDrop": true,
+        "allowedKinds": ["FILE_ARRAY", "IMAGE_ARRAY"]
+      }
+    },
+    {
+      "name": "label",
+      "type": "variable",
+      "label": "Label",
+      "default": "Files",
+      "configuration": {
+        "allowPropertyName": true
+      }
+    },
+    {
+      "name": "helperText",
+      "type": "variable",
+      "label": "Helper text",
+      "description": "Shown next to the label, such as the size limit",
+      "default": "(optional, several at once, max. 20 MB per file)"
+    },
+    {
+      "name": "value",
+      "type": "staticOrVariable",
+      "label": "Value",
+      "value": [""],
+      "configuration": {
+        "allowedKinds": ["FILE_ARRAY", "IMAGE_ARRAY"],
+        "condition": {
+          "type": "SHOW",
+          "option": "value",
+          "comparator": "EQ",
+          "value": "NEVER"
+        },
+        "isComponentState": true
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "toggle",
+      "label": "Disabled",
+      "value": false
+    },
+    {
+      "name": "model",
+      "label": "Model",
+      "type": "model",
+      "value": ""
+    },
+    {
+      "name": "assetProperty",
+      "label": "Asset property",
+      "type": "property",
+      "description": "The File or Image property the presigned upload request is made for",
+      "configuration": {
+        "dependsOn": "model",
+        "allowedKinds": ["FILE", "IMAGE"],
+        "hasFileUpload": true
+      }
+    },
+    {
+      "name": "required",
+      "type": "toggle",
+      "label": "Required",
+      "value": false
+    },
+    {
+      "name": "allowedFileTypes",
+      "type": "variable",
+      "label": "Allowed file types",
+      "description": "Comma separated extensions and mime types, such as .pdf,.docx,image/*; empty allows every type",
+      "default": ""
+    },
+    {
+      "name": "maxFiles",
+      "type": "variable",
+      "label": "Max files",
+      "description": "Empty allows any number",
+      "default": ""
+    },
+    {
+      "name": "maxFileSize",
+      "type": "number",
+      "label": "Max file size (bytes)",
+      "description": "Empty or 0 allows any size",
+      "default": 20971520
+    },
+    {
+      "name": "dropTitle",
+      "type": "variable",
+      "label": "Drop zone text",
+      "default": "Drag files here or"
+    },
+    {
+      "name": "chooseText",
+      "type": "variable",
+      "label": "Choose button text",
+      "default": "choose files"
+    },
+    {
+      "name": "uploadingText",
+      "type": "variable",
+      "label": "Uploading status",
+      "description": "{percent} is replaced by the percentage",
+      "default": "Uploading… {percent}%"
+    },
+    {
+      "name": "doneText",
+      "type": "variable",
+      "label": "Done status",
+      "default": "done"
+    },
+    {
+      "name": "removeText",
+      "type": "variable",
+      "label": "Remove button text",
+      "default": "Remove"
+    },
+    {
+      "name": "chooseOtherText",
+      "type": "variable",
+      "label": "Choose another file button text",
+      "default": "Choose another file"
+    },
+    {
+      "name": "failedText",
+      "type": "variable",
+      "label": "Failed status",
+      "description": "{reason} is replaced by the reason",
+      "default": "Not uploaded: {reason}"
+    },
+    {
+      "name": "tooLargeText",
+      "type": "variable",
+      "label": "Too large reason",
+      "description": "{max} and {size} are replaced by the limit and the size of the file",
+      "default": "larger than {max} ({size})"
+    },
+    {
+      "name": "wrongTypeText",
+      "type": "variable",
+      "label": "Wrong type reason",
+      "default": "this type of file is not allowed"
+    },
+    {
+      "name": "tooManyText",
+      "type": "variable",
+      "label": "Too many files reason",
+      "description": "{max} is replaced by the maximum",
+      "default": "no more than {max} files"
+    },
+    {
+      "name": "uploadFailedText",
+      "type": "variable",
+      "label": "Upload failed reason",
+      "default": "the upload failed, try again"
+    },
+    {
+      "name": "valueRequiredMessage",
+      "type": "variable",
+      "label": "Value required message",
+      "default": "This field is required"
+    },
+    {
+      "name": "waitForUploadMessage",
+      "type": "variable",
+      "label": "Still uploading message",
+      "description": "Shown when the form is sent while a file is still uploading",
+      "default": "Wait for the upload to finish"
+    },
+    {
+      "name": "stopText",
+      "type": "variable",
+      "label": "Stop upload button name",
+      "description": "Read by screen readers; {name} is replaced by the file name",
+      "default": "Stop uploading {name}"
+    },
+    {
+      "name": "dismissText",
+      "type": "variable",
+      "label": "Take away failed file button name",
+      "description": "Read by screen readers; {name} is replaced by the file name",
+      "default": "Take {name} away"
+    },
+    {
+      "name": "displayLogic",
+      "type": "displayLogic",
+      "value": "{}"
+    }
+  ],
+  "metadata": {
+    "type": "INPUT_COMPONENT",
+    "allowedTypes": []
+  },
+  "prefab": "<MultiFileUpload label='Files' maxFileSize={20971520} />",
+  "pagevariables": {},
+  "optionsCategories": [
+    {
+      "label": "Upload",
+      "expanded": true,
+      "members": ["model", "assetProperty"]
+    },
+    {
+      "label": "Validation",
+      "expanded": false,
+      "members": ["required", "allowedFileTypes", "maxFiles", "maxFileSize"]
+    },
+    {
+      "label": "Texts: drop zone",
+      "expanded": false,
+      "members": ["dropTitle", "chooseText"]
+    },
+    {
+      "label": "Texts: file rows",
+      "expanded": false,
+      "members": [
+        "uploadingText",
+        "doneText",
+        "removeText",
+        "chooseOtherText",
+        "failedText"
+      ]
+    },
+    {
+      "label": "Texts: reasons a file is not uploaded",
+      "expanded": false,
+      "members": [
+        "tooLargeText",
+        "wrongTypeText",
+        "tooManyText",
+        "uploadFailedText"
+      ]
+    },
+    {
+      "label": "Texts: form messages",
+      "expanded": false,
+      "members": ["valueRequiredMessage", "waitForUploadMessage"]
+    },
+    {
+      "label": "Texts: screen readers",
+      "expanded": false,
+      "members": ["stopText", "dismissText"]
+    }
+  ],
+  "triggers": ["Change"],
+  "dependencies": []
+}

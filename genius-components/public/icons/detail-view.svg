@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Detailview</title>
+    <g id="Detailview" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="bg" stroke="#AFB5C8" fill="#FFFFFF" x="8.5" y="4.5" width="69" height="39" rx="2"></rect>
+        <rect id="td-bg" fill="#F0F1F5" x="9" y="17" width="34" height="26"></rect>
+        <path d="M10,4 L43,4 L43,4 L43,17 L8,17 L8,6 C8,4.8954305 8.8954305,4 10,4 Z" id="th-bg" fill="#E1E3EB"></path>
+        <rect id="th-l" fill="#666D85" x="13" y="9" width="14" height="3" rx="1.5"></rect>
+        <path d="M37.5,9 L43,9 L43,9 L43,12 L37.5,12 C36.6715729,12 36,11.3284271 36,10.5 C36,9.67157288 36.6715729,9 37.5,9 Z" id="th-l" fill="#666D85"></path>
+        <rect id="h-l" fill="#AFB5C8" x="8" y="16" width="35" height="1"></rect>
+        <rect id="h-l" fill="#AFB5C8" x="8" y="25" width="35" height="1"></rect>
+        <rect id="h-l" fill="#AFB5C8" x="8" y="34" width="35" height="1"></rect>
+        <rect id="v-l" fill="#AFB5C8" x="31" y="4" width="1" height="40"></rect>
+        <rect id="v-l" fill="#AFB5C8" x="43" y="4" width="1" height="40"></rect>
+        <path d="M48.5,14 L72.5,14 C73.3284271,14 74,14.6715729 74,15.5 C74,16.3284271 73.3284271,17 72.5,17 L48.5,17 C47.6715729,17 47,16.3284271 47,15.5 C47,14.6715729 47.6715729,14 48.5,14 Z" id="line" fill="#AFB5C8"></path>
+        <path d="M48.5,19 L72.5,19 C73.3284271,19 74,19.6715729 74,20.5 C74,21.3284271 73.3284271,22 72.5,22 L48.5,22 C47.6715729,22 47,21.3284271 47,20.5 C47,19.6715729 47.6715729,19 48.5,19 Z" id="line" fill="#AFB5C8"></path>
+        <path d="M48.5,24 L66.5,24 C67.3284271,24 68,24.6715729 68,25.5 C68,26.3284271 67.3284271,27 66.5,27 L48.5,27 C47.6715729,27 47,26.3284271 47,25.5 C47,24.6715729 47.6715729,24 48.5,24 Z" id="line" fill="#AFB5C8"></path>
+        <path d="M48.5,9 L72.5,9 C73.3284271,9 74,9.67157288 74,10.5 C74,11.3284271 73.3284271,12 72.5,12 L48.5,12 C47.6715729,12 47,11.3284271 47,10.5 C47,9.67157288 47.6715729,9 48.5,9 Z" id="h-line" fill="#666D85"></path>
+        <rect id="border" stroke="#AFB5C8" x="8.5" y="4.5" width="69" height="39" rx="2"></rect>
+        <g id="Arrow" transform="translate(33.000000, 30.000000)" fill="#666D85">
+            <polygon id="Path" transform="translate(5.000000, 4.285714) rotate(-180.000000) translate(-5.000000, -4.285714) " points="5.375 1.01694915 7.5625 3.55932203 0 3.55932203 0 5.01210654 7.5625 5.01210654 5.375 7.55447942 6.25 8.57142857 10 4.28571429 6.25 0"></polygon>
+        </g>
+        <g id="Arrow" transform="translate(49.000000, 34.500000) scale(-1, 1) translate(-49.000000, -34.500000) translate(44.000000, 30.000000)" fill="#AFB5C8">
+            <polygon id="Path" transform="translate(5.000000, 4.285714) rotate(-180.000000) translate(-5.000000, -4.285714) " points="5.375 1.01694915 7.5625 3.55932203 0 3.55932203 0 5.01210654 7.5625 5.01210654 5.375 7.55447942 6.25 8.57142857 10 4.28571429 6.25 0"></polygon>
+        </g>
+    </g>
+</svg>
