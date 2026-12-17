@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/multi_select</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/multi_select" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="8.5" y="4.5" width="69" height="39" rx="2"></rect>
+        <rect id="Rectangle" fill="#AFB5C8" x="11" y="8" width="64" height="9" rx="2"></rect>
+        <rect id="Rectangle-Copy" fill="#AFB5C8" x="11" y="18" width="64" height="9" rx="2"></rect>
+        <rect id="Rectangle-Copy-2" fill="#DADDE4" x="11" y="28" width="64" height="9" rx="2"></rect>
+        <rect id="Rectangle-32" fill="#F0F1F5" x="14" y="11" width="46" height="3" rx="1.5"></rect>
+        <rect id="Rectangle-32-Copy" fill="#F0F1F5" x="14" y="21" width="46" height="3" rx="1.5"></rect>
+        <rect id="Rectangle-32-Copy-2" fill="#F0F1F5" x="14" y="31" width="46" height="3" rx="1.5"></rect>
+    </g>
+</svg>

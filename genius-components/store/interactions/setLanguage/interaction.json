@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "setLanguage",
+  "label": "Set language",
+  "description": "Switches the application language without reloading the page",
+  "index": 9,
+  "options": [
+    {
+      "meta": {
+        "type": "Value",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "locale",
+      "label": "Language code",
+      "info": "The language to switch to, for example en or nl"
+    },
+    {
+      "info": "this will be injected in the page via useTranslation",
+      "label": "",
+      "meta": {
+        "type": "Dependency",
+        "hidden": true
+      },
+      "name": "useTranslation-i18n"
+    }
+  ],
+  "arguments": [
+    {
+      "option": "useTranslation-i18n",
+      "type": "function"
+    },
+    {
+      "type": "value",
+      "option": "locale"
+    }
+  ]
+}

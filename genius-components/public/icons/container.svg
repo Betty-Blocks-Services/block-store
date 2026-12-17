@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/container</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <path d="M8,5.99729162 C8,4.89421792 8.89781616,4 10.0007992,4 L75.9992008,4 C77.1042117,4 78,4.89153983 78,5.99729162 L78,42.0027084 C78,43.1057821 77.1021838,44 75.9992008,44 L10.0007992,44 C8.8957883,44 8,43.1084602 8,42.0027084 L8,5.99729162 Z" id="path-1"></path>
+        <mask id="mask-2" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="70" height="40" fill="white">
+            <use xlink:href="#path-1"></use>
+        </mask>
+    </defs>
+    <g id="PB-Light/Component-icon/container" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-dasharray="2,2">
+        <use id="Rectangle-19" stroke="#666D85" mask="url(#mask-2)" stroke-width="2" fill="#F7F8FA" xlink:href="#path-1"></use>
+    </g>
+</svg>

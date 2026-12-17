@@ -1,0 +1,310 @@
+[
+  {
+    "type": "component",
+    "name": "MultiFileUpload",
+    "icon": "FileInputIcon",
+    "category": "Inputs & Controls",
+    "description": "Uploads several files at once, each with its own row: progress while it uploads, a link once done, and the reason in plain words when it fails.",
+    "purpose": "Use in a Form to attach files to a record, such as the documents of a step or a request, when one file at a time is too slow.",
+    "instructions": "Place it in a Form and pick a File (multiple) property: the component gives the form the references of the uploaded files. Choose a model and a File property of that model as Asset property: the presigned upload request is made for that property, so the files are stored the way that property stores them. Each file goes straight to storage while the person fills in the rest of the form; the form cannot be sent while a file is still uploading. Files that fail stay in the list with the reason, a button to choose another file and a button to take them away.",
+    "tags": "form, input, file, upload, fileupload, multi, multiple, attachments, dropzone",
+    "prefab": "<MultiFileUpload label='Files' maxFileSize={20971520} />",
+    "params": [
+      {
+        "name": "className",
+        "type": "string",
+        "description": "One or more ReactJSS based class names"
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "value": true,
+        "description": "Controls visibility in design mode",
+        "configuration": {
+          "as": "VISIBILITY"
+        }
+      },
+      {
+        "name": "property",
+        "label": "Property",
+        "type": "schemaProperty",
+        "key": "schemaProperty",
+        "configuration": {
+          "generatesSchemaProperty": true,
+          "showOnDrop": true,
+          "allowedKinds": [
+            "FILE_ARRAY",
+            "IMAGE_ARRAY"
+          ]
+        }
+      },
+      {
+        "name": "label",
+        "type": "variable",
+        "label": "Label",
+        "default": "Files",
+        "configuration": {
+          "allowPropertyName": true
+        }
+      },
+      {
+        "name": "helperText",
+        "type": "variable",
+        "label": "Helper text",
+        "description": "Shown next to the label, such as the size limit",
+        "default": "(optional, several at once, max. 20 MB per file)"
+      },
+      {
+        "name": "value",
+        "type": "staticOrVariable",
+        "label": "Value",
+        "value": [
+          ""
+        ],
+        "configuration": {
+          "allowedKinds": [
+            "FILE_ARRAY",
+            "IMAGE_ARRAY"
+          ],
+          "condition": {
+            "type": "SHOW",
+            "option": "value",
+            "comparator": "EQ",
+            "value": "NEVER"
+          },
+          "isComponentState": true
+        }
+      },
+      {
+        "name": "disabled",
+        "type": "toggle",
+        "label": "Disabled",
+        "value": false
+      },
+      {
+        "name": "model",
+        "label": "Model",
+        "type": "model",
+        "value": ""
+      },
+      {
+        "name": "assetProperty",
+        "label": "Asset property",
+        "type": "property",
+        "description": "The File or Image property the presigned upload request is made for",
+        "configuration": {
+          "dependsOn": "model",
+          "allowedKinds": [
+            "FILE",
+            "IMAGE"
+          ],
+          "hasFileUpload": true
+        }
+      },
+      {
+        "name": "required",
+        "type": "toggle",
+        "label": "Required",
+        "value": false
+      },
+      {
+        "name": "allowedFileTypes",
+        "type": "variable",
+        "label": "Allowed file types",
+        "description": "Comma separated extensions and mime types, such as .pdf,.docx,image/*; empty allows every type",
+        "default": ""
+      },
+      {
+        "name": "maxFiles",
+        "type": "variable",
+        "label": "Max files",
+        "description": "Empty allows any number",
+        "default": ""
+      },
+      {
+        "name": "maxFileSize",
+        "type": "number",
+        "label": "Max file size (bytes)",
+        "description": "Empty or 0 allows any size",
+        "default": 20971520
+      },
+      {
+        "name": "dropTitle",
+        "type": "variable",
+        "label": "Drop zone text",
+        "default": "Drag files here or"
+      },
+      {
+        "name": "chooseText",
+        "type": "variable",
+        "label": "Choose button text",
+        "default": "choose files"
+      },
+      {
+        "name": "uploadingText",
+        "type": "variable",
+        "label": "Uploading status",
+        "description": "{percent} is replaced by the percentage",
+        "default": "Uploading… {percent}%"
+      },
+      {
+        "name": "doneText",
+        "type": "variable",
+        "label": "Done status",
+        "default": "done"
+      },
+      {
+        "name": "removeText",
+        "type": "variable",
+        "label": "Remove button text",
+        "default": "Remove"
+      },
+      {
+        "name": "chooseOtherText",
+        "type": "variable",
+        "label": "Choose another file button text",
+        "default": "Choose another file"
+      },
+      {
+        "name": "failedText",
+        "type": "variable",
+        "label": "Failed status",
+        "description": "{reason} is replaced by the reason",
+        "default": "Not uploaded: {reason}"
+      },
+      {
+        "name": "tooLargeText",
+        "type": "variable",
+        "label": "Too large reason",
+        "description": "{max} and {size} are replaced by the limit and the size of the file",
+        "default": "larger than {max} ({size})"
+      },
+      {
+        "name": "wrongTypeText",
+        "type": "variable",
+        "label": "Wrong type reason",
+        "default": "this type of file is not allowed"
+      },
+      {
+        "name": "tooManyText",
+        "type": "variable",
+        "label": "Too many files reason",
+        "description": "{max} is replaced by the maximum",
+        "default": "no more than {max} files"
+      },
+      {
+        "name": "uploadFailedText",
+        "type": "variable",
+        "label": "Upload failed reason",
+        "default": "the upload failed, try again"
+      },
+      {
+        "name": "valueRequiredMessage",
+        "type": "variable",
+        "label": "Value required message",
+        "default": "This field is required"
+      },
+      {
+        "name": "waitForUploadMessage",
+        "type": "variable",
+        "label": "Still uploading message",
+        "description": "Shown when the form is sent while a file is still uploading",
+        "default": "Wait for the upload to finish"
+      },
+      {
+        "name": "stopText",
+        "type": "variable",
+        "label": "Stop upload button name",
+        "description": "Read by screen readers; {name} is replaced by the file name",
+        "default": "Stop uploading {name}"
+      },
+      {
+        "name": "dismissText",
+        "type": "variable",
+        "label": "Take away failed file button name",
+        "description": "Read by screen readers; {name} is replaced by the file name",
+        "default": "Take {name} away"
+      },
+      {
+        "name": "displayLogic",
+        "type": "displayLogic",
+        "value": "{}"
+      }
+    ],
+    "pagevariables": "{}",
+    "triggers": [
+      "Change"
+    ],
+    "optionsCategories": [
+      {
+        "label": "Upload",
+        "expanded": true,
+        "members": [
+          "model",
+          "assetProperty"
+        ]
+      },
+      {
+        "label": "Validation",
+        "expanded": false,
+        "members": [
+          "required",
+          "allowedFileTypes",
+          "maxFiles",
+          "maxFileSize"
+        ]
+      },
+      {
+        "label": "Texts: drop zone",
+        "expanded": false,
+        "members": [
+          "dropTitle",
+          "chooseText"
+        ]
+      },
+      {
+        "label": "Texts: file rows",
+        "expanded": false,
+        "members": [
+          "uploadingText",
+          "doneText",
+          "removeText",
+          "chooseOtherText",
+          "failedText"
+        ]
+      },
+      {
+        "label": "Texts: reasons a file is not uploaded",
+        "expanded": false,
+        "members": [
+          "tooLargeText",
+          "wrongTypeText",
+          "tooManyText",
+          "uploadFailedText"
+        ]
+      },
+      {
+        "label": "Texts: form messages",
+        "expanded": false,
+        "members": [
+          "valueRequiredMessage",
+          "waitForUploadMessage"
+        ]
+      },
+      {
+        "label": "Texts: screen readers",
+        "expanded": false,
+        "members": [
+          "stopText",
+          "dismissText"
+        ]
+      }
+    ],
+    "dependencies": [],
+    "jsx": "(() => {\n  const { env, useText } = B;\n  const isDev = env === 'dev';\n  const props = typeof resolveProps === 'undefined' ? options : resolveProps();\n\n  const {\n    className,\n    disabled,\n    required,\n    value,\n    assetProperty,\n    maxFileSize,\n    onChange,\n  } = props;\n\n  const textOf = isDev ? (text) => useText(text) : (text) => text;\n  const label = textOf(props.label);\n  const helperText = textOf(props.helperText);\n  const allowedFileTypes = String(textOf(props.allowedFileTypes) || '').trim();\n  const maxFiles = parseInt(textOf(props.maxFiles), 10) || 0;\n  const texts = {\n    dropTitle: textOf(props.dropTitle),\n    choose: textOf(props.chooseText),\n    done: textOf(props.doneText),\n    uploading: textOf(props.uploadingText),\n    remove: textOf(props.removeText),\n    stop: textOf(props.stopText),\n    dismiss: textOf(props.dismissText),\n    chooseOther: textOf(props.chooseOtherText),\n    failed: textOf(props.failedText),\n    tooLarge: textOf(props.tooLargeText),\n    wrongType: textOf(props.wrongTypeText),\n    tooMany: textOf(props.tooManyText),\n    uploadFailed: textOf(props.uploadFailedText),\n    required: textOf(props.valueRequiredMessage),\n    waitForUpload: textOf(props.waitForUploadMessage),\n  };\n\n  const fill = (template, values) =>\n    String(template || '').replace(/\\{(\\w+)\\}/g, (match, key) =>\n      key in values ? String(values[key]) : match,\n    );\n\n  const sizeLabel = (bytes) => {\n    const size = Number(bytes) || 0;\n    if (size < 1024) return `${size} B`;\n    if (size < 1024 * 1024) return `${Math.round(size / 1024)} kB`;\n    if (size < 1024 * 1024 * 1024) {\n      const mb = size / (1024 * 1024);\n      return `${mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)} MB`;\n    }\n    return `${Math.round((size / (1024 * 1024 * 1024)) * 10) / 10} GB`;\n  };\n\n  const nameFromUrl = (url) => {\n    try {\n      const path = new URL(url, window.location.href).pathname;\n      return decodeURIComponent(path.split('/').pop() || url);\n    } catch (e) {\n      return String(url);\n    }\n  };\n\n  const toItems = (raw) => {\n    if (raw === null || raw === undefined || raw === '') return [];\n    if (typeof raw === 'string') {\n      try {\n        return toItems(JSON.parse(raw));\n      } catch (e) {\n        return [raw];\n      }\n    }\n    if (Array.isArray(raw)) {\n      return raw.filter((item) => item !== null && item !== '');\n    }\n    return [raw];\n  };\n\n  const rowOfItem = (item, index) => {\n    const isObject = typeof item === 'object';\n    const url = isObject ? item.url || '' : String(item);\n    return {\n      id: `existing-${index}`,\n      name: (isObject && (item.name || item.fileName)) || nameFromUrl(url),\n      size: isObject ? item.size : undefined,\n      status: 'done',\n      url,\n      ref: isObject ? item.reference || url : url,\n      existing: true,\n    };\n  };\n\n  const sampleRows = [\n    { id: 's1', name: 'letter.pdf', size: 98304, status: 'done', url: '#' },\n    {\n      id: 's2',\n      name: 'house_rules.docx',\n      size: 40960,\n      status: 'uploading',\n      percent: 60,\n    },\n    {\n      id: 's3',\n      name: 'entrance.mp4',\n      size: 88080384,\n      status: 'failed',\n      reason: fill(texts.tooLarge, { max: '20 MB', size: '84 MB' }),\n    },\n  ];\n\n  const idRef = useRef(null);\n  if (idRef.current === null) {\n    idRef.current = `multi-file-upload-${Math.random().toString(36).slice(2, 9)}`;\n  }\n  const baseId = idRef.current;\n\n  const [rows, setRows] = useState(() => toItems(value).map(rowOfItem));\n  const [dragActive, setDragActive] = useState(false);\n  const [errorMessage, setErrorMessage] = useState('');\n  const [announcement, setAnnouncement] = useState('');\n  const rowsRef = useRef(rows);\n  const requestsRef = useRef({});\n  const artifactRef = useRef(null);\n  const fileInputRef = useRef(null);\n  const replaceInputRef = useRef(null);\n  const replaceIdRef = useRef(null);\n  const chooseRef = useRef(null);\n  const validityRef = useRef(null);\n  const lastEmittedRef = useRef(JSON.stringify(toItems(value)));\n  const onChangeRef = useRef(onChange);\n  const counterRef = useRef(0);\n\n  useEffect(() => {\n    onChangeRef.current = onChange;\n  });\n\n  useEffect(() => {\n    rowsRef.current = rows;\n  }, [rows]);\n\n  useEffect(() => {\n    if (isDev) {\n      return;\n    }\n    const incoming = JSON.stringify(toItems(value));\n    if (incoming === lastEmittedRef.current) return;\n    lastEmittedRef.current = incoming;\n    setRows((previous) => [\n      ...toItems(value).map(rowOfItem),\n      ...previous.filter((row) => !row.existing && row.status !== 'done'),\n    ]);\n  }, [value]);\n\n  useEffect(() => {\n    if (isDev) {\n      return;\n    }\n    const emitted = rows\n      .filter((row) => row.status === 'done')\n      .map((row) => row.ref);\n    const serialised = JSON.stringify(emitted);\n    if (serialised === lastEmittedRef.current) return;\n    lastEmittedRef.current = serialised;\n    if (onChangeRef.current) onChangeRef.current(emitted);\n  }, [rows]);\n\n  useEffect(() => {\n    if (isDev) {\n      return undefined;\n    }\n    return () => {\n      Object.values(requestsRef.current).forEach((request) => request.abort());\n      rowsRef.current.forEach((row) => {\n        if (row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n      });\n    };\n  }, []);\n\n  const uploading = rows.some((row) => row.status === 'uploading');\n  const doneCount = rows.filter((row) => row.status === 'done').length;\n  const validityMessage = uploading\n    ? texts.waitForUpload || 'Wait for the upload to finish'\n    : required && doneCount === 0\n      ? texts.required || 'This field is required'\n      : '';\n\n  useEffect(() => {\n    if (isDev) {\n      return;\n    }\n    if (validityRef.current) {\n      validityRef.current.setCustomValidity(validityMessage);\n    }\n    if (errorMessage) setErrorMessage(validityMessage);\n  }, [validityMessage]);\n\n  const updateRow = (id, changes) =>\n    setRows((previous) =>\n      previous.map((row) => (row.id === id ? { ...row, ...changes } : row)),\n    );\n\n  const failRow = (id, reason, name) => {\n    updateRow(id, { status: 'failed', reason, percent: undefined });\n    setAnnouncement(`${name}: ${fill(texts.failed, { reason })}`);\n  };\n\n  const loadArtifact = () => {\n    if (!artifactRef.current) {\n      artifactRef.current = fetch('/static/artifact.json').then((response) => {\n        if (!response.ok) throw new Error(`artifact ${response.status}`);\n        return response.json();\n      });\n    }\n    return artifactRef.current;\n  };\n\n  const propertyIdOf = (option) => {\n    if (Array.isArray(option)) return option[0];\n    if (option && typeof option === 'object') return propertyIdOf(option.id);\n    return option;\n  };\n\n  const tokenOf = () => {\n    const fromStorage = localStorage.getItem('TOKEN');\n    if (fromStorage) return fromStorage;\n    const cookie = document.cookie\n      .split('; ')\n      .find((part) => part.startsWith('betty_jwt='));\n    return cookie ? cookie.split('=')[1] : null;\n  };\n\n  const requestUpload = async (file) => {\n    const artifact = await loadArtifact();\n    const property = artifact.properties[propertyIdOf(assetProperty)];\n    const model = property && artifact.models[property.modelId];\n    if (!property || !model) {\n      throw new Error('Choose a model and an asset property');\n    }\n    const token = tokenOf();\n    const response = await fetch(\n      `${artifact.apiUrl}/${artifact.applicationId}`,\n      {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json',\n          ...(token ? { Authorization: `Bearer ${token}` } : {}),\n        },\n        body: JSON.stringify({\n          operationName: 'GenerateFileUploadRequest',\n          query:\n            'mutation GenerateFileUploadRequest($modelName: String!, $propertyName: String!, $contentType: String!, $fileName: String!) { generateFileUploadRequest(modelName: $modelName, propertyName: $propertyName, contentType: $contentType, fileName: $fileName) { ... on PresignedPostRequest { reference fields url } } }',\n          variables: {\n            modelName: model.name,\n            propertyName: property.name,\n            contentType: file.type || 'application/octet-stream',\n            fileName: file.name,\n          },\n        }),\n      },\n    );\n    const { data, errors } = await response.json();\n    if (errors && errors.length) throw new Error(errors[0].message);\n    const request = data && data.generateFileUploadRequest;\n    if (!request || !request.url) throw new Error('No upload request');\n    return request;\n  };\n\n  const sendFile = (id, file, request) =>\n    new Promise((resolve, reject) => {\n      const fields =\n        typeof request.fields === 'string'\n          ? JSON.parse(request.fields)\n          : request.fields || {};\n      const formData = new FormData();\n      Object.entries(fields).forEach(([key, fieldValue]) =>\n        formData.append(key, fieldValue),\n      );\n      formData.append('file', file);\n      const xhr = new XMLHttpRequest();\n      requestsRef.current[id] = xhr;\n      xhr.upload.onprogress = (event) => {\n        if (event.lengthComputable) {\n          updateRow(id, {\n            percent: Math.min(\n              99,\n              Math.round((event.loaded / event.total) * 100),\n            ),\n          });\n        }\n      };\n      xhr.onload = () => {\n        delete requestsRef.current[id];\n        if (xhr.status >= 200 && xhr.status < 300) {\n          resolve();\n          return;\n        }\n        const xml = new DOMParser().parseFromString(\n          xhr.responseText || '',\n          'text/xml',\n        );\n        const message = xml.querySelector('Message');\n        reject(new Error(message ? message.textContent : ''));\n      };\n      xhr.onerror = () => {\n        delete requestsRef.current[id];\n        reject(new Error(''));\n      };\n      xhr.onabort = () => {\n        delete requestsRef.current[id];\n        reject(new Error('aborted'));\n      };\n      xhr.open('POST', request.url);\n      xhr.send(formData);\n    });\n\n  const upload = async (id, file) => {\n    try {\n      const request = await requestUpload(file);\n      if (!rowsRef.current.some((row) => row.id === id)) return;\n      await sendFile(id, file, request);\n      updateRow(id, {\n        status: 'done',\n        percent: 100,\n        ref: request.reference,\n        objectUrl: URL.createObjectURL(file),\n      });\n      setAnnouncement(`${file.name}: ${texts.done}`);\n    } catch (error) {\n      if (error && error.message === 'aborted') return;\n      if (!rowsRef.current.some((row) => row.id === id)) return;\n      failRow(id, (error && error.message) || texts.uploadFailed, file.name);\n    }\n  };\n\n  const typeAllowed = (file) => {\n    if (!allowedFileTypes || allowedFileTypes === '*') return true;\n    const name = file.name.toLowerCase();\n    const type = (file.type || '').toLowerCase();\n    return allowedFileTypes\n      .split(',')\n      .map((pattern) => pattern.trim().toLowerCase())\n      .filter(Boolean)\n      .some((pattern) => {\n        if (pattern.startsWith('.')) return name.endsWith(pattern);\n        if (pattern.endsWith('/*'))\n          return type.startsWith(pattern.slice(0, -1));\n        return type === pattern;\n      });\n  };\n\n  const addFiles = (files, replaceId) => {\n    if (disabled || !files.length) return;\n    const kept = rowsRef.current.filter((row) => row.id !== replaceId);\n    let active = kept.filter((row) => row.status !== 'failed').length;\n    const added = files.map((file) => {\n      counterRef.current += 1;\n      const id = `${baseId}-${counterRef.current}`;\n      const base = { id, name: file.name, size: file.size };\n      if (!typeAllowed(file)) {\n        return { ...base, status: 'failed', reason: texts.wrongType };\n      }\n      if (maxFileSize && file.size > maxFileSize) {\n        return {\n          ...base,\n          status: 'failed',\n          reason: fill(texts.tooLarge, {\n            max: sizeLabel(maxFileSize),\n            size: sizeLabel(file.size),\n          }),\n        };\n      }\n      if (maxFiles && active >= maxFiles) {\n        return {\n          ...base,\n          status: 'failed',\n          reason: fill(texts.tooMany, { max: maxFiles }),\n        };\n      }\n      active += 1;\n      return { ...base, status: 'uploading', percent: 0, file };\n    });\n    const replaced = rowsRef.current.find((row) => row.id === replaceId);\n    const next = replaced\n      ? kept\n          .slice(0, rowsRef.current.indexOf(replaced))\n          .concat(added, kept.slice(rowsRef.current.indexOf(replaced)))\n      : kept.concat(added);\n    rowsRef.current = next;\n    setRows(next);\n    setErrorMessage('');\n    added\n      .filter((row) => row.status === 'uploading')\n      .forEach((row) => upload(row.id, row.file));\n    added\n      .filter((row) => row.status === 'failed')\n      .forEach((row) =>\n        setAnnouncement(\n          `${row.name}: ${fill(texts.failed, { reason: row.reason })}`,\n        ),\n      );\n  };\n\n  const removeRow = (id) => {\n    const request = requestsRef.current[id];\n    if (request) request.abort();\n    const row = rowsRef.current.find((item) => item.id === id);\n    if (row && row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n    const next = rowsRef.current.filter((item) => item.id !== id);\n    rowsRef.current = next;\n    setRows(next);\n    if (chooseRef.current) chooseRef.current.focus();\n  };\n\n  const chooseFiles = () => {\n    if (fileInputRef.current) fileInputRef.current.click();\n  };\n\n  const onDropzoneClick = (event) => {\n    if (disabled || event.target.closest('button, input')) return;\n    chooseFiles();\n  };\n\n  const chooseReplacement = (id) => {\n    replaceIdRef.current = id;\n    if (replaceInputRef.current) replaceInputRef.current.click();\n  };\n\n  const onFilesChosen = (event) => {\n    addFiles(Array.from(event.target.files || []));\n    event.target.value = '';\n  };\n\n  const onReplacementChosen = (event) => {\n    addFiles(Array.from(event.target.files || []), replaceIdRef.current);\n    replaceIdRef.current = null;\n    event.target.value = '';\n  };\n\n  const onDragOver = (event) => {\n    event.preventDefault();\n    if (!disabled) setDragActive(true);\n  };\n\n  const onDragLeave = (event) => {\n    event.preventDefault();\n    setDragActive(false);\n  };\n\n  const onDrop = (event) => {\n    event.preventDefault();\n    setDragActive(false);\n    addFiles(Array.from(event.dataTransfer.files || []));\n  };\n\n  const shownRows = isDev ? sampleRows : rows;\n  const labelId = `${baseId}-label`;\n  const errorId = `${baseId}-error`;\n  const accept =\n    allowedFileTypes && allowedFileTypes !== '*' ? allowedFileTypes : undefined;\n\n  const fileIcon = (\n    <svg\n      className={classes.fileIcon}\n      viewBox=\"0 0 24 24\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    >\n      <path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\" />\n      <path d=\"M14 3v5h5\" />\n    </svg>\n  );\n\n  const crossIcon = (\n    <svg\n      className={classes.crossIcon}\n      viewBox=\"0 0 24 24\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    >\n      <path d=\"M6 6l12 12\" />\n      <path d=\"M18 6L6 18\" />\n    </svg>\n  );\n\n  return (\n    <div\n      className={`${classes.root} ${isDev ? includeStyling() : className || ''}`}\n      data-disabled={disabled ? 'true' : 'false'}\n    >\n      {(label || helperText) && (\n        <span id={labelId} className={classes.label}>\n          {label}\n          {helperText && (\n            <span className={classes.labelHint}> {helperText}</span>\n          )}\n        </span>\n      )}\n      <div\n        className={classes.list}\n        role=\"group\"\n        aria-labelledby={label ? labelId : undefined}\n      >\n        {shownRows.map((row) => (\n          <div key={row.id} className={classes.row} data-status={row.status}>\n            {fileIcon}\n            <div className={classes.name}>\n              {row.status === 'done' && (row.url || row.objectUrl) ? (\n                <a\n                  className={classes.fileLink}\n                  href={row.url || row.objectUrl}\n                  target=\"_blank\"\n                  rel=\"noopener noreferrer\"\n                >\n                  {row.name}\n                </a>\n              ) : (\n                <span className={classes.fileName}>{row.name}</span>\n              )}\n              {row.status === 'uploading' && (\n                <div\n                  className={classes.bar}\n                  role=\"progressbar\"\n                  aria-valuenow={row.percent || 0}\n                  aria-valuemin={0}\n                  aria-valuemax={100}\n                  aria-label={row.name}\n                >\n                  <span\n                    className={classes.barFill}\n                    style={{ width: `${row.percent || 0}%` }}\n                  />\n                </div>\n              )}\n              {row.status === 'failed' ? (\n                <span className={classes.reason}>\n                  {fill(texts.failed, { reason: row.reason })}\n                </span>\n              ) : (\n                <span className={classes.meta}>\n                  {row.status === 'uploading'\n                    ? fill(texts.uploading, { percent: row.percent || 0 })\n                    : [\n                        row.size !== undefined ? sizeLabel(row.size) : '',\n                        texts.done,\n                      ]\n                        .filter(Boolean)\n                        .join(' · ')}\n                </span>\n              )}\n            </div>\n            {row.status === 'done' && (\n              <button\n                type=\"button\"\n                className={classes.removeButton}\n                disabled={disabled}\n                onClick={() => removeRow(row.id)}\n                aria-label={`${texts.remove} ${row.name}`}\n              >\n                {texts.remove}\n              </button>\n            )}\n            {row.status === 'failed' && (\n              <button\n                type=\"button\"\n                className={classes.textButton}\n                disabled={disabled}\n                onClick={() => chooseReplacement(row.id)}\n              >\n                {texts.chooseOther}\n              </button>\n            )}\n            {row.status !== 'done' && (\n              <button\n                type=\"button\"\n                className={classes.iconButton}\n                disabled={disabled && row.status !== 'uploading'}\n                onClick={() => removeRow(row.id)}\n                aria-label={fill(\n                  row.status === 'uploading' ? texts.stop : texts.dismiss,\n                  { name: row.name },\n                )}\n              >\n                {crossIcon}\n              </button>\n            )}\n          </div>\n        ))}\n        <div\n          className={classes.dropzone}\n          data-active={String(dragActive)}\n          data-disabled={String(Boolean(disabled))}\n          onDragOver={onDragOver}\n          onDragEnter={onDragOver}\n          onDragLeave={onDragLeave}\n          onDrop={onDrop}\n          onClick={onDropzoneClick}\n        >\n          <svg\n            className={classes.uploadIcon}\n            viewBox=\"0 0 24 24\"\n            aria-hidden=\"true\"\n            focusable=\"false\"\n          >\n            <path d=\"M12 16V4\" />\n            <path d=\"M7 9l5-5 5 5\" />\n            <path d=\"M5 20h14\" />\n          </svg>\n          <span>\n            {texts.dropTitle}{' '}\n            <button\n              ref={chooseRef}\n              type=\"button\"\n              className={classes.chooseButton}\n              disabled={disabled}\n              onClick={chooseFiles}\n              aria-describedby={errorMessage ? errorId : undefined}\n            >\n              {texts.choose}\n            </button>\n          </span>\n          <input\n            ref={fileInputRef}\n            className={classes.hiddenInput}\n            type=\"file\"\n            multiple\n            accept={accept}\n            tabIndex={-1}\n            aria-hidden=\"true\"\n            disabled={disabled}\n            onChange={onFilesChosen}\n          />\n          <input\n            ref={replaceInputRef}\n            className={classes.hiddenInput}\n            type=\"file\"\n            accept={accept}\n            tabIndex={-1}\n            aria-hidden=\"true\"\n            disabled={disabled}\n            onChange={onReplacementChosen}\n          />\n        </div>\n      </div>\n      <input\n        ref={validityRef}\n        className={classes.hiddenInput}\n        tabIndex={-1}\n        aria-hidden=\"true\"\n        name={label}\n        value={String(doneCount)}\n        onChange={() => {}}\n        disabled={disabled}\n        onInvalid={(event) => {\n          event.preventDefault();\n          setErrorMessage(event.target.validationMessage);\n          if (chooseRef.current) chooseRef.current.focus();\n        }}\n      />\n      {errorMessage && (\n        <p id={errorId} className={classes.error} role=\"alert\">\n          {errorMessage}\n        </p>\n      )}\n      <div className={classes.srOnly} aria-live=\"polite\">\n        {announcement}\n      </div>\n    </div>\n  );\n})()",
+    "jss": "{\n  root: {\n    display: 'flex',\n    flexDirection: 'column',\n    boxSizing: 'border-box',\n    width: '100%',\n    minWidth: 0,\n    color: 'var(--bb-multi-file-upload-text, #1A1F2B)',\n    fontFamily: 'inherit',\n    '&[data-disabled=\"true\"]': {\n      opacity: 0.6,\n    },\n  },\n  label: {\n    display: 'block',\n    marginBottom: '6px',\n    fontSize: '13px',\n    lineHeight: '18px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n  },\n  labelHint: {\n    fontWeight: 400,\n  },\n  list: {\n    display: 'flex',\n    flexDirection: 'column',\n    gap: 'var(--bb-multi-file-upload-gap, 8px)',\n  },\n  row: {\n    display: 'flex',\n    alignItems: 'center',\n    gap: '10px',\n    padding: '8px 12px',\n    border: '1px solid var(--bb-multi-file-upload-border, #E0D9CF)',\n    borderRadius: 'var(--bb-multi-file-upload-radius, 8px)',\n    background: 'var(--bb-multi-file-upload-row-background, #FFFFFF)',\n    boxSizing: 'border-box',\n    '&[data-status=\"failed\"]': {\n      borderColor: 'var(--bb-multi-file-upload-danger-border, #F4C7C3)',\n      background: 'var(--bb-multi-file-upload-danger-background, #FEF3F2)',\n    },\n  },\n  fileIcon: {\n    flexShrink: 0,\n    width: '18px',\n    height: '18px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  name: {\n    flex: 1,\n    minWidth: 0,\n    display: 'flex',\n    flexDirection: 'column',\n    gap: '4px',\n  },\n  fileName: {\n    fontWeight: 600,\n    fontSize: '14px',\n    overflowWrap: 'anywhere',\n  },\n  fileLink: {\n    fontWeight: 600,\n    fontSize: '14px',\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    overflowWrap: 'anywhere',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n  },\n  meta: {\n    fontSize: '12px',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    fontVariantNumeric: 'tabular-nums',\n  },\n  reason: {\n    fontSize: '12px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n  },\n  bar: {\n    height: '4px',\n    borderRadius: '2px',\n    background: 'var(--bb-multi-file-upload-track, #F0ECE6)',\n    overflow: 'hidden',\n  },\n  barFill: {\n    display: 'block',\n    height: '100%',\n    background: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    transition: 'width 150ms linear',\n    '@media (prefers-reduced-motion: reduce)': {\n      transition: 'none',\n    },\n  },\n  removeButton: {\n    flexShrink: 0,\n    minHeight: '30px',\n    padding: '0 4px',\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    font: 'inherit',\n    fontSize: '13px',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  textButton: {\n    flexShrink: 0,\n    minHeight: '30px',\n    padding: '0 4px',\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    font: 'inherit',\n    fontSize: '13px',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  iconButton: {\n    flexShrink: 0,\n    width: '30px',\n    height: '30px',\n    padding: 0,\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    cursor: 'pointer',\n    display: 'inline-flex',\n    alignItems: 'center',\n    justifyContent: 'center',\n    '&:hover': {\n      background: 'var(--bb-multi-file-upload-track, #F0ECE6)',\n    },\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  crossIcon: {\n    width: '14px',\n    height: '14px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2.4,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  dropzone: {\n    display: 'flex',\n    flexWrap: 'wrap',\n    alignItems: 'center',\n    justifyContent: 'center',\n    gap: '8px',\n    minHeight: 'var(--bb-multi-file-upload-drop-height, 56px)',\n    padding: '8px 12px',\n    boxSizing: 'border-box',\n    border: '1.5px dashed var(--bb-multi-file-upload-drop-border, #8C95A3)',\n    borderRadius: 'var(--bb-multi-file-upload-radius, 8px)',\n    background: 'var(--bb-multi-file-upload-drop-background, #FBF9F6)',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    fontSize: '13px',\n    textAlign: 'center',\n    cursor: 'pointer',\n    '&:hover': {\n      background: 'var(--bb-multi-file-upload-drop-active-background, #F3EEE8)',\n    },\n    '&[data-disabled=\"true\"]': {\n      cursor: 'not-allowed',\n      background: 'var(--bb-multi-file-upload-drop-background, #FBF9F6)',\n    },\n    '&[data-active=\"true\"]': {\n      borderColor: 'var(--bb-multi-file-upload-primary, #3A475F)',\n      background: 'var(--bb-multi-file-upload-drop-active-background, #F3EEE8)',\n    },\n  },\n  uploadIcon: {\n    flexShrink: 0,\n    width: '18px',\n    height: '18px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  chooseButton: {\n    minHeight: '24px',\n    padding: 0,\n    border: 0,\n    background: 'transparent',\n    font: 'inherit',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    textDecoration: 'underline',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  hiddenInput: {\n    position: 'absolute',\n    width: '1px',\n    height: '1px',\n    padding: 0,\n    margin: '-1px',\n    overflow: 'hidden',\n    clip: 'rect(0, 0, 0, 0)',\n    whiteSpace: 'nowrap',\n    border: 0,\n    opacity: 0,\n    pointerEvents: 'none',\n  },\n  error: {\n    margin: '6px 0 0',\n    fontSize: '13px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n  },\n  srOnly: {\n    position: 'absolute',\n    width: '1px',\n    height: '1px',\n    padding: 0,\n    margin: '-1px',\n    overflow: 'hidden',\n    clip: 'rect(0, 0, 0, 0)',\n    whiteSpace: 'nowrap',\n    border: 0,\n  },\n}",
+    "example": "<Form onSubmit={() => {}} layout=\"vertical\" buttonText=\"Save step\">\n  <MultiFileUpload\n    property=\"attachments\"\n    label=\"Files\"\n    helperText=\"(optional, several at once, max. 20 MB per file)\"\n    maxFileSize={20971520}\n    required={false}\n    disabled={false}\n  />\n</Form>",
+    "metadata": "{\n  \"type\": \"INPUT_COMPONENT\",\n  \"allowedTypes\": []\n}",
+    "transpiledJsx": "(() => {\n  const {\n    env,\n    useText\n  } = B;\n  const isDev = env === 'dev';\n  const props = typeof resolveProps === 'undefined' ? options : resolveProps();\n  const {\n    className,\n    disabled,\n    required,\n    value,\n    assetProperty,\n    maxFileSize,\n    onChange\n  } = props;\n  const textOf = isDev ? text => useText(text) : text => text;\n  const label = textOf(props.label);\n  const helperText = textOf(props.helperText);\n  const allowedFileTypes = String(textOf(props.allowedFileTypes) || '').trim();\n  const maxFiles = parseInt(textOf(props.maxFiles), 10) || 0;\n  const texts = {\n    dropTitle: textOf(props.dropTitle),\n    choose: textOf(props.chooseText),\n    done: textOf(props.doneText),\n    uploading: textOf(props.uploadingText),\n    remove: textOf(props.removeText),\n    stop: textOf(props.stopText),\n    dismiss: textOf(props.dismissText),\n    chooseOther: textOf(props.chooseOtherText),\n    failed: textOf(props.failedText),\n    tooLarge: textOf(props.tooLargeText),\n    wrongType: textOf(props.wrongTypeText),\n    tooMany: textOf(props.tooManyText),\n    uploadFailed: textOf(props.uploadFailedText),\n    required: textOf(props.valueRequiredMessage),\n    waitForUpload: textOf(props.waitForUploadMessage)\n  };\n  const fill = (template, values) => String(template || '').replace(/\\{(\\w+)\\}/g, (match, key) => key in values ? String(values[key]) : match);\n  const sizeLabel = bytes => {\n    const size = Number(bytes) || 0;\n    if (size < 1024) return `${size} B`;\n    if (size < 1024 * 1024) return `${Math.round(size / 1024)} kB`;\n    if (size < 1024 * 1024 * 1024) {\n      const mb = size / (1024 * 1024);\n      return `${mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)} MB`;\n    }\n    return `${Math.round(size / (1024 * 1024 * 1024) * 10) / 10} GB`;\n  };\n  const nameFromUrl = url => {\n    try {\n      const path = new URL(url, window.location.href).pathname;\n      return decodeURIComponent(path.split('/').pop() || url);\n    } catch (e) {\n      return String(url);\n    }\n  };\n  const toItems = raw => {\n    if (raw === null || raw === undefined || raw === '') return [];\n    if (typeof raw === 'string') {\n      try {\n        return toItems(JSON.parse(raw));\n      } catch (e) {\n        return [raw];\n      }\n    }\n    if (Array.isArray(raw)) {\n      return raw.filter(item => item !== null && item !== '');\n    }\n    return [raw];\n  };\n  const rowOfItem = (item, index) => {\n    const isObject = typeof item === 'object';\n    const url = isObject ? item.url || '' : String(item);\n    return {\n      id: `existing-${index}`,\n      name: isObject && (item.name || item.fileName) || nameFromUrl(url),\n      size: isObject ? item.size : undefined,\n      status: 'done',\n      url,\n      ref: isObject ? item.reference || url : url,\n      existing: true\n    };\n  };\n  const sampleRows = [{\n    id: 's1',\n    name: 'letter.pdf',\n    size: 98304,\n    status: 'done',\n    url: '#'\n  }, {\n    id: 's2',\n    name: 'house_rules.docx',\n    size: 40960,\n    status: 'uploading',\n    percent: 60\n  }, {\n    id: 's3',\n    name: 'entrance.mp4',\n    size: 88080384,\n    status: 'failed',\n    reason: fill(texts.tooLarge, {\n      max: '20 MB',\n      size: '84 MB'\n    })\n  }];\n  const idRef = useRef(null);\n  if (idRef.current === null) {\n    idRef.current = `multi-file-upload-${Math.random().toString(36).slice(2, 9)}`;\n  }\n  const baseId = idRef.current;\n  const [rows, setRows] = useState(() => toItems(value).map(rowOfItem));\n  const [dragActive, setDragActive] = useState(false);\n  const [errorMessage, setErrorMessage] = useState('');\n  const [announcement, setAnnouncement] = useState('');\n  const rowsRef = useRef(rows);\n  const requestsRef = useRef({});\n  const artifactRef = useRef(null);\n  const fileInputRef = useRef(null);\n  const replaceInputRef = useRef(null);\n  const replaceIdRef = useRef(null);\n  const chooseRef = useRef(null);\n  const validityRef = useRef(null);\n  const lastEmittedRef = useRef(JSON.stringify(toItems(value)));\n  const onChangeRef = useRef(onChange);\n  const counterRef = useRef(0);\n  useEffect(() => {\n    onChangeRef.current = onChange;\n  });\n  useEffect(() => {\n    rowsRef.current = rows;\n  }, [rows]);\n  useEffect(() => {\n    if (isDev) {\n      return;\n    }\n    const incoming = JSON.stringify(toItems(value));\n    if (incoming === lastEmittedRef.current) return;\n    lastEmittedRef.current = incoming;\n    setRows(previous => [...toItems(value).map(rowOfItem), ...previous.filter(row => !row.existing && row.status !== 'done')]);\n  }, [value]);\n  useEffect(() => {\n    if (isDev) {\n      return;\n    }\n    const emitted = rows.filter(row => row.status === 'done').map(row => row.ref);\n    const serialised = JSON.stringify(emitted);\n    if (serialised === lastEmittedRef.current) return;\n    lastEmittedRef.current = serialised;\n    if (onChangeRef.current) onChangeRef.current(emitted);\n  }, [rows]);\n  useEffect(() => {\n    if (isDev) {\n      return undefined;\n    }\n    return () => {\n      Object.values(requestsRef.current).forEach(request => request.abort());\n      rowsRef.current.forEach(row => {\n        if (row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n      });\n    };\n  }, []);\n  const uploading = rows.some(row => row.status === 'uploading');\n  const doneCount = rows.filter(row => row.status === 'done').length;\n  const validityMessage = uploading ? texts.waitForUpload || 'Wait for the upload to finish' : required && doneCount === 0 ? texts.required || 'This field is required' : '';\n  useEffect(() => {\n    if (isDev) {\n      return;\n    }\n    if (validityRef.current) {\n      validityRef.current.setCustomValidity(validityMessage);\n    }\n    if (errorMessage) setErrorMessage(validityMessage);\n  }, [validityMessage]);\n  const updateRow = (id, changes) => setRows(previous => previous.map(row => row.id === id ? {\n    ...row,\n    ...changes\n  } : row));\n  const failRow = (id, reason, name) => {\n    updateRow(id, {\n      status: 'failed',\n      reason,\n      percent: undefined\n    });\n    setAnnouncement(`${name}: ${fill(texts.failed, {\n      reason\n    })}`);\n  };\n  const loadArtifact = () => {\n    if (!artifactRef.current) {\n      artifactRef.current = fetch('/static/artifact.json').then(response => {\n        if (!response.ok) throw new Error(`artifact ${response.status}`);\n        return response.json();\n      });\n    }\n    return artifactRef.current;\n  };\n  const propertyIdOf = option => {\n    if (Array.isArray(option)) return option[0];\n    if (option && typeof option === 'object') return propertyIdOf(option.id);\n    return option;\n  };\n  const tokenOf = () => {\n    const fromStorage = localStorage.getItem('TOKEN');\n    if (fromStorage) return fromStorage;\n    const cookie = document.cookie.split('; ').find(part => part.startsWith('betty_jwt='));\n    return cookie ? cookie.split('=')[1] : null;\n  };\n  const requestUpload = async file => {\n    const artifact = await loadArtifact();\n    const property = artifact.properties[propertyIdOf(assetProperty)];\n    const model = property && artifact.models[property.modelId];\n    if (!property || !model) {\n      throw new Error('Choose a model and an asset property');\n    }\n    const token = tokenOf();\n    const response = await fetch(`${artifact.apiUrl}/${artifact.applicationId}`, {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n        ...(token ? {\n          Authorization: `Bearer ${token}`\n        } : {})\n      },\n      body: JSON.stringify({\n        operationName: 'GenerateFileUploadRequest',\n        query: 'mutation GenerateFileUploadRequest($modelName: String!, $propertyName: String!, $contentType: String!, $fileName: String!) { generateFileUploadRequest(modelName: $modelName, propertyName: $propertyName, contentType: $contentType, fileName: $fileName) { ... on PresignedPostRequest { reference fields url } } }',\n        variables: {\n          modelName: model.name,\n          propertyName: property.name,\n          contentType: file.type || 'application/octet-stream',\n          fileName: file.name\n        }\n      })\n    });\n    const {\n      data,\n      errors\n    } = await response.json();\n    if (errors && errors.length) throw new Error(errors[0].message);\n    const request = data && data.generateFileUploadRequest;\n    if (!request || !request.url) throw new Error('No upload request');\n    return request;\n  };\n  const sendFile = (id, file, request) => new Promise((resolve, reject) => {\n    const fields = typeof request.fields === 'string' ? JSON.parse(request.fields) : request.fields || {};\n    const formData = new FormData();\n    Object.entries(fields).forEach(([key, fieldValue]) => formData.append(key, fieldValue));\n    formData.append('file', file);\n    const xhr = new XMLHttpRequest();\n    requestsRef.current[id] = xhr;\n    xhr.upload.onprogress = event => {\n      if (event.lengthComputable) {\n        updateRow(id, {\n          percent: Math.min(99, Math.round(event.loaded / event.total * 100))\n        });\n      }\n    };\n    xhr.onload = () => {\n      delete requestsRef.current[id];\n      if (xhr.status >= 200 && xhr.status < 300) {\n        resolve();\n        return;\n      }\n      const xml = new DOMParser().parseFromString(xhr.responseText || '', 'text/xml');\n      const message = xml.querySelector('Message');\n      reject(new Error(message ? message.textContent : ''));\n    };\n    xhr.onerror = () => {\n      delete requestsRef.current[id];\n      reject(new Error(''));\n    };\n    xhr.onabort = () => {\n      delete requestsRef.current[id];\n      reject(new Error('aborted'));\n    };\n    xhr.open('POST', request.url);\n    xhr.send(formData);\n  });\n  const upload = async (id, file) => {\n    try {\n      const request = await requestUpload(file);\n      if (!rowsRef.current.some(row => row.id === id)) return;\n      await sendFile(id, file, request);\n      updateRow(id, {\n        status: 'done',\n        percent: 100,\n        ref: request.reference,\n        objectUrl: URL.createObjectURL(file)\n      });\n      setAnnouncement(`${file.name}: ${texts.done}`);\n    } catch (error) {\n      if (error && error.message === 'aborted') return;\n      if (!rowsRef.current.some(row => row.id === id)) return;\n      failRow(id, error && error.message || texts.uploadFailed, file.name);\n    }\n  };\n  const typeAllowed = file => {\n    if (!allowedFileTypes || allowedFileTypes === '*') return true;\n    const name = file.name.toLowerCase();\n    const type = (file.type || '').toLowerCase();\n    return allowedFileTypes.split(',').map(pattern => pattern.trim().toLowerCase()).filter(Boolean).some(pattern => {\n      if (pattern.startsWith('.')) return name.endsWith(pattern);\n      if (pattern.endsWith('/*')) return type.startsWith(pattern.slice(0, -1));\n      return type === pattern;\n    });\n  };\n  const addFiles = (files, replaceId) => {\n    if (disabled || !files.length) return;\n    const kept = rowsRef.current.filter(row => row.id !== replaceId);\n    let active = kept.filter(row => row.status !== 'failed').length;\n    const added = files.map(file => {\n      counterRef.current += 1;\n      const id = `${baseId}-${counterRef.current}`;\n      const base = {\n        id,\n        name: file.name,\n        size: file.size\n      };\n      if (!typeAllowed(file)) {\n        return {\n          ...base,\n          status: 'failed',\n          reason: texts.wrongType\n        };\n      }\n      if (maxFileSize && file.size > maxFileSize) {\n        return {\n          ...base,\n          status: 'failed',\n          reason: fill(texts.tooLarge, {\n            max: sizeLabel(maxFileSize),\n            size: sizeLabel(file.size)\n          })\n        };\n      }\n      if (maxFiles && active >= maxFiles) {\n        return {\n          ...base,\n          status: 'failed',\n          reason: fill(texts.tooMany, {\n            max: maxFiles\n          })\n        };\n      }\n      active += 1;\n      return {\n        ...base,\n        status: 'uploading',\n        percent: 0,\n        file\n      };\n    });\n    const replaced = rowsRef.current.find(row => row.id === replaceId);\n    const next = replaced ? kept.slice(0, rowsRef.current.indexOf(replaced)).concat(added, kept.slice(rowsRef.current.indexOf(replaced))) : kept.concat(added);\n    rowsRef.current = next;\n    setRows(next);\n    setErrorMessage('');\n    added.filter(row => row.status === 'uploading').forEach(row => upload(row.id, row.file));\n    added.filter(row => row.status === 'failed').forEach(row => setAnnouncement(`${row.name}: ${fill(texts.failed, {\n      reason: row.reason\n    })}`));\n  };\n  const removeRow = id => {\n    const request = requestsRef.current[id];\n    if (request) request.abort();\n    const row = rowsRef.current.find(item => item.id === id);\n    if (row && row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n    const next = rowsRef.current.filter(item => item.id !== id);\n    rowsRef.current = next;\n    setRows(next);\n    if (chooseRef.current) chooseRef.current.focus();\n  };\n  const chooseFiles = () => {\n    if (fileInputRef.current) fileInputRef.current.click();\n  };\n  const onDropzoneClick = event => {\n    if (disabled || event.target.closest('button, input')) return;\n    chooseFiles();\n  };\n  const chooseReplacement = id => {\n    replaceIdRef.current = id;\n    if (replaceInputRef.current) replaceInputRef.current.click();\n  };\n  const onFilesChosen = event => {\n    addFiles(Array.from(event.target.files || []));\n    event.target.value = '';\n  };\n  const onReplacementChosen = event => {\n    addFiles(Array.from(event.target.files || []), replaceIdRef.current);\n    replaceIdRef.current = null;\n    event.target.value = '';\n  };\n  const onDragOver = event => {\n    event.preventDefault();\n    if (!disabled) setDragActive(true);\n  };\n  const onDragLeave = event => {\n    event.preventDefault();\n    setDragActive(false);\n  };\n  const onDrop = event => {\n    event.preventDefault();\n    setDragActive(false);\n    addFiles(Array.from(event.dataTransfer.files || []));\n  };\n  const shownRows = isDev ? sampleRows : rows;\n  const labelId = `${baseId}-label`;\n  const errorId = `${baseId}-error`;\n  const accept = allowedFileTypes && allowedFileTypes !== '*' ? allowedFileTypes : undefined;\n  const fileIcon = /*#__PURE__*/React.createElement(\"svg\", {\n    className: classes.fileIcon,\n    viewBox: \"0 0 24 24\",\n    \"aria-hidden\": \"true\",\n    focusable: \"false\"\n  }, /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"\n  }), /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M14 3v5h5\"\n  }));\n  const crossIcon = /*#__PURE__*/React.createElement(\"svg\", {\n    className: classes.crossIcon,\n    viewBox: \"0 0 24 24\",\n    \"aria-hidden\": \"true\",\n    focusable: \"false\"\n  }, /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M6 6l12 12\"\n  }), /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M18 6L6 18\"\n  }));\n  return /*#__PURE__*/React.createElement(\"div\", {\n    className: `${classes.root} ${isDev ? includeStyling() : className || ''}`,\n    \"data-disabled\": disabled ? 'true' : 'false'\n  }, (label || helperText) && /*#__PURE__*/React.createElement(\"span\", {\n    id: labelId,\n    className: classes.label\n  }, label, helperText && /*#__PURE__*/React.createElement(\"span\", {\n    className: classes.labelHint\n  }, \" \", helperText)), /*#__PURE__*/React.createElement(\"div\", {\n    className: classes.list,\n    role: \"group\",\n    \"aria-labelledby\": label ? labelId : undefined\n  }, shownRows.map(row => /*#__PURE__*/React.createElement(\"div\", {\n    key: row.id,\n    className: classes.row,\n    \"data-status\": row.status\n  }, fileIcon, /*#__PURE__*/React.createElement(\"div\", {\n    className: classes.name\n  }, row.status === 'done' && (row.url || row.objectUrl) ? /*#__PURE__*/React.createElement(\"a\", {\n    className: classes.fileLink,\n    href: row.url || row.objectUrl,\n    target: \"_blank\",\n    rel: \"noopener noreferrer\"\n  }, row.name) : /*#__PURE__*/React.createElement(\"span\", {\n    className: classes.fileName\n  }, row.name), row.status === 'uploading' && /*#__PURE__*/React.createElement(\"div\", {\n    className: classes.bar,\n    role: \"progressbar\",\n    \"aria-valuenow\": row.percent || 0,\n    \"aria-valuemin\": 0,\n    \"aria-valuemax\": 100,\n    \"aria-label\": row.name\n  }, /*#__PURE__*/React.createElement(\"span\", {\n    className: classes.barFill,\n    style: {\n      width: `${row.percent || 0}%`\n    }\n  })), row.status === 'failed' ? /*#__PURE__*/React.createElement(\"span\", {\n    className: classes.reason\n  }, fill(texts.failed, {\n    reason: row.reason\n  })) : /*#__PURE__*/React.createElement(\"span\", {\n    className: classes.meta\n  }, row.status === 'uploading' ? fill(texts.uploading, {\n    percent: row.percent || 0\n  }) : [row.size !== undefined ? sizeLabel(row.size) : '', texts.done].filter(Boolean).join(' · '))), row.status === 'done' && /*#__PURE__*/React.createElement(\"button\", {\n    type: \"button\",\n    className: classes.removeButton,\n    disabled: disabled,\n    onClick: () => removeRow(row.id),\n    \"aria-label\": `${texts.remove} ${row.name}`\n  }, texts.remove), row.status === 'failed' && /*#__PURE__*/React.createElement(\"button\", {\n    type: \"button\",\n    className: classes.textButton,\n    disabled: disabled,\n    onClick: () => chooseReplacement(row.id)\n  }, texts.chooseOther), row.status !== 'done' && /*#__PURE__*/React.createElement(\"button\", {\n    type: \"button\",\n    className: classes.iconButton,\n    disabled: disabled && row.status !== 'uploading',\n    onClick: () => removeRow(row.id),\n    \"aria-label\": fill(row.status === 'uploading' ? texts.stop : texts.dismiss, {\n      name: row.name\n    })\n  }, crossIcon))), /*#__PURE__*/React.createElement(\"div\", {\n    className: classes.dropzone,\n    \"data-active\": String(dragActive),\n    \"data-disabled\": String(Boolean(disabled)),\n    onDragOver: onDragOver,\n    onDragEnter: onDragOver,\n    onDragLeave: onDragLeave,\n    onDrop: onDrop,\n    onClick: onDropzoneClick\n  }, /*#__PURE__*/React.createElement(\"svg\", {\n    className: classes.uploadIcon,\n    viewBox: \"0 0 24 24\",\n    \"aria-hidden\": \"true\",\n    focusable: \"false\"\n  }, /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M12 16V4\"\n  }), /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M7 9l5-5 5 5\"\n  }), /*#__PURE__*/React.createElement(\"path\", {\n    d: \"M5 20h14\"\n  })), /*#__PURE__*/React.createElement(\"span\", null, texts.dropTitle, ' ', /*#__PURE__*/React.createElement(\"button\", {\n    ref: chooseRef,\n    type: \"button\",\n    className: classes.chooseButton,\n    disabled: disabled,\n    onClick: chooseFiles,\n    \"aria-describedby\": errorMessage ? errorId : undefined\n  }, texts.choose)), /*#__PURE__*/React.createElement(\"input\", {\n    ref: fileInputRef,\n    className: classes.hiddenInput,\n    type: \"file\",\n    multiple: true,\n    accept: accept,\n    tabIndex: -1,\n    \"aria-hidden\": \"true\",\n    disabled: disabled,\n    onChange: onFilesChosen\n  }), /*#__PURE__*/React.createElement(\"input\", {\n    ref: replaceInputRef,\n    className: classes.hiddenInput,\n    type: \"file\",\n    accept: accept,\n    tabIndex: -1,\n    \"aria-hidden\": \"true\",\n    disabled: disabled,\n    onChange: onReplacementChosen\n  }))), /*#__PURE__*/React.createElement(\"input\", {\n    ref: validityRef,\n    className: classes.hiddenInput,\n    tabIndex: -1,\n    \"aria-hidden\": \"true\",\n    name: label,\n    value: String(doneCount),\n    onChange: () => {},\n    disabled: disabled,\n    onInvalid: event => {\n      event.preventDefault();\n      setErrorMessage(event.target.validationMessage);\n      if (chooseRef.current) chooseRef.current.focus();\n    }\n  }), errorMessage && /*#__PURE__*/React.createElement(\"p\", {\n    id: errorId,\n    className: classes.error,\n    role: \"alert\"\n  }, errorMessage), /*#__PURE__*/React.createElement(\"div\", {\n    className: classes.srOnly,\n    \"aria-live\": \"polite\"\n  }, announcement));\n})()"
+  }
+]

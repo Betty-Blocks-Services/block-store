@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/heading</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/heading" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-2" transform="translate(8.000000, 4.000000)">
+            <text id="Heading" font-family="Fustat-Bold, Fustat" font-size="14" font-weight="bold" fill="#666D85">
+                <tspan x="0" y="14">Heading</tspan>
+            </text>
+            <path d="M0,21 L70,21 L70,24 L0,24 L0,21 Z M0,27 L70,27 L70,30 L0,30 L0,27 Z M0,33 L53,33 L53,36 L0,36 L0,33 Z" id="Combined-Shape" fill="#DADDE4"></path>
+        </g>
+    </g>
+</svg>

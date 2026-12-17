@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "loadPreviousPage",
+  "label": "Load previous page",
+  "description": "Loads the previous page of a collection page variable",
+  "index": 6,
+  "options": [
+    {
+      "meta": {
+        "type": "CollectionVariable",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "collection",
+      "label": "Collection",
+      "info": "The collection page variable to load the previous page for"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "paginationSetter",
+      "option": "collection"
+    },
+    {
+      "type": "paginationMetadata",
+      "option": "collection"
+    }
+  ]
+}

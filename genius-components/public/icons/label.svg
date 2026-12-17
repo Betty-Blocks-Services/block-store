@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/label</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/label" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" font-family="Fustat-Regular, Fustat" font-size="14" font-weight="normal">
+        <text id="Label" fill="#666D85">
+            <tspan x="26.98" y="29">Label</tspan>
+        </text>
+    </g>
+</svg>

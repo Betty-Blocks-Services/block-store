@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "loadNextPage",
+  "label": "Load next page",
+  "description": "Loads the next page of a collection page variable",
+  "index": 5,
+  "options": [
+    {
+      "meta": {
+        "type": "CollectionVariable",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "collection",
+      "label": "Collection",
+      "info": "The collection page variable to load the next page for"
+    }
+  ],
+  "arguments": [
+    {
+      "type": "paginationSetter",
+      "option": "collection"
+    },
+    {
+      "type": "paginationMetadata",
+      "option": "collection"
+    }
+  ]
+}

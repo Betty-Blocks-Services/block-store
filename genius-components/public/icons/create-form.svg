@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Bootstrap / Create form</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="25" height="11" rx="2"></rect>
+        <filter x="-4.0%" y="-9.1%" width="108.0%" height="118.2%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="-2" in="SourceAlpha" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.854901961   0 0 0 0 0.866666667   0 0 0 0 0.894117647  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="Icon-/-Bootstrap-/-Create-form" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-3" transform="translate(11.000000, 6.000000)">
+            <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="0.5" y="0.5" width="63" height="10" rx="2"></rect>
+            <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                <rect id="Rectangle" x="0" y="0" width="30" height="3" rx="1.5"></rect>
+            </g>
+        </g>
+        <g id="Group-3-Copy" transform="translate(11.000000, 19.000000)">
+            <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="0.5" y="0.5" width="63" height="10" rx="2"></rect>
+            <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                <rect id="Rectangle" x="0" y="0" width="21" height="3" rx="1.5"></rect>
+            </g>
+        </g>
+        <g id="Group-3-Copy-2" transform="translate(11.000000, 32.000000)">
+            <g id="Rectangle-19">
+                <use fill="#F7F8FA" fill-rule="evenodd" xlink:href="#path-1"></use>
+                <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                <rect stroke="#DADDE4" stroke-width="1" stroke-linejoin="square" x="0.5" y="0.5" width="24" height="10" rx="2"></rect>
+            </g>
+            <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                <rect id="Rectangle" x="0" y="0" width="15" height="2" rx="1"></rect>
+            </g>
+        </g>
+        <g id="Icon-/-16-/-Badge-collection" transform="translate(65.000000, 28.000000)">
+            <g id="🎨-Background" transform="translate(1.250000, 1.250000)" fill="#FFFFFF">
+                <path d="M8.75,0 C13.5824916,-8.87714298e-16 17.5,3.91750844 17.5,8.75 C17.5,13.5824916 13.5824916,17.5 8.75,17.5 C3.91750844,17.5 -9.08902892e-13,13.5824916 -9.09494702e-13,8.75 C-9.10086511e-13,3.91750844 3.91750844,8.87714298e-16 8.75,0 Z" id="Background-color"></path>
+            </g>
+            <path d="M10,2 C14.418278,2 18,5.581722 18,10 C18,14.418278 14.418278,18 10,18 C5.581722,18 2,14.418278 2,10 C2,5.581722 5.581722,2 10,2 Z M10,3 C6.13400675,3 3,6.13400675 3,10 C3,13.8659932 6.13400675,17 10,17 C13.8659932,17 17,13.8659932 17,10 C17,6.13400675 13.8659932,3 10,3 Z" id="💄-Border-color" fill="#77D413"></path>
+            <g id="Icon" transform="translate(5.000000, 5.000000)" fill="#4EAF00">
+                <path d="M5.625,1.875 L5.625,4.375 L8.125,4.375 C8.470625,4.375 8.75,4.654375 8.75,5 C8.75,5.345625 8.470625,5.625 8.125,5.625 L5.625,5.625 L5.625,8.125 C5.625,8.470625 5.345625,8.75 5,8.75 C4.654375,8.75 4.375,8.470625 4.375,8.125 L4.375,5.625 L1.875,5.625 C1.529375,5.625 1.25,5.345625 1.25,5 C1.25,4.654375 1.529375,4.375 1.875,4.375 L4.375,4.375 L4.375,1.875 C4.375,1.529375 4.654375,1.25 5,1.25 C5.345625,1.25 5.625,1.529375 5.625,1.875" id="Plus"></path>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,175 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --space-1: 0.125rem;
+  --space-2: 0.25rem;
+  --space-3: 0.4rem;
+  --space-4: 0.5rem;
+  --space-5: 0.75rem;
+  --space-6: 1rem;
+  --space-7: 1.5rem;
+  --space-8: 2rem;
+
+  /* Font sizes match core-components' fontSize scale (xsmall/small/medium/large/xlarge). */
+  --text-xs: 0.625rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+
+  /* core-components' theme.border.radius is 0.25rem; radius-md is a derived larger tier. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 999px;
+
+  /*
+   * BB's app chrome (header/rail) is always dark navy regardless of the
+   * light/dark app theme, so these live outside the data-theme blocks.
+   * --color-chrome is core-components' neutralGrey900 (#343947) — the
+   * darkest neutral the design system actually publishes; there's no
+   * dedicated app-shell/chrome swatch in the source.
+   */
+  --color-chrome: #343947;
+  --color-on-chrome: #ffffff;
+  --color-on-chrome-secondary: rgba(255, 255, 255, 0.66);
+  --color-chrome-line: rgba(255, 255, 255, 0.12);
+  --color-chrome-hover: rgba(255, 255, 255, 0.08);
+  --color-chrome-active: rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme='light'] {
+  /* surface/border/text: core-components neutralGrey scale */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f7f7f9;
+  --color-surface-sunken: #eeeff4;
+  --color-border: #ccd0dd;
+  --color-text: #343947;
+  --color-text-secondary: #666d85;
+  /* accent: core-components pagesBlue500 (Pages/page-builder domain accent) */
+  --color-accent: #006bf6;
+  --color-accent-contrast: #ffffff;
+  /* brand: core-components globalTeal scale */
+  --color-brand: #11abd1;
+  --color-brand-text: #0c7892;
+  --color-brand-contrast: #ffffff;
+  --color-brand-bg: #e7f7fa;
+  --color-danger: #bb202f;
+  --color-danger-bg: #f8d7da;
+  --color-success: #177c4d;
+  --color-success-bg: #e6f6ea;
+  --color-warning: #856404;
+  --color-warning-bg: #fff3cd;
+  --color-warning-solid: #e0a800;
+  --color-info-text: #0056b3;
+  --color-info-bg: #e7f1ff;
+  --color-overlay: rgba(52, 57, 71, 0.5);
+  --color-focus-highlight-bg: rgba(0, 107, 246, 0.16);
+  /* shadow tint is core-components neutralGrey700 (#666D85); shadow-panel
+     matches its published shadow.medium value exactly. */
+  --shadow-raised: 0 1px 8px 0 rgba(102, 109, 133, 0.16);
+  --shadow-panel: 0 1px 20px 0 rgba(102, 109, 133, 0.24);
+  --shadow-popover: 0 4px 28px 0 rgba(102, 109, 133, 0.28);
+  --shadow-overlay: 0 12px 40px 0 rgba(102, 109, 133, 0.32);
+  --shadow-drag: 0 6px 24px 0 rgba(102, 109, 133, 0.3);
+}
+
+:root[data-theme='dark'] {
+  /* neutralGrey1000 as the dark base surface, with proportional lift/drop
+     for alt/sunken mirroring the previous palette's elevation pattern. */
+  --color-surface: #222328;
+  --color-surface-alt: #2b2d32;
+  --color-surface-sunken: #1e1e22;
+  --color-border: #666d85;
+  --color-text: #f7f7f9;
+  --color-text-secondary: #aab1c7;
+  --color-accent: #006bf6;
+  --color-accent-contrast: #ffffff;
+  --color-brand: #11abd1;
+  --color-brand-text: #b8e6f1;
+  --color-brand-contrast: #ffffff;
+  --color-brand-bg: rgba(17, 171, 209, 0.16);
+  --color-danger: #ff6b6b;
+  --color-danger-bg: #4a2327;
+  --color-success: #51cf66;
+  --color-success-bg: #1e3a24;
+  --color-warning: #ffd43b;
+  --color-warning-bg: #4a3d1c;
+  --color-warning-solid: #ffd43b;
+  --color-info-text: #8ab4f8;
+  --color-info-bg: #1c2b3a;
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-focus-highlight-bg: rgba(0, 107, 246, 0.24);
+  /* shadow-popover matches genius-chat's real dropdown shadow exactly. */
+  --shadow-raised: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-panel: 0 1px 20px 0 rgba(0, 0, 0, 0.3);
+  --shadow-popover: 0 6px 24px 0 rgba(0, 0, 0, 0.24);
+  --shadow-overlay: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+  --shadow-drag: 0 6px 24px 0 rgba(0, 0, 0, 0.32);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+}
+
+#root {
+  height: 100%;
+}
+
+/*
+ * Tailwind preflight stays off (see DEVELOPMENT.md's Styling section for the full
+ * rationale) — this is the minimal substitute for the one class of UA
+ * default it would otherwise fix: native form controls inheriting a
+ * browser border/background/font instead of the app's own. Scoped away
+ * from `.we-preview` (the widget-render surface) since that area must keep
+ * rendering with plain UA defaults to match the real, unstyled runtime a
+ * user's component ships into. Lives in `@layer base` (order established
+ * in tailwind.css) so a component's own utility classes always win.
+ */
+@layer base {
+  :where(button, input, select, textarea):not(.we-preview *) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(button, [type='button'], [type='reset'], [type='submit']):not(
+      .we-preview *
+    ) {
+    appearance: none;
+    border: none;
+    background-color: transparent;
+  }
+}
+
+.focus-highlight {
+  animation: focus-highlight-pulse 1.6s ease-out;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes focus-highlight-pulse {
+  0% {
+    background-color: var(--color-focus-highlight-bg);
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

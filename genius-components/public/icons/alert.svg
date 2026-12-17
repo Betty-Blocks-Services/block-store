@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/alert</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/alert" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="8.5" y="10.5" width="69" height="27" rx="2"></rect>
+        <rect id="Rectangle" fill="#DADDE4" x="36" y="10" width="1" height="27"></rect>
+        <path d="M28.8971086,29.19375 L22.4410434,18.271875 C22.350421,18.115625 22.1816758,18 22.000431,18 C21.8160613,18 21.6473161,18.115625 21.5598186,18.271875 L15.1037534,29.19375 C15.0162559,29.35 14.9537577,29.6 15.0443801,29.753125 C15.1350025,29.90625 15.3006228,30 15.4818676,30 L28.5158695,30 C28.6971143,30 28.8627346,29.90625 28.953357,29.753125 C29.0471043,29.6 28.9846061,29.346875 28.8971086,29.19375 L28.8971086,29.19375 Z M23.0004024,28.5 L21.0004596,28.5 L21.0004596,27 L23.0004024,27 L23.0004024,28.5 L23.0004024,28.5 Z M23.0004024,26 L21.0004596,26 L21.0004596,21.5 L23.0004024,21.5 L23.0004024,26 L23.0004024,26 Z" id="💡-Icon" fill="#666D85"></path>
+        <path d="M41,17 L73,17 L73,20 L41,20 L41,17 Z M41,23 L73,23 L73,26 L41,26 L41,23 Z M41,29 L65.6153846,29 L65.6153846,32 L41,32 L41,29 Z" id="Combined-Shape" fill="#666D85"></path>
+    </g>
+</svg>

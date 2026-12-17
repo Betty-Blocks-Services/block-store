@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "type": "NATIVE",
+  "name": "toggleItemInCollection",
+  "label": "Toggle item in collection",
+  "description": "Adds an item to a custom collection page variable when it is absent, removes it when it is present",
+  "index": 10,
+  "options": [
+    {
+      "meta": {
+        "type": "CollectionVariable",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "collection",
+      "label": "Custom collection",
+      "info": "The custom collection page variable (Text or Number) to toggle the item in",
+      "configuration": {
+        "allowedKinds": ["INTEGER_ARRAY", "STRING_ARRAY"]
+      }
+    },
+    {
+      "meta": {
+        "source": "collection",
+        "type": "PageVariableProperty",
+        "validations": {
+          "required": true
+        }
+      },
+      "name": "item",
+      "label": "Item to toggle",
+      "info": "The value to add or remove depending on the type of the custom collection."
+    }
+  ],
+  "arguments": [
+    {
+      "type": "variableSetter",
+      "option": "collection"
+    },
+    {
+      "type": "value",
+      "option": "item"
+    }
+  ]
+}

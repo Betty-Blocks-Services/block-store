@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Rating 3.5/5</title>
+    <defs>
+        <polygon id="path-1" points="13.3333333 4.706 8.54 4.303 6.66666667 0 4.79333333 4.3095 0 4.706 3.64 7.7805 2.54666667 12.35 6.66666667 9.9255 10.7866667 12.35 9.7 7.7805"></polygon>
+        <polygon id="path-3" points="13.3333333 4.706 8.54 4.303 6.66666667 0 4.79333333 4.3095 0 4.706 3.64 7.7805 2.54666667 12.35 6.66666667 9.9255 10.7866667 12.35 9.7 7.7805"></polygon>
+        <polygon id="path-5" points="13.3333333 4.706 8.54 4.303 6.66666667 0 4.79333333 4.3095 0 4.706 3.64 7.7805 2.54666667 12.35 6.66666667 9.9255 10.7866667 12.35 9.7 7.7805"></polygon>
+        <polygon id="path-7" points="13.3333333 4.706 8.54 4.303 6.66666667 0 4.79333333 4.3095 0 4.706 3.64 7.7805 2.54666667 12.35 6.66666667 9.9255 10.7866667 12.35 9.7 7.7805"></polygon>
+        <polygon id="path-9" points="13.3333333 4.706 8.54 4.303 6.66666667 0 4.79333333 4.3095 0 4.706 3.64 7.7805 2.54666667 12.35 6.66666667 9.9255 10.7866667 12.35 9.7 7.7805"></polygon>
+    </defs>
+    <g id="Rating-3.5/5" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="ratinng" transform="translate(8.000000, 18.000000)">
+            <g id="Icon-/-16-/-Star-/-Filled">
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <use id="🎨-Color" fill="#666D85" xlink:href="#path-1"></use>
+            </g>
+            <g id="Icon-/-16-/-Star-/-Filled-Copy-2" transform="translate(14.166667, 0.000000)">
+                <mask id="mask-4" fill="white">
+                    <use xlink:href="#path-3"></use>
+                </mask>
+                <use id="🎨-Color" fill="#666D85" xlink:href="#path-3"></use>
+            </g>
+            <g id="Icon-/-16-/-Star-/-Filled-Copy-3" transform="translate(28.333333, 0.000000)">
+                <mask id="mask-6" fill="white">
+                    <use xlink:href="#path-5"></use>
+                </mask>
+                <use id="🎨-Color" fill="#666D85" xlink:href="#path-5"></use>
+            </g>
+            <g id="star-4" transform="translate(42.500000, 0.000000)">
+                <mask id="mask-8" fill="white">
+                    <use xlink:href="#path-7"></use>
+                </mask>
+                <use id="🎨-Color" fill="#E1E3EB" xlink:href="#path-7"></use>
+                <rect id="half-shaped" fill="#666D85" mask="url(#mask-8)" x="0" y="0" width="6.67" height="13"></rect>
+            </g>
+            <g id="star-5" transform="translate(56.666667, 0.000000)">
+                <mask id="mask-10" fill="white">
+                    <use xlink:href="#path-9"></use>
+                </mask>
+                <use id="🎨-Color" fill="#E1E3EB" xlink:href="#path-9"></use>
+            </g>
+        </g>
+    </g>
+</svg>

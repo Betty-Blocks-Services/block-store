@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 57.1 (83088) - https://sketch.com -->
+    <title>Icon / Bootstrap / Accordion item</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <rect id="path-1" x="11" y="6" width="64" height="11" rx="2"></rect>
+        <mask id="mask-2" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="64" height="11" fill="white">
+            <use xlink:href="#path-1"></use>
+        </mask>
+        <rect id="path-3" x="11" y="32" width="64" height="11" rx="2"></rect>
+        <mask id="mask-4" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="64" height="11" fill="white">
+            <use xlink:href="#path-3"></use>
+        </mask>
+    </defs>
+    <g id="Icon-/-Bootstrap-/-Accordion-item" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <use id="Rectangle-19" stroke="#DADDE4" mask="url(#mask-2)" stroke-width="2" fill="#F7F8FA" stroke-dasharray="2,2" xlink:href="#path-1"></use>
+        <rect id="Rectangle-19" stroke="#666D85" fill="#F0F1F5" x="11.5" y="19.5" width="63" height="10" rx="2"></rect>
+        <use id="Rectangle-19" stroke="#DADDE4" mask="url(#mask-4)" stroke-width="2" fill="#F7F8FA" stroke-dasharray="2,2" xlink:href="#path-3"></use>
+        <polygon id="arrow" fill="#DADDE4" points="65.5 13.5 68 9.5 70.5 13.5"></polygon>
+        <polygon id="arrow" fill="#666D85" transform="translate(68.000000, 24.500000) scale(-1, -1) translate(-68.000000, -24.500000) " points="65.5 26.5 68 22.5 70.5 26.5"></polygon>
+        <polygon id="arrow" fill="#DADDE4" points="65.5 39.5 68 35.5 70.5 39.5"></polygon>
+        <path d="M17.5,10 L35.5,10 C36.3284271,10 37,10.6715729 37,11.5 C37,12.3284271 36.3284271,13 35.5,13 L17.5,13 C16.6715729,13 16,12.3284271 16,11.5 C16,10.6715729 16.6715729,10 17.5,10 Z" id="Path" fill="#DADDE4"></path>
+        <path d="M17.5,23 L35.5,23 C36.3284271,23 37,23.6715729 37,24.5 C37,25.3284271 36.3284271,26 35.5,26 L17.5,26 C16.6715729,26 16,25.3284271 16,24.5 C16,23.6715729 16.6715729,23 17.5,23 Z" id="Path" fill="#666D85"></path>
+        <path d="M17.5,36 L35.5,36 C36.3284271,36 37,36.6715729 37,37.5 C37,38.3284271 36.3284271,39 35.5,39 L17.5,39 C16.6715729,39 16,38.3284271 16,37.5 C16,36.6715729 16.6715729,36 17.5,36 Z" id="Path" fill="#DADDE4"></path>
+    </g>
+</svg>

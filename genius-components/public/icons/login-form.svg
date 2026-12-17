@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Bootstrap / Login Form</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="25" height="11" rx="2"></rect>
+        <filter x="-4.0%" y="-9.1%" width="108.0%" height="118.2%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="-2" in="SourceAlpha" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.854901961   0 0 0 0 0.866666667   0 0 0 0 0.894117647  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="Icon-/-Bootstrap-/-Login-Form" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Icon-/-Bootstrap-/-Dynamic_form" transform="translate(0.000000, -0.010000)">
+            <g id="Group-3" transform="translate(11.000000, 6.000000)">
+                <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="0.5" y="0.5" width="63" height="10" rx="2"></rect>
+                <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                    <rect id="Rectangle" x="0" y="0" width="30" height="3" rx="1.5"></rect>
+                </g>
+            </g>
+            <g id="Group-3-Copy" transform="translate(11.000000, 19.000000)">
+                <rect id="Rectangle-19" stroke="#DADDE4" fill="#F7F8FA" x="0.5" y="0.5" width="63" height="10" rx="2"></rect>
+                <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                    <rect id="Rectangle" x="0" y="0" width="21" height="3" rx="1.5"></rect>
+                </g>
+            </g>
+            <g id="Group-3-Copy-2" transform="translate(11.000000, 32.000000)">
+                <g id="Rectangle-19">
+                    <use fill="#F7F8FA" fill-rule="evenodd" xlink:href="#path-1"></use>
+                    <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                    <rect stroke="#DADDE4" stroke-width="1" stroke-linejoin="square" x="0.5" y="0.5" width="24" height="10" rx="2"></rect>
+                </g>
+                <g id="Icon-16px-/-ArrowRight" transform="translate(5.000000, 4.000000)" fill="#666D85">
+                    <rect id="Rectangle" x="0" y="0" width="15" height="2" rx="1"></rect>
+                </g>
+            </g>
+            <g id="Icon-/-16-/-Badge-collection" transform="translate(65.000000, 28.000000)">
+                <g id="🎨-Background" transform="translate(1.250000, 1.250000)" fill="#FFFFFF">
+                    <path d="M8.75,0 C13.5824916,-8.87714298e-16 17.5,3.91750844 17.5,8.75 C17.5,13.5824916 13.5824916,17.5 8.75,17.5 C3.91750844,17.5 -9.08902892e-13,13.5824916 -9.09494702e-13,8.75 C-9.10086511e-13,3.91750844 3.91750844,8.87714298e-16 8.75,0 Z" id="Background-color"></path>
+                </g>
+                <path d="M10,2 C14.418278,2 18,5.581722 18,10 C18,14.418278 14.418278,18 10,18 C5.581722,18 2,14.418278 2,10 C2,5.581722 5.581722,2 10,2 Z M10,3 C6.13400675,3 3,6.13400675 3,10 C3,13.8659932 6.13400675,17 10,17 C13.8659932,17 17,13.8659932 17,10 C17,6.13400675 13.8659932,3 10,3 Z" id="💄-Border-color" fill="#11ABD1"></path>
+                <g id="Login" transform="translate(2.750000, 4.000000)" fill="#11ABD1">
+                    <path d="M4.5,2.5 C4.5,1.94771525 4.94771525,1.5 5.5,1.5 L9.5,1.5 C10.0522847,1.5 10.5,1.94771525 10.5,2.5 L10.5,9.5 C10.5,10.0522847 10.0522847,10.5 9.5,10.5 L5.5,10.5 C4.94771525,10.5 4.5,10.0522847 4.5,9.5 L4.5,9 L9,9 L9,3 L4.5,3 L4.5,2.5 Z" id="Combined-Shape"></path>
+                    <path d="M5.1778873,3.75 C5.36832806,3.75 5.55876883,3.82065043 5.70383113,3.96123037 L6.7557188,4.98061519 L7.28240655,5.49030759 C7.57253115,5.7721884 7.57253115,6.22853252 7.28240655,6.50969241 L6.7557188,7.01938481 L5.70383113,8.03876963 C5.55876883,8.18007049 5.36832806,8.25 5.1778873,8.25 C4.98744653,8.25 4.79700577,8.18007049 4.65194346,8.03876963 C4.36107495,7.75760974 4.36107495,7.30126562 4.65194346,7.01938481 L4.95992189,6.72092278 L2.24390924,6.72092278 C1.83252743,6.72092278 1.5,6.3986703 1.5,6 C1.5,5.6013297 1.83252743,5.27907722 2.24390924,5.27907722 L4.95992189,5.27907722 L4.65194346,4.98061519 C4.36107495,4.69873438 4.36107495,4.24311118 4.65194346,3.96123037 C4.79700577,3.82065043 4.98744653,3.75 5.1778873,3.75" id="Fill-7"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

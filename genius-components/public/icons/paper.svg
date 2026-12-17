@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 63.1 (92452) - https://sketch.com -->
+    <title>Icon / Material-UI / Paper</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <path d="M12,10.0017433 C12,8.89621101 12.900351,8 13.9926302,8 L72.0073698,8 C73.1078691,8 74,8.88926172 74,10.0017433 L74,37.9982567 C74,39.103789 73.099649,40 72.0073698,40 L13.9926302,40 C12.8921309,40 12,39.1107383 12,37.9982567 L12,10.0017433 Z" id="path-1"></path>
+        <mask id="mask-2" maskContentUnits="userSpaceOnUse" maskUnits="objectBoundingBox" x="0" y="0" width="62" height="32" fill="white">
+            <use xlink:href="#path-1"></use>
+        </mask>
+    </defs>
+    <g id="Icon-/-Material-UI-/-Paper" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M75.9992008,4.5 L10.0007992,4.5 C9.5868189,4.5 9.21139886,4.66795734 8.93952497,4.93935462 C8.66823372,5.21017028 8.5,5.5841323 8.5,5.99729162 L8.5,42.0027084 C8.5,42.4168046 8.66752007,42.7908809 8.93860525,43.0614908 C9.21035688,43.332766 9.58599161,43.5 10.0007992,43.5 L75.9992008,43.5 C76.4131811,43.5 76.7886011,43.3320427 77.060475,43.0606454 C77.3317663,42.7898297 77.5,42.4158677 77.5,42.0027084 L77.5,5.99729162 C77.5,5.58319539 77.3324799,5.20911914 77.0613948,4.9385092 C76.7896431,4.66723396 76.4140084,4.5 75.9992008,4.5 Z" id="Rectangle-" stroke="#AFB5C8" fill="#FFFFFF"></path>
+        <use id="Rectangle-" stroke="#D3D7DF" mask="url(#mask-2)" stroke-width="2" fill="#F7F8FA" stroke-dasharray="2,1" xlink:href="#path-1"></use>
+    </g>
+</svg>

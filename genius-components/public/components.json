@@ -1,0 +1,1006 @@
+{
+  "components": [
+    {
+      "type": "component",
+      "name": "MultiFileUpload",
+      "icon": "FileInputIcon",
+      "category": "Inputs & Controls",
+      "description": "Uploads several files at once, each with its own row: progress while it uploads, a link once done, and the reason in plain words when it fails.",
+      "purpose": "Use in a Form to attach files to a record, such as the documents of a step or a request, when one file at a time is too slow.",
+      "instructions": "Place it in a Form and pick a File (multiple) property: the component gives the form the references of the uploaded files. Choose a model and a File property of that model as Asset property: the presigned upload request is made for that property, so the files are stored the way that property stores them. Each file goes straight to storage while the person fills in the rest of the form; the form cannot be sent while a file is still uploading. Files that fail stay in the list with the reason, a button to choose another file and a button to take them away.",
+      "tags": "form, input, file, upload, fileupload, multi, multiple, attachments, dropzone",
+      "prefab": "<MultiFileUpload label='Files' maxFileSize={20971520} />",
+      "params": [
+        {
+          "name": "className",
+          "type": "string",
+          "description": "One or more ReactJSS based class names"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "value": true,
+          "description": "Controls visibility in design mode",
+          "configuration": {
+            "as": "VISIBILITY"
+          }
+        },
+        {
+          "name": "property",
+          "label": "Property",
+          "type": "schemaProperty",
+          "key": "schemaProperty",
+          "configuration": {
+            "generatesSchemaProperty": true,
+            "showOnDrop": true,
+            "allowedKinds": [
+              "FILE_ARRAY",
+              "IMAGE_ARRAY"
+            ]
+          }
+        },
+        {
+          "name": "label",
+          "type": "variable",
+          "label": "Label",
+          "default": "Files",
+          "configuration": {
+            "allowPropertyName": true
+          }
+        },
+        {
+          "name": "helperText",
+          "type": "variable",
+          "label": "Helper text",
+          "description": "Shown next to the label, such as the size limit",
+          "default": "(optional, several at once, max. 20 MB per file)"
+        },
+        {
+          "name": "value",
+          "type": "staticOrVariable",
+          "label": "Value",
+          "value": [
+            ""
+          ],
+          "configuration": {
+            "allowedKinds": [
+              "FILE_ARRAY",
+              "IMAGE_ARRAY"
+            ],
+            "condition": {
+              "type": "SHOW",
+              "option": "value",
+              "comparator": "EQ",
+              "value": "NEVER"
+            },
+            "isComponentState": true
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "toggle",
+          "label": "Disabled",
+          "value": false
+        },
+        {
+          "name": "model",
+          "label": "Model",
+          "type": "model",
+          "value": ""
+        },
+        {
+          "name": "assetProperty",
+          "label": "Asset property",
+          "type": "property",
+          "description": "The File or Image property the presigned upload request is made for",
+          "configuration": {
+            "dependsOn": "model",
+            "allowedKinds": [
+              "FILE",
+              "IMAGE"
+            ],
+            "hasFileUpload": true
+          }
+        },
+        {
+          "name": "required",
+          "type": "toggle",
+          "label": "Required",
+          "value": false
+        },
+        {
+          "name": "allowedFileTypes",
+          "type": "variable",
+          "label": "Allowed file types",
+          "description": "Comma separated extensions and mime types, such as .pdf,.docx,image/*; empty allows every type",
+          "default": ""
+        },
+        {
+          "name": "maxFiles",
+          "type": "variable",
+          "label": "Max files",
+          "description": "Empty allows any number",
+          "default": ""
+        },
+        {
+          "name": "maxFileSize",
+          "type": "number",
+          "label": "Max file size (bytes)",
+          "description": "Empty or 0 allows any size",
+          "default": 20971520
+        },
+        {
+          "name": "dropTitle",
+          "type": "variable",
+          "label": "Drop zone text",
+          "default": "Drag files here or"
+        },
+        {
+          "name": "chooseText",
+          "type": "variable",
+          "label": "Choose button text",
+          "default": "choose files"
+        },
+        {
+          "name": "uploadingText",
+          "type": "variable",
+          "label": "Uploading status",
+          "description": "{percent} is replaced by the percentage",
+          "default": "Uploading… {percent}%"
+        },
+        {
+          "name": "doneText",
+          "type": "variable",
+          "label": "Done status",
+          "default": "done"
+        },
+        {
+          "name": "removeText",
+          "type": "variable",
+          "label": "Remove button text",
+          "default": "Remove"
+        },
+        {
+          "name": "chooseOtherText",
+          "type": "variable",
+          "label": "Choose another file button text",
+          "default": "Choose another file"
+        },
+        {
+          "name": "failedText",
+          "type": "variable",
+          "label": "Failed status",
+          "description": "{reason} is replaced by the reason",
+          "default": "Not uploaded: {reason}"
+        },
+        {
+          "name": "tooLargeText",
+          "type": "variable",
+          "label": "Too large reason",
+          "description": "{max} and {size} are replaced by the limit and the size of the file",
+          "default": "larger than {max} ({size})"
+        },
+        {
+          "name": "wrongTypeText",
+          "type": "variable",
+          "label": "Wrong type reason",
+          "default": "this type of file is not allowed"
+        },
+        {
+          "name": "tooManyText",
+          "type": "variable",
+          "label": "Too many files reason",
+          "description": "{max} is replaced by the maximum",
+          "default": "no more than {max} files"
+        },
+        {
+          "name": "uploadFailedText",
+          "type": "variable",
+          "label": "Upload failed reason",
+          "default": "the upload failed, try again"
+        },
+        {
+          "name": "valueRequiredMessage",
+          "type": "variable",
+          "label": "Value required message",
+          "default": "This field is required"
+        },
+        {
+          "name": "waitForUploadMessage",
+          "type": "variable",
+          "label": "Still uploading message",
+          "description": "Shown when the form is sent while a file is still uploading",
+          "default": "Wait for the upload to finish"
+        },
+        {
+          "name": "stopText",
+          "type": "variable",
+          "label": "Stop upload button name",
+          "description": "Read by screen readers; {name} is replaced by the file name",
+          "default": "Stop uploading {name}"
+        },
+        {
+          "name": "dismissText",
+          "type": "variable",
+          "label": "Take away failed file button name",
+          "description": "Read by screen readers; {name} is replaced by the file name",
+          "default": "Take {name} away"
+        },
+        {
+          "name": "displayLogic",
+          "type": "displayLogic",
+          "value": "{}"
+        }
+      ],
+      "pagevariables": "{}",
+      "triggers": [
+        "Change"
+      ],
+      "optionsCategories": [
+        {
+          "label": "Upload",
+          "expanded": true,
+          "members": [
+            "model",
+            "assetProperty"
+          ]
+        },
+        {
+          "label": "Validation",
+          "expanded": false,
+          "members": [
+            "required",
+            "allowedFileTypes",
+            "maxFiles",
+            "maxFileSize"
+          ]
+        },
+        {
+          "label": "Texts: drop zone",
+          "expanded": false,
+          "members": [
+            "dropTitle",
+            "chooseText"
+          ]
+        },
+        {
+          "label": "Texts: file rows",
+          "expanded": false,
+          "members": [
+            "uploadingText",
+            "doneText",
+            "removeText",
+            "chooseOtherText",
+            "failedText"
+          ]
+        },
+        {
+          "label": "Texts: reasons a file is not uploaded",
+          "expanded": false,
+          "members": [
+            "tooLargeText",
+            "wrongTypeText",
+            "tooManyText",
+            "uploadFailedText"
+          ]
+        },
+        {
+          "label": "Texts: form messages",
+          "expanded": false,
+          "members": [
+            "valueRequiredMessage",
+            "waitForUploadMessage"
+          ]
+        },
+        {
+          "label": "Texts: screen readers",
+          "expanded": false,
+          "members": [
+            "stopText",
+            "dismissText"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "jsx": "(() => {\nconst { env, useText } = B;\nconst isDev = env === 'dev';\nconst props = typeof resolveProps === 'undefined' ? options : resolveProps();\n\nconst {\nclassName,\ndisabled,\nrequired,\nvalue,\nassetProperty,\nmaxFileSize,\nonChange,\n} = props;\n\nconst textOf = isDev ? (text) => useText(text) : (text) => text;\nconst label = textOf(props.label);\nconst helperText = textOf(props.helperText);\nconst allowedFileTypes = String(textOf(props.allowedFileTypes) || '').trim();\nconst maxFiles = parseInt(textOf(props.maxFiles), 10) || 0;\nconst texts = {\ndropTitle: textOf(props.dropTitle),\nchoose: textOf(props.chooseText),\ndone: textOf(props.doneText),\nuploading: textOf(props.uploadingText),\nremove: textOf(props.removeText),\nstop: textOf(props.stopText),\ndismiss: textOf(props.dismissText),\nchooseOther: textOf(props.chooseOtherText),\nfailed: textOf(props.failedText),\ntooLarge: textOf(props.tooLargeText),\nwrongType: textOf(props.wrongTypeText),\ntooMany: textOf(props.tooManyText),\nuploadFailed: textOf(props.uploadFailedText),\nrequired: textOf(props.valueRequiredMessage),\nwaitForUpload: textOf(props.waitForUploadMessage),\n};\n\nconst fill = (template, values) =>\nString(template || '').replace(/\\{(\\w+)\\}/g, (match, key) =>\nkey in values ? String(values[key]) : match,\n);\n\nconst sizeLabel = (bytes) => {\nconst size = Number(bytes) || 0;\nif (size < 1024) return `${size} B`;\nif (size < 1024 * 1024) return `${Math.round(size / 1024)} kB`;\nif (size < 1024 * 1024 * 1024) {\nconst mb = size / (1024 * 1024);\nreturn `${mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)} MB`;\n}\nreturn `${Math.round((size / (1024 * 1024 * 1024)) * 10) / 10} GB`;\n};\n\nconst nameFromUrl = (url) => {\ntry {\nconst path = new URL(url, window.location.href).pathname;\nreturn decodeURIComponent(path.split('/').pop() || url);\n} catch (e) {\nreturn String(url);\n}\n};\n\nconst toItems = (raw) => {\nif (raw === null || raw === undefined || raw === '') return [];\nif (typeof raw === 'string') {\ntry {\nreturn toItems(JSON.parse(raw));\n} catch (e) {\nreturn [raw];\n}\n}\nif (Array.isArray(raw)) {\nreturn raw.filter((item) => item !== null && item !== '');\n}\nreturn [raw];\n};\n\nconst rowOfItem = (item, index) => {\nconst isObject = typeof item === 'object';\nconst url = isObject ? item.url || '' : String(item);\nreturn {\nid: `existing-${index}`,\nname: (isObject && (item.name || item.fileName)) || nameFromUrl(url),\nsize: isObject ? item.size : undefined,\nstatus: 'done',\nurl,\nref: isObject ? item.reference || url : url,\nexisting: true,\n};\n};\n\nconst sampleRows = [\n{ id: 's1', name: 'letter.pdf', size: 98304, status: 'done', url: '#' },\n{\nid: 's2',\nname: 'house_rules.docx',\nsize: 40960,\nstatus: 'uploading',\npercent: 60,\n},\n{\nid: 's3',\nname: 'entrance.mp4',\nsize: 88080384,\nstatus: 'failed',\nreason: fill(texts.tooLarge, { max: '20 MB', size: '84 MB' }),\n},\n];\n\nconst idRef = useRef(null);\nif (idRef.current === null) {\nidRef.current = `multi-file-upload-${Math.random().toString(36).slice(2, 9)}`;\n}\nconst baseId = idRef.current;\n\nconst [rows, setRows] = useState(() => toItems(value).map(rowOfItem));\nconst [dragActive, setDragActive] = useState(false);\nconst [errorMessage, setErrorMessage] = useState('');\nconst [announcement, setAnnouncement] = useState('');\nconst rowsRef = useRef(rows);\nconst requestsRef = useRef({});\nconst artifactRef = useRef(null);\nconst fileInputRef = useRef(null);\nconst replaceInputRef = useRef(null);\nconst replaceIdRef = useRef(null);\nconst chooseRef = useRef(null);\nconst validityRef = useRef(null);\nconst lastEmittedRef = useRef(JSON.stringify(toItems(value)));\nconst onChangeRef = useRef(onChange);\nconst counterRef = useRef(0);\n\nuseEffect(() => {\nonChangeRef.current = onChange;\n});\n\nuseEffect(() => {\nrowsRef.current = rows;\n}, [rows]);\n\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nconst incoming = JSON.stringify(toItems(value));\nif (incoming === lastEmittedRef.current) return;\nlastEmittedRef.current = incoming;\nsetRows((previous) => [\n...toItems(value).map(rowOfItem),\n...previous.filter((row) => !row.existing && row.status !== 'done'),\n]);\n}, [value]);\n\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nconst emitted = rows\n.filter((row) => row.status === 'done')\n.map((row) => row.ref);\nconst serialised = JSON.stringify(emitted);\nif (serialised === lastEmittedRef.current) return;\nlastEmittedRef.current = serialised;\nif (onChangeRef.current) onChangeRef.current(emitted);\n}, [rows]);\n\nuseEffect(() => {\nif (isDev) {\nreturn undefined;\n}\nreturn () => {\nObject.values(requestsRef.current).forEach((request) => request.abort());\nrowsRef.current.forEach((row) => {\nif (row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n});\n};\n}, []);\n\nconst uploading = rows.some((row) => row.status === 'uploading');\nconst doneCount = rows.filter((row) => row.status === 'done').length;\nconst validityMessage = uploading\n? texts.waitForUpload || 'Wait for the upload to finish'\n: required && doneCount === 0\n? texts.required || 'This field is required'\n: '';\n\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nif (validityRef.current) {\nvalidityRef.current.setCustomValidity(validityMessage);\n}\nif (errorMessage) setErrorMessage(validityMessage);\n}, [validityMessage]);\n\nconst updateRow = (id, changes) =>\nsetRows((previous) =>\nprevious.map((row) => (row.id === id ? { ...row, ...changes } : row)),\n);\n\nconst failRow = (id, reason, name) => {\nupdateRow(id, { status: 'failed', reason, percent: undefined });\nsetAnnouncement(`${name}: ${fill(texts.failed, { reason })}`);\n};\n\nconst loadArtifact = () => {\nif (!artifactRef.current) {\nartifactRef.current = fetch('/static/artifact.json').then((response) => {\nif (!response.ok) throw new Error(`artifact ${response.status}`);\nreturn response.json();\n});\n}\nreturn artifactRef.current;\n};\n\nconst propertyIdOf = (option) => {\nif (Array.isArray(option)) return option[0];\nif (option && typeof option === 'object') return propertyIdOf(option.id);\nreturn option;\n};\n\nconst tokenOf = () => {\nconst fromStorage = localStorage.getItem('TOKEN');\nif (fromStorage) return fromStorage;\nconst cookie = document.cookie\n.split('; ')\n.find((part) => part.startsWith('betty_jwt='));\nreturn cookie ? cookie.split('=')[1] : null;\n};\n\nconst requestUpload = async (file) => {\nconst artifact = await loadArtifact();\nconst property = artifact.properties[propertyIdOf(assetProperty)];\nconst model = property && artifact.models[property.modelId];\nif (!property || !model) {\nthrow new Error('Choose a model and an asset property');\n}\nconst token = tokenOf();\nconst response = await fetch(\n`${artifact.apiUrl}/${artifact.applicationId}`,\n{\nmethod: 'POST',\nheaders: {\n'Content-Type': 'application/json',\n...(token ? { Authorization: `Bearer ${token}` } : {}),\n},\nbody: JSON.stringify({\noperationName: 'GenerateFileUploadRequest',\nquery:\n'mutation GenerateFileUploadRequest($modelName: String!, $propertyName: String!, $contentType: String!, $fileName: String!) { generateFileUploadRequest(modelName: $modelName, propertyName: $propertyName, contentType: $contentType, fileName: $fileName) { ... on PresignedPostRequest { reference fields url } } }',\nvariables: {\nmodelName: model.name,\npropertyName: property.name,\ncontentType: file.type || 'application/octet-stream',\nfileName: file.name,\n},\n}),\n},\n);\nconst { data, errors } = await response.json();\nif (errors && errors.length) throw new Error(errors[0].message);\nconst request = data && data.generateFileUploadRequest;\nif (!request || !request.url) throw new Error('No upload request');\nreturn request;\n};\n\nconst sendFile = (id, file, request) =>\nnew Promise((resolve, reject) => {\nconst fields =\ntypeof request.fields === 'string'\n? JSON.parse(request.fields)\n: request.fields || {};\nconst formData = new FormData();\nObject.entries(fields).forEach(([key, fieldValue]) =>\nformData.append(key, fieldValue),\n);\nformData.append('file', file);\nconst xhr = new XMLHttpRequest();\nrequestsRef.current[id] = xhr;\nxhr.upload.onprogress = (event) => {\nif (event.lengthComputable) {\nupdateRow(id, {\npercent: Math.min(\n99,\nMath.round((event.loaded / event.total) * 100),\n),\n});\n}\n};\nxhr.onload = () => {\ndelete requestsRef.current[id];\nif (xhr.status >= 200 && xhr.status < 300) {\nresolve();\nreturn;\n}\nconst xml = new DOMParser().parseFromString(\nxhr.responseText || '',\n'text/xml',\n);\nconst message = xml.querySelector('Message');\nreject(new Error(message ? message.textContent : ''));\n};\nxhr.onerror = () => {\ndelete requestsRef.current[id];\nreject(new Error(''));\n};\nxhr.onabort = () => {\ndelete requestsRef.current[id];\nreject(new Error('aborted'));\n};\nxhr.open('POST', request.url);\nxhr.send(formData);\n});\n\nconst upload = async (id, file) => {\ntry {\nconst request = await requestUpload(file);\nif (!rowsRef.current.some((row) => row.id === id)) return;\nawait sendFile(id, file, request);\nupdateRow(id, {\nstatus: 'done',\npercent: 100,\nref: request.reference,\nobjectUrl: URL.createObjectURL(file),\n});\nsetAnnouncement(`${file.name}: ${texts.done}`);\n} catch (error) {\nif (error && error.message === 'aborted') return;\nif (!rowsRef.current.some((row) => row.id === id)) return;\nfailRow(id, (error && error.message) || texts.uploadFailed, file.name);\n}\n};\n\nconst typeAllowed = (file) => {\nif (!allowedFileTypes || allowedFileTypes === '*') return true;\nconst name = file.name.toLowerCase();\nconst type = (file.type || '').toLowerCase();\nreturn allowedFileTypes\n.split(',')\n.map((pattern) => pattern.trim().toLowerCase())\n.filter(Boolean)\n.some((pattern) => {\nif (pattern.startsWith('.')) return name.endsWith(pattern);\nif (pattern.endsWith('/*'))\nreturn type.startsWith(pattern.slice(0, -1));\nreturn type === pattern;\n});\n};\n\nconst addFiles = (files, replaceId) => {\nif (disabled || !files.length) return;\nconst kept = rowsRef.current.filter((row) => row.id !== replaceId);\nlet active = kept.filter((row) => row.status !== 'failed').length;\nconst added = files.map((file) => {\ncounterRef.current += 1;\nconst id = `${baseId}-${counterRef.current}`;\nconst base = { id, name: file.name, size: file.size };\nif (!typeAllowed(file)) {\nreturn { ...base, status: 'failed', reason: texts.wrongType };\n}\nif (maxFileSize && file.size > maxFileSize) {\nreturn {\n...base,\nstatus: 'failed',\nreason: fill(texts.tooLarge, {\nmax: sizeLabel(maxFileSize),\nsize: sizeLabel(file.size),\n}),\n};\n}\nif (maxFiles && active >= maxFiles) {\nreturn {\n...base,\nstatus: 'failed',\nreason: fill(texts.tooMany, { max: maxFiles }),\n};\n}\nactive += 1;\nreturn { ...base, status: 'uploading', percent: 0, file };\n});\nconst replaced = rowsRef.current.find((row) => row.id === replaceId);\nconst next = replaced\n? kept\n.slice(0, rowsRef.current.indexOf(replaced))\n.concat(added, kept.slice(rowsRef.current.indexOf(replaced)))\n: kept.concat(added);\nrowsRef.current = next;\nsetRows(next);\nsetErrorMessage('');\nadded\n.filter((row) => row.status === 'uploading')\n.forEach((row) => upload(row.id, row.file));\nadded\n.filter((row) => row.status === 'failed')\n.forEach((row) =>\nsetAnnouncement(\n`${row.name}: ${fill(texts.failed, { reason: row.reason })}`,\n),\n);\n};\n\nconst removeRow = (id) => {\nconst request = requestsRef.current[id];\nif (request) request.abort();\nconst row = rowsRef.current.find((item) => item.id === id);\nif (row && row.objectUrl) URL.revokeObjectURL(row.objectUrl);\nconst next = rowsRef.current.filter((item) => item.id !== id);\nrowsRef.current = next;\nsetRows(next);\nif (chooseRef.current) chooseRef.current.focus();\n};\n\nconst chooseFiles = () => {\nif (fileInputRef.current) fileInputRef.current.click();\n};\n\nconst onDropzoneClick = (event) => {\nif (disabled || event.target.closest('button, input')) return;\nchooseFiles();\n};\n\nconst chooseReplacement = (id) => {\nreplaceIdRef.current = id;\nif (replaceInputRef.current) replaceInputRef.current.click();\n};\n\nconst onFilesChosen = (event) => {\naddFiles(Array.from(event.target.files || []));\nevent.target.value = '';\n};\n\nconst onReplacementChosen = (event) => {\naddFiles(Array.from(event.target.files || []), replaceIdRef.current);\nreplaceIdRef.current = null;\nevent.target.value = '';\n};\n\nconst onDragOver = (event) => {\nevent.preventDefault();\nif (!disabled) setDragActive(true);\n};\n\nconst onDragLeave = (event) => {\nevent.preventDefault();\nsetDragActive(false);\n};\n\nconst onDrop = (event) => {\nevent.preventDefault();\nsetDragActive(false);\naddFiles(Array.from(event.dataTransfer.files || []));\n};\n\nconst shownRows = isDev ? sampleRows : rows;\nconst labelId = `${baseId}-label`;\nconst errorId = `${baseId}-error`;\nconst accept =\nallowedFileTypes && allowedFileTypes !== '*' ? allowedFileTypes : undefined;\n\nconst fileIcon = (\n<svg\nclassName={classes.fileIcon}\nviewBox=\"0 0 24 24\"\naria-hidden=\"true\"\nfocusable=\"false\"\n>\n<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\" />\n<path d=\"M14 3v5h5\" />\n</svg>\n);\n\nconst crossIcon = (\n<svg\nclassName={classes.crossIcon}\nviewBox=\"0 0 24 24\"\naria-hidden=\"true\"\nfocusable=\"false\"\n>\n<path d=\"M6 6l12 12\" />\n<path d=\"M18 6L6 18\" />\n</svg>\n);\n\nreturn (\n<div\nclassName={`${classes.root} ${isDev ? includeStyling() : className || ''}`}\ndata-disabled={disabled ? 'true' : 'false'}\n>\n{(label || helperText) && (\n<span id={labelId} className={classes.label}>\n{label}\n{helperText && (\n<span className={classes.labelHint}> {helperText}</span>\n)}\n</span>\n)}\n<div\nclassName={classes.list}\nrole=\"group\"\naria-labelledby={label ? labelId : undefined}\n>\n{shownRows.map((row) => (\n<div key={row.id} className={classes.row} data-status={row.status}>\n{fileIcon}\n<div className={classes.name}>\n{row.status === 'done' && (row.url || row.objectUrl) ? (\n<a\nclassName={classes.fileLink}\nhref={row.url || row.objectUrl}\ntarget=\"_blank\"\nrel=\"noopener noreferrer\"\n>\n{row.name}\n</a>\n) : (\n<span className={classes.fileName}>{row.name}</span>\n)}\n{row.status === 'uploading' && (\n<div\nclassName={classes.bar}\nrole=\"progressbar\"\naria-valuenow={row.percent || 0}\naria-valuemin={0}\naria-valuemax={100}\naria-label={row.name}\n>\n<span\nclassName={classes.barFill}\nstyle={{ width: `${row.percent || 0}%` }}\n/>\n</div>\n)}\n{row.status === 'failed' ? (\n<span className={classes.reason}>\n{fill(texts.failed, { reason: row.reason })}\n</span>\n) : (\n<span className={classes.meta}>\n{row.status === 'uploading'\n? fill(texts.uploading, { percent: row.percent || 0 })\n: [\nrow.size !== undefined ? sizeLabel(row.size) : '',\ntexts.done,\n]\n.filter(Boolean)\n.join(' · ')}\n</span>\n)}\n</div>\n{row.status === 'done' && (\n<button\ntype=\"button\"\nclassName={classes.removeButton}\ndisabled={disabled}\nonClick={() => removeRow(row.id)}\naria-label={`${texts.remove} ${row.name}`}\n>\n{texts.remove}\n</button>\n)}\n{row.status === 'failed' && (\n<button\ntype=\"button\"\nclassName={classes.textButton}\ndisabled={disabled}\nonClick={() => chooseReplacement(row.id)}\n>\n{texts.chooseOther}\n</button>\n)}\n{row.status !== 'done' && (\n<button\ntype=\"button\"\nclassName={classes.iconButton}\ndisabled={disabled && row.status !== 'uploading'}\nonClick={() => removeRow(row.id)}\naria-label={fill(\nrow.status === 'uploading' ? texts.stop : texts.dismiss,\n{ name: row.name },\n)}\n>\n{crossIcon}\n</button>\n)}\n</div>\n))}\n<div\nclassName={classes.dropzone}\ndata-active={String(dragActive)}\ndata-disabled={String(Boolean(disabled))}\nonDragOver={onDragOver}\nonDragEnter={onDragOver}\nonDragLeave={onDragLeave}\nonDrop={onDrop}\nonClick={onDropzoneClick}\n>\n<svg\nclassName={classes.uploadIcon}\nviewBox=\"0 0 24 24\"\naria-hidden=\"true\"\nfocusable=\"false\"\n>\n<path d=\"M12 16V4\" />\n<path d=\"M7 9l5-5 5 5\" />\n<path d=\"M5 20h14\" />\n</svg>\n<span>\n{texts.dropTitle}{' '}\n<button\nref={chooseRef}\ntype=\"button\"\nclassName={classes.chooseButton}\ndisabled={disabled}\nonClick={chooseFiles}\naria-describedby={errorMessage ? errorId : undefined}\n>\n{texts.choose}\n</button>\n</span>\n<input\nref={fileInputRef}\nclassName={classes.hiddenInput}\ntype=\"file\"\nmultiple\naccept={accept}\ntabIndex={-1}\naria-hidden=\"true\"\ndisabled={disabled}\nonChange={onFilesChosen}\n/>\n<input\nref={replaceInputRef}\nclassName={classes.hiddenInput}\ntype=\"file\"\naccept={accept}\ntabIndex={-1}\naria-hidden=\"true\"\ndisabled={disabled}\nonChange={onReplacementChosen}\n/>\n</div>\n</div>\n<input\nref={validityRef}\nclassName={classes.hiddenInput}\ntabIndex={-1}\naria-hidden=\"true\"\nname={label}\nvalue={String(doneCount)}\nonChange={() => {}}\ndisabled={disabled}\nonInvalid={(event) => {\nevent.preventDefault();\nsetErrorMessage(event.target.validationMessage);\nif (chooseRef.current) chooseRef.current.focus();\n}}\n/>\n{errorMessage && (\n<p id={errorId} className={classes.error} role=\"alert\">\n{errorMessage}\n</p>\n)}\n<div className={classes.srOnly} aria-live=\"polite\">\n{announcement}\n</div>\n</div>\n);\n})()",
+      "jss": "{\n  root: {\n    display: 'flex',\n    flexDirection: 'column',\n    boxSizing: 'border-box',\n    width: '100%',\n    minWidth: 0,\n    color: 'var(--bb-multi-file-upload-text, #1A1F2B)',\n    fontFamily: 'inherit',\n    '&[data-disabled=\"true\"]': {\n      opacity: 0.6,\n    },\n  },\n  label: {\n    display: 'block',\n    marginBottom: '6px',\n    fontSize: '13px',\n    lineHeight: '18px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n  },\n  labelHint: {\n    fontWeight: 400,\n  },\n  list: {\n    display: 'flex',\n    flexDirection: 'column',\n    gap: 'var(--bb-multi-file-upload-gap, 8px)',\n  },\n  row: {\n    display: 'flex',\n    alignItems: 'center',\n    gap: '10px',\n    padding: '8px 12px',\n    border: '1px solid var(--bb-multi-file-upload-border, #E0D9CF)',\n    borderRadius: 'var(--bb-multi-file-upload-radius, 8px)',\n    background: 'var(--bb-multi-file-upload-row-background, #FFFFFF)',\n    boxSizing: 'border-box',\n    '&[data-status=\"failed\"]': {\n      borderColor: 'var(--bb-multi-file-upload-danger-border, #F4C7C3)',\n      background: 'var(--bb-multi-file-upload-danger-background, #FEF3F2)',\n    },\n  },\n  fileIcon: {\n    flexShrink: 0,\n    width: '18px',\n    height: '18px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  name: {\n    flex: 1,\n    minWidth: 0,\n    display: 'flex',\n    flexDirection: 'column',\n    gap: '4px',\n  },\n  fileName: {\n    fontWeight: 600,\n    fontSize: '14px',\n    overflowWrap: 'anywhere',\n  },\n  fileLink: {\n    fontWeight: 600,\n    fontSize: '14px',\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    overflowWrap: 'anywhere',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n  },\n  meta: {\n    fontSize: '12px',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    fontVariantNumeric: 'tabular-nums',\n  },\n  reason: {\n    fontSize: '12px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n  },\n  bar: {\n    height: '4px',\n    borderRadius: '2px',\n    background: 'var(--bb-multi-file-upload-track, #F0ECE6)',\n    overflow: 'hidden',\n  },\n  barFill: {\n    display: 'block',\n    height: '100%',\n    background: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    transition: 'width 150ms linear',\n    '@media (prefers-reduced-motion: reduce)': {\n      transition: 'none',\n    },\n  },\n  removeButton: {\n    flexShrink: 0,\n    minHeight: '30px',\n    padding: '0 4px',\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    font: 'inherit',\n    fontSize: '13px',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  textButton: {\n    flexShrink: 0,\n    minHeight: '30px',\n    padding: '0 4px',\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    font: 'inherit',\n    fontSize: '13px',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  iconButton: {\n    flexShrink: 0,\n    width: '30px',\n    height: '30px',\n    padding: 0,\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    cursor: 'pointer',\n    display: 'inline-flex',\n    alignItems: 'center',\n    justifyContent: 'center',\n    '&:hover': {\n      background: 'var(--bb-multi-file-upload-track, #F0ECE6)',\n    },\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  crossIcon: {\n    width: '14px',\n    height: '14px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2.4,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  dropzone: {\n    display: 'flex',\n    flexWrap: 'wrap',\n    alignItems: 'center',\n    justifyContent: 'center',\n    gap: '8px',\n    minHeight: 'var(--bb-multi-file-upload-drop-height, 56px)',\n    padding: '8px 12px',\n    boxSizing: 'border-box',\n    border: '1.5px dashed var(--bb-multi-file-upload-drop-border, #8C95A3)',\n    borderRadius: 'var(--bb-multi-file-upload-radius, 8px)',\n    background: 'var(--bb-multi-file-upload-drop-background, #FBF9F6)',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    fontSize: '13px',\n    textAlign: 'center',\n    cursor: 'pointer',\n    '&:hover': {\n      background: 'var(--bb-multi-file-upload-drop-active-background, #F3EEE8)',\n    },\n    '&[data-disabled=\"true\"]': {\n      cursor: 'not-allowed',\n      background: 'var(--bb-multi-file-upload-drop-background, #FBF9F6)',\n    },\n    '&[data-active=\"true\"]': {\n      borderColor: 'var(--bb-multi-file-upload-primary, #3A475F)',\n      background: 'var(--bb-multi-file-upload-drop-active-background, #F3EEE8)',\n    },\n  },\n  uploadIcon: {\n    flexShrink: 0,\n    width: '18px',\n    height: '18px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  chooseButton: {\n    minHeight: '24px',\n    padding: 0,\n    border: 0,\n    background: 'transparent',\n    font: 'inherit',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    textDecoration: 'underline',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  hiddenInput: {\n    position: 'absolute',\n    width: '1px',\n    height: '1px',\n    padding: 0,\n    margin: '-1px',\n    overflow: 'hidden',\n    clip: 'rect(0, 0, 0, 0)',\n    whiteSpace: 'nowrap',\n    border: 0,\n    opacity: 0,\n    pointerEvents: 'none',\n  },\n  error: {\n    margin: '6px 0 0',\n    fontSize: '13px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n  },\n  srOnly: {\n    position: 'absolute',\n    width: '1px',\n    height: '1px',\n    padding: 0,\n    margin: '-1px',\n    overflow: 'hidden',\n    clip: 'rect(0, 0, 0, 0)',\n    whiteSpace: 'nowrap',\n    border: 0,\n  },\n}",
+      "example": "<Form onSubmit={() => {}} layout=\"vertical\" buttonText=\"Save step\">\n  <MultiFileUpload\n    property=\"attachments\"\n    label=\"Files\"\n    helperText=\"(optional, several at once, max. 20 MB per file)\"\n    maxFileSize={20971520}\n    required={false}\n    disabled={false}\n  />\n</Form>",
+      "metadata": "{\n  \"type\": \"INPUT_COMPONENT\",\n  \"allowedTypes\": []\n}",
+      "transpiledJsx": "(() => {\nconst {\nenv,\nuseText\n} = B;\nconst isDev = env === 'dev';\nconst props = typeof resolveProps === 'undefined' ? options : resolveProps();\nconst {\nclassName,\ndisabled,\nrequired,\nvalue,\nassetProperty,\nmaxFileSize,\nonChange\n} = props;\nconst textOf = isDev ? text => useText(text) : text => text;\nconst label = textOf(props.label);\nconst helperText = textOf(props.helperText);\nconst allowedFileTypes = String(textOf(props.allowedFileTypes) || '').trim();\nconst maxFiles = parseInt(textOf(props.maxFiles), 10) || 0;\nconst texts = {\ndropTitle: textOf(props.dropTitle),\nchoose: textOf(props.chooseText),\ndone: textOf(props.doneText),\nuploading: textOf(props.uploadingText),\nremove: textOf(props.removeText),\nstop: textOf(props.stopText),\ndismiss: textOf(props.dismissText),\nchooseOther: textOf(props.chooseOtherText),\nfailed: textOf(props.failedText),\ntooLarge: textOf(props.tooLargeText),\nwrongType: textOf(props.wrongTypeText),\ntooMany: textOf(props.tooManyText),\nuploadFailed: textOf(props.uploadFailedText),\nrequired: textOf(props.valueRequiredMessage),\nwaitForUpload: textOf(props.waitForUploadMessage)\n};\nconst fill = (template, values) => String(template || '').replace(/\\{(\\w+)\\}/g, (match, key) => key in values ? String(values[key]) : match);\nconst sizeLabel = bytes => {\nconst size = Number(bytes) || 0;\nif (size < 1024) return `${size} B`;\nif (size < 1024 * 1024) return `${Math.round(size / 1024)} kB`;\nif (size < 1024 * 1024 * 1024) {\nconst mb = size / (1024 * 1024);\nreturn `${mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)} MB`;\n}\nreturn `${Math.round(size / (1024 * 1024 * 1024) * 10) / 10} GB`;\n};\nconst nameFromUrl = url => {\ntry {\nconst path = new URL(url, window.location.href).pathname;\nreturn decodeURIComponent(path.split('/').pop() || url);\n} catch (e) {\nreturn String(url);\n}\n};\nconst toItems = raw => {\nif (raw === null || raw === undefined || raw === '') return [];\nif (typeof raw === 'string') {\ntry {\nreturn toItems(JSON.parse(raw));\n} catch (e) {\nreturn [raw];\n}\n}\nif (Array.isArray(raw)) {\nreturn raw.filter(item => item !== null && item !== '');\n}\nreturn [raw];\n};\nconst rowOfItem = (item, index) => {\nconst isObject = typeof item === 'object';\nconst url = isObject ? item.url || '' : String(item);\nreturn {\nid: `existing-${index}`,\nname: isObject && (item.name || item.fileName) || nameFromUrl(url),\nsize: isObject ? item.size : undefined,\nstatus: 'done',\nurl,\nref: isObject ? item.reference || url : url,\nexisting: true\n};\n};\nconst sampleRows = [{\nid: 's1',\nname: 'letter.pdf',\nsize: 98304,\nstatus: 'done',\nurl: '#'\n}, {\nid: 's2',\nname: 'house_rules.docx',\nsize: 40960,\nstatus: 'uploading',\npercent: 60\n}, {\nid: 's3',\nname: 'entrance.mp4',\nsize: 88080384,\nstatus: 'failed',\nreason: fill(texts.tooLarge, {\nmax: '20 MB',\nsize: '84 MB'\n})\n}];\nconst idRef = useRef(null);\nif (idRef.current === null) {\nidRef.current = `multi-file-upload-${Math.random().toString(36).slice(2, 9)}`;\n}\nconst baseId = idRef.current;\nconst [rows, setRows] = useState(() => toItems(value).map(rowOfItem));\nconst [dragActive, setDragActive] = useState(false);\nconst [errorMessage, setErrorMessage] = useState('');\nconst [announcement, setAnnouncement] = useState('');\nconst rowsRef = useRef(rows);\nconst requestsRef = useRef({});\nconst artifactRef = useRef(null);\nconst fileInputRef = useRef(null);\nconst replaceInputRef = useRef(null);\nconst replaceIdRef = useRef(null);\nconst chooseRef = useRef(null);\nconst validityRef = useRef(null);\nconst lastEmittedRef = useRef(JSON.stringify(toItems(value)));\nconst onChangeRef = useRef(onChange);\nconst counterRef = useRef(0);\nuseEffect(() => {\nonChangeRef.current = onChange;\n});\nuseEffect(() => {\nrowsRef.current = rows;\n}, [rows]);\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nconst incoming = JSON.stringify(toItems(value));\nif (incoming === lastEmittedRef.current) return;\nlastEmittedRef.current = incoming;\nsetRows(previous => [...toItems(value).map(rowOfItem), ...previous.filter(row => !row.existing && row.status !== 'done')]);\n}, [value]);\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nconst emitted = rows.filter(row => row.status === 'done').map(row => row.ref);\nconst serialised = JSON.stringify(emitted);\nif (serialised === lastEmittedRef.current) return;\nlastEmittedRef.current = serialised;\nif (onChangeRef.current) onChangeRef.current(emitted);\n}, [rows]);\nuseEffect(() => {\nif (isDev) {\nreturn undefined;\n}\nreturn () => {\nObject.values(requestsRef.current).forEach(request => request.abort());\nrowsRef.current.forEach(row => {\nif (row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n});\n};\n}, []);\nconst uploading = rows.some(row => row.status === 'uploading');\nconst doneCount = rows.filter(row => row.status === 'done').length;\nconst validityMessage = uploading ? texts.waitForUpload || 'Wait for the upload to finish' : required && doneCount === 0 ? texts.required || 'This field is required' : '';\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nif (validityRef.current) {\nvalidityRef.current.setCustomValidity(validityMessage);\n}\nif (errorMessage) setErrorMessage(validityMessage);\n}, [validityMessage]);\nconst updateRow = (id, changes) => setRows(previous => previous.map(row => row.id === id ? {\n...row,\n...changes\n} : row));\nconst failRow = (id, reason, name) => {\nupdateRow(id, {\nstatus: 'failed',\nreason,\npercent: undefined\n});\nsetAnnouncement(`${name}: ${fill(texts.failed, {\nreason\n})}`);\n};\nconst loadArtifact = () => {\nif (!artifactRef.current) {\nartifactRef.current = fetch('/static/artifact.json').then(response => {\nif (!response.ok) throw new Error(`artifact ${response.status}`);\nreturn response.json();\n});\n}\nreturn artifactRef.current;\n};\nconst propertyIdOf = option => {\nif (Array.isArray(option)) return option[0];\nif (option && typeof option === 'object') return propertyIdOf(option.id);\nreturn option;\n};\nconst tokenOf = () => {\nconst fromStorage = localStorage.getItem('TOKEN');\nif (fromStorage) return fromStorage;\nconst cookie = document.cookie.split('; ').find(part => part.startsWith('betty_jwt='));\nreturn cookie ? cookie.split('=')[1] : null;\n};\nconst requestUpload = async file => {\nconst artifact = await loadArtifact();\nconst property = artifact.properties[propertyIdOf(assetProperty)];\nconst model = property && artifact.models[property.modelId];\nif (!property || !model) {\nthrow new Error('Choose a model and an asset property');\n}\nconst token = tokenOf();\nconst response = await fetch(`${artifact.apiUrl}/${artifact.applicationId}`, {\nmethod: 'POST',\nheaders: {\n'Content-Type': 'application/json',\n...(token ? {\nAuthorization: `Bearer ${token}`\n} : {})\n},\nbody: JSON.stringify({\noperationName: 'GenerateFileUploadRequest',\nquery: 'mutation GenerateFileUploadRequest($modelName: String!, $propertyName: String!, $contentType: String!, $fileName: String!) { generateFileUploadRequest(modelName: $modelName, propertyName: $propertyName, contentType: $contentType, fileName: $fileName) { ... on PresignedPostRequest { reference fields url } } }',\nvariables: {\nmodelName: model.name,\npropertyName: property.name,\ncontentType: file.type || 'application/octet-stream',\nfileName: file.name\n}\n})\n});\nconst {\ndata,\nerrors\n} = await response.json();\nif (errors && errors.length) throw new Error(errors[0].message);\nconst request = data && data.generateFileUploadRequest;\nif (!request || !request.url) throw new Error('No upload request');\nreturn request;\n};\nconst sendFile = (id, file, request) => new Promise((resolve, reject) => {\nconst fields = typeof request.fields === 'string' ? JSON.parse(request.fields) : request.fields || {};\nconst formData = new FormData();\nObject.entries(fields).forEach(([key, fieldValue]) => formData.append(key, fieldValue));\nformData.append('file', file);\nconst xhr = new XMLHttpRequest();\nrequestsRef.current[id] = xhr;\nxhr.upload.onprogress = event => {\nif (event.lengthComputable) {\nupdateRow(id, {\npercent: Math.min(99, Math.round(event.loaded / event.total * 100))\n});\n}\n};\nxhr.onload = () => {\ndelete requestsRef.current[id];\nif (xhr.status >= 200 && xhr.status < 300) {\nresolve();\nreturn;\n}\nconst xml = new DOMParser().parseFromString(xhr.responseText || '', 'text/xml');\nconst message = xml.querySelector('Message');\nreject(new Error(message ? message.textContent : ''));\n};\nxhr.onerror = () => {\ndelete requestsRef.current[id];\nreject(new Error(''));\n};\nxhr.onabort = () => {\ndelete requestsRef.current[id];\nreject(new Error('aborted'));\n};\nxhr.open('POST', request.url);\nxhr.send(formData);\n});\nconst upload = async (id, file) => {\ntry {\nconst request = await requestUpload(file);\nif (!rowsRef.current.some(row => row.id === id)) return;\nawait sendFile(id, file, request);\nupdateRow(id, {\nstatus: 'done',\npercent: 100,\nref: request.reference,\nobjectUrl: URL.createObjectURL(file)\n});\nsetAnnouncement(`${file.name}: ${texts.done}`);\n} catch (error) {\nif (error && error.message === 'aborted') return;\nif (!rowsRef.current.some(row => row.id === id)) return;\nfailRow(id, error && error.message || texts.uploadFailed, file.name);\n}\n};\nconst typeAllowed = file => {\nif (!allowedFileTypes || allowedFileTypes === '*') return true;\nconst name = file.name.toLowerCase();\nconst type = (file.type || '').toLowerCase();\nreturn allowedFileTypes.split(',').map(pattern => pattern.trim().toLowerCase()).filter(Boolean).some(pattern => {\nif (pattern.startsWith('.')) return name.endsWith(pattern);\nif (pattern.endsWith('/*')) return type.startsWith(pattern.slice(0, -1));\nreturn type === pattern;\n});\n};\nconst addFiles = (files, replaceId) => {\nif (disabled || !files.length) return;\nconst kept = rowsRef.current.filter(row => row.id !== replaceId);\nlet active = kept.filter(row => row.status !== 'failed').length;\nconst added = files.map(file => {\ncounterRef.current += 1;\nconst id = `${baseId}-${counterRef.current}`;\nconst base = {\nid,\nname: file.name,\nsize: file.size\n};\nif (!typeAllowed(file)) {\nreturn {\n...base,\nstatus: 'failed',\nreason: texts.wrongType\n};\n}\nif (maxFileSize && file.size > maxFileSize) {\nreturn {\n...base,\nstatus: 'failed',\nreason: fill(texts.tooLarge, {\nmax: sizeLabel(maxFileSize),\nsize: sizeLabel(file.size)\n})\n};\n}\nif (maxFiles && active >= maxFiles) {\nreturn {\n...base,\nstatus: 'failed',\nreason: fill(texts.tooMany, {\nmax: maxFiles\n})\n};\n}\nactive += 1;\nreturn {\n...base,\nstatus: 'uploading',\npercent: 0,\nfile\n};\n});\nconst replaced = rowsRef.current.find(row => row.id === replaceId);\nconst next = replaced ? kept.slice(0, rowsRef.current.indexOf(replaced)).concat(added, kept.slice(rowsRef.current.indexOf(replaced))) : kept.concat(added);\nrowsRef.current = next;\nsetRows(next);\nsetErrorMessage('');\nadded.filter(row => row.status === 'uploading').forEach(row => upload(row.id, row.file));\nadded.filter(row => row.status === 'failed').forEach(row => setAnnouncement(`${row.name}: ${fill(texts.failed, {\nreason: row.reason\n})}`));\n};\nconst removeRow = id => {\nconst request = requestsRef.current[id];\nif (request) request.abort();\nconst row = rowsRef.current.find(item => item.id === id);\nif (row && row.objectUrl) URL.revokeObjectURL(row.objectUrl);\nconst next = rowsRef.current.filter(item => item.id !== id);\nrowsRef.current = next;\nsetRows(next);\nif (chooseRef.current) chooseRef.current.focus();\n};\nconst chooseFiles = () => {\nif (fileInputRef.current) fileInputRef.current.click();\n};\nconst onDropzoneClick = event => {\nif (disabled || event.target.closest('button, input')) return;\nchooseFiles();\n};\nconst chooseReplacement = id => {\nreplaceIdRef.current = id;\nif (replaceInputRef.current) replaceInputRef.current.click();\n};\nconst onFilesChosen = event => {\naddFiles(Array.from(event.target.files || []));\nevent.target.value = '';\n};\nconst onReplacementChosen = event => {\naddFiles(Array.from(event.target.files || []), replaceIdRef.current);\nreplaceIdRef.current = null;\nevent.target.value = '';\n};\nconst onDragOver = event => {\nevent.preventDefault();\nif (!disabled) setDragActive(true);\n};\nconst onDragLeave = event => {\nevent.preventDefault();\nsetDragActive(false);\n};\nconst onDrop = event => {\nevent.preventDefault();\nsetDragActive(false);\naddFiles(Array.from(event.dataTransfer.files || []));\n};\nconst shownRows = isDev ? sampleRows : rows;\nconst labelId = `${baseId}-label`;\nconst errorId = `${baseId}-error`;\nconst accept = allowedFileTypes && allowedFileTypes !== '*' ? allowedFileTypes : undefined;\nconst fileIcon = /*#__PURE__*/React.createElement(\"svg\", {\nclassName: classes.fileIcon,\nviewBox: \"0 0 24 24\",\n\"aria-hidden\": \"true\",\nfocusable: \"false\"\n}, /*#__PURE__*/React.createElement(\"path\", {\nd: \"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"\n}), /*#__PURE__*/React.createElement(\"path\", {\nd: \"M14 3v5h5\"\n}));\nconst crossIcon = /*#__PURE__*/React.createElement(\"svg\", {\nclassName: classes.crossIcon,\nviewBox: \"0 0 24 24\",\n\"aria-hidden\": \"true\",\nfocusable: \"false\"\n}, /*#__PURE__*/React.createElement(\"path\", {\nd: \"M6 6l12 12\"\n}), /*#__PURE__*/React.createElement(\"path\", {\nd: \"M18 6L6 18\"\n}));\nreturn /*#__PURE__*/React.createElement(\"div\", {\nclassName: `${classes.root} ${isDev ? includeStyling() : className || ''}`,\n\"data-disabled\": disabled ? 'true' : 'false'\n}, (label || helperText) && /*#__PURE__*/React.createElement(\"span\", {\nid: labelId,\nclassName: classes.label\n}, label, helperText && /*#__PURE__*/React.createElement(\"span\", {\nclassName: classes.labelHint\n}, \" \", helperText)), /*#__PURE__*/React.createElement(\"div\", {\nclassName: classes.list,\nrole: \"group\",\n\"aria-labelledby\": label ? labelId : undefined\n}, shownRows.map(row => /*#__PURE__*/React.createElement(\"div\", {\nkey: row.id,\nclassName: classes.row,\n\"data-status\": row.status\n}, fileIcon, /*#__PURE__*/React.createElement(\"div\", {\nclassName: classes.name\n}, row.status === 'done' && (row.url || row.objectUrl) ? /*#__PURE__*/React.createElement(\"a\", {\nclassName: classes.fileLink,\nhref: row.url || row.objectUrl,\ntarget: \"_blank\",\nrel: \"noopener noreferrer\"\n}, row.name) : /*#__PURE__*/React.createElement(\"span\", {\nclassName: classes.fileName\n}, row.name), row.status === 'uploading' && /*#__PURE__*/React.createElement(\"div\", {\nclassName: classes.bar,\nrole: \"progressbar\",\n\"aria-valuenow\": row.percent || 0,\n\"aria-valuemin\": 0,\n\"aria-valuemax\": 100,\n\"aria-label\": row.name\n}, /*#__PURE__*/React.createElement(\"span\", {\nclassName: classes.barFill,\nstyle: {\nwidth: `${row.percent || 0}%`\n}\n})), row.status === 'failed' ? /*#__PURE__*/React.createElement(\"span\", {\nclassName: classes.reason\n}, fill(texts.failed, {\nreason: row.reason\n})) : /*#__PURE__*/React.createElement(\"span\", {\nclassName: classes.meta\n}, row.status === 'uploading' ? fill(texts.uploading, {\npercent: row.percent || 0\n}) : [row.size !== undefined ? sizeLabel(row.size) : '', texts.done].filter(Boolean).join(' · '))), row.status === 'done' && /*#__PURE__*/React.createElement(\"button\", {\ntype: \"button\",\nclassName: classes.removeButton,\ndisabled: disabled,\nonClick: () => removeRow(row.id),\n\"aria-label\": `${texts.remove} ${row.name}`\n}, texts.remove), row.status === 'failed' && /*#__PURE__*/React.createElement(\"button\", {\ntype: \"button\",\nclassName: classes.textButton,\ndisabled: disabled,\nonClick: () => chooseReplacement(row.id)\n}, texts.chooseOther), row.status !== 'done' && /*#__PURE__*/React.createElement(\"button\", {\ntype: \"button\",\nclassName: classes.iconButton,\ndisabled: disabled && row.status !== 'uploading',\nonClick: () => removeRow(row.id),\n\"aria-label\": fill(row.status === 'uploading' ? texts.stop : texts.dismiss, {\nname: row.name\n})\n}, crossIcon))), /*#__PURE__*/React.createElement(\"div\", {\nclassName: classes.dropzone,\n\"data-active\": String(dragActive),\n\"data-disabled\": String(Boolean(disabled)),\nonDragOver: onDragOver,\nonDragEnter: onDragOver,\nonDragLeave: onDragLeave,\nonDrop: onDrop,\nonClick: onDropzoneClick\n}, /*#__PURE__*/React.createElement(\"svg\", {\nclassName: classes.uploadIcon,\nviewBox: \"0 0 24 24\",\n\"aria-hidden\": \"true\",\nfocusable: \"false\"\n}, /*#__PURE__*/React.createElement(\"path\", {\nd: \"M12 16V4\"\n}), /*#__PURE__*/React.createElement(\"path\", {\nd: \"M7 9l5-5 5 5\"\n}), /*#__PURE__*/React.createElement(\"path\", {\nd: \"M5 20h14\"\n})), /*#__PURE__*/React.createElement(\"span\", null, texts.dropTitle, ' ', /*#__PURE__*/React.createElement(\"button\", {\nref: chooseRef,\ntype: \"button\",\nclassName: classes.chooseButton,\ndisabled: disabled,\nonClick: chooseFiles,\n\"aria-describedby\": errorMessage ? errorId : undefined\n}, texts.choose)), /*#__PURE__*/React.createElement(\"input\", {\nref: fileInputRef,\nclassName: classes.hiddenInput,\ntype: \"file\",\nmultiple: true,\naccept: accept,\ntabIndex: -1,\n\"aria-hidden\": \"true\",\ndisabled: disabled,\nonChange: onFilesChosen\n}), /*#__PURE__*/React.createElement(\"input\", {\nref: replaceInputRef,\nclassName: classes.hiddenInput,\ntype: \"file\",\naccept: accept,\ntabIndex: -1,\n\"aria-hidden\": \"true\",\ndisabled: disabled,\nonChange: onReplacementChosen\n}))), /*#__PURE__*/React.createElement(\"input\", {\nref: validityRef,\nclassName: classes.hiddenInput,\ntabIndex: -1,\n\"aria-hidden\": \"true\",\nname: label,\nvalue: String(doneCount),\nonChange: () => {},\ndisabled: disabled,\nonInvalid: event => {\nevent.preventDefault();\nsetErrorMessage(event.target.validationMessage);\nif (chooseRef.current) chooseRef.current.focus();\n}\n}), errorMessage && /*#__PURE__*/React.createElement(\"p\", {\nid: errorId,\nclassName: classes.error,\nrole: \"alert\"\n}, errorMessage), /*#__PURE__*/React.createElement(\"div\", {\nclassName: classes.srOnly,\n\"aria-live\": \"polite\"\n}, announcement));\n})()"
+    }
+  ],
+  "prefabs": [
+    {
+      "name": "MultiFileUpload",
+      "category": "Inputs & Controls",
+      "dependencies": [],
+      "description": "Uploads several files at once, each with its own row: progress while it uploads, a link once done, and the reason in plain words when it fails.",
+      "example": "<Form onSubmit={() => {}} layout=\"vertical\" buttonText=\"Save step\">\n  <MultiFileUpload\n    property=\"attachments\"\n    label=\"Files\"\n    helperText=\"(optional, several at once, max. 20 MB per file)\"\n    maxFileSize={20971520}\n    required={false}\n    disabled={false}\n  />\n</Form>",
+      "icon": "FileInputIcon",
+      "interactions": [],
+      "structure": [
+        {
+          "type": "COMPONENT",
+          "name": "MultiFileUpload",
+          "label": "MultiFileUpload",
+          "prefabName": "MultiFileUpload",
+          "index": 0,
+          "options": [
+            {
+              "key": "visible",
+              "label": "Visible",
+              "type": "TOGGLE",
+              "value": true,
+              "configuration": {
+                "as": "VISIBILITY"
+              },
+              "index": 0
+            },
+            {
+              "key": "property",
+              "label": "Property",
+              "type": "SCHEMA_PROPERTY",
+              "value": "",
+              "configuration": {
+                "generatesSchemaProperty": true,
+                "showOnDrop": true,
+                "allowedKinds": [
+                  "FILE_ARRAY",
+                  "IMAGE_ARRAY"
+                ]
+              },
+              "index": 1
+            },
+            {
+              "key": "label",
+              "label": "Label",
+              "type": "VARIABLE",
+              "value": [
+                "Files"
+              ],
+              "configuration": {
+                "allowPropertyName": true
+              },
+              "index": 2
+            },
+            {
+              "key": "helperText",
+              "label": "Helper text",
+              "type": "VARIABLE",
+              "value": [
+                "(optional, several at once, max. 20 MB per file)"
+              ],
+              "configuration": {},
+              "index": 3
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "STATIC_OR_VARIABLE",
+              "value": [
+                ""
+              ],
+              "configuration": {
+                "allowedKinds": [
+                  "FILE_ARRAY",
+                  "IMAGE_ARRAY"
+                ],
+                "condition": {
+                  "type": "SHOW",
+                  "option": "value",
+                  "comparator": "EQ",
+                  "value": "NEVER"
+                },
+                "isComponentState": true
+              },
+              "index": 4
+            },
+            {
+              "key": "disabled",
+              "label": "Disabled",
+              "type": "TOGGLE",
+              "value": false,
+              "configuration": {},
+              "index": 5
+            },
+            {
+              "key": "model",
+              "label": "Model",
+              "type": "MODEL",
+              "value": "",
+              "configuration": {},
+              "index": 6
+            },
+            {
+              "key": "assetProperty",
+              "label": "Asset property",
+              "type": "PROPERTY",
+              "value": "",
+              "configuration": {
+                "dependsOn": "model",
+                "allowedKinds": [
+                  "FILE",
+                  "IMAGE"
+                ],
+                "hasFileUpload": true
+              },
+              "index": 7
+            },
+            {
+              "key": "required",
+              "label": "Required",
+              "type": "TOGGLE",
+              "value": false,
+              "configuration": {},
+              "index": 8
+            },
+            {
+              "key": "allowedFileTypes",
+              "label": "Allowed file types",
+              "type": "VARIABLE",
+              "value": [
+                ""
+              ],
+              "configuration": {},
+              "index": 9
+            },
+            {
+              "key": "maxFiles",
+              "label": "Max files",
+              "type": "VARIABLE",
+              "value": [
+                ""
+              ],
+              "configuration": {},
+              "index": 10
+            },
+            {
+              "key": "maxFileSize",
+              "label": "Max file size (bytes)",
+              "type": "NUMBER",
+              "value": 20971520,
+              "configuration": {},
+              "index": 11
+            },
+            {
+              "key": "dropTitle",
+              "label": "Drop zone text",
+              "type": "VARIABLE",
+              "value": [
+                "Drag files here or"
+              ],
+              "configuration": {},
+              "index": 12
+            },
+            {
+              "key": "chooseText",
+              "label": "Choose button text",
+              "type": "VARIABLE",
+              "value": [
+                "choose files"
+              ],
+              "configuration": {},
+              "index": 13
+            },
+            {
+              "key": "uploadingText",
+              "label": "Uploading status",
+              "type": "VARIABLE",
+              "value": [
+                "Uploading… {percent}%"
+              ],
+              "configuration": {},
+              "index": 14
+            },
+            {
+              "key": "doneText",
+              "label": "Done status",
+              "type": "VARIABLE",
+              "value": [
+                "done"
+              ],
+              "configuration": {},
+              "index": 15
+            },
+            {
+              "key": "removeText",
+              "label": "Remove button text",
+              "type": "VARIABLE",
+              "value": [
+                "Remove"
+              ],
+              "configuration": {},
+              "index": 16
+            },
+            {
+              "key": "chooseOtherText",
+              "label": "Choose another file button text",
+              "type": "VARIABLE",
+              "value": [
+                "Choose another file"
+              ],
+              "configuration": {},
+              "index": 17
+            },
+            {
+              "key": "failedText",
+              "label": "Failed status",
+              "type": "VARIABLE",
+              "value": [
+                "Not uploaded: {reason}"
+              ],
+              "configuration": {},
+              "index": 18
+            },
+            {
+              "key": "tooLargeText",
+              "label": "Too large reason",
+              "type": "VARIABLE",
+              "value": [
+                "larger than {max} ({size})"
+              ],
+              "configuration": {},
+              "index": 19
+            },
+            {
+              "key": "wrongTypeText",
+              "label": "Wrong type reason",
+              "type": "VARIABLE",
+              "value": [
+                "this type of file is not allowed"
+              ],
+              "configuration": {},
+              "index": 20
+            },
+            {
+              "key": "tooManyText",
+              "label": "Too many files reason",
+              "type": "VARIABLE",
+              "value": [
+                "no more than {max} files"
+              ],
+              "configuration": {},
+              "index": 21
+            },
+            {
+              "key": "uploadFailedText",
+              "label": "Upload failed reason",
+              "type": "VARIABLE",
+              "value": [
+                "the upload failed, try again"
+              ],
+              "configuration": {},
+              "index": 22
+            },
+            {
+              "key": "valueRequiredMessage",
+              "label": "Value required message",
+              "type": "VARIABLE",
+              "value": [
+                "This field is required"
+              ],
+              "configuration": {},
+              "index": 23
+            },
+            {
+              "key": "waitForUploadMessage",
+              "label": "Still uploading message",
+              "type": "VARIABLE",
+              "value": [
+                "Wait for the upload to finish"
+              ],
+              "configuration": {},
+              "index": 24
+            },
+            {
+              "key": "stopText",
+              "label": "Stop upload button name",
+              "type": "VARIABLE",
+              "value": [
+                "Stop uploading {name}"
+              ],
+              "configuration": {},
+              "index": 25
+            },
+            {
+              "key": "dismissText",
+              "label": "Take away failed file button name",
+              "type": "VARIABLE",
+              "value": [
+                "Take {name} away"
+              ],
+              "configuration": {},
+              "index": 26
+            },
+            {
+              "key": "displayLogic",
+              "label": "Display logic",
+              "type": "DISPLAY_LOGIC",
+              "value": {},
+              "configuration": {},
+              "index": 27
+            }
+          ],
+          "optionCategories": [
+            {
+              "label": "Upload",
+              "expanded": true,
+              "members": [
+                "model",
+                "assetProperty"
+              ]
+            },
+            {
+              "label": "Validation",
+              "expanded": false,
+              "members": [
+                "required",
+                "allowedFileTypes",
+                "maxFiles",
+                "maxFileSize"
+              ]
+            },
+            {
+              "label": "Texts: drop zone",
+              "expanded": false,
+              "members": [
+                "dropTitle",
+                "chooseText"
+              ]
+            },
+            {
+              "label": "Texts: file rows",
+              "expanded": false,
+              "members": [
+                "uploadingText",
+                "doneText",
+                "removeText",
+                "chooseOtherText",
+                "failedText"
+              ]
+            },
+            {
+              "label": "Texts: reasons a file is not uploaded",
+              "expanded": false,
+              "members": [
+                "tooLargeText",
+                "wrongTypeText",
+                "tooManyText",
+                "uploadFailedText"
+              ]
+            },
+            {
+              "label": "Texts: form messages",
+              "expanded": false,
+              "members": [
+                "valueRequiredMessage",
+                "waitForUploadMessage"
+              ]
+            },
+            {
+              "label": "Texts: screen readers",
+              "expanded": false,
+              "members": [
+                "stopText",
+                "dismissText"
+              ]
+            }
+          ],
+          "descendants": [],
+          "onUpdate": [],
+          "afterDelete": []
+        }
+      ],
+      "styleReferences": [],
+      "styles": []
+    }
+  ],
+  "templates": [
+    {
+      "allowedTypes": [],
+      "interactions": [],
+      "jsx": "(() => {\nconst { env, useText } = B;\nconst isDev = env === 'dev';\nconst props = typeof resolveProps === 'undefined' ? options : resolveProps();\n\nconst {\nclassName,\ndisabled,\nrequired,\nvalue,\nassetProperty,\nmaxFileSize,\nonChange,\n} = props;\n\nconst textOf = isDev ? (text) => useText(text) : (text) => text;\nconst label = textOf(props.label);\nconst helperText = textOf(props.helperText);\nconst allowedFileTypes = String(textOf(props.allowedFileTypes) || '').trim();\nconst maxFiles = parseInt(textOf(props.maxFiles), 10) || 0;\nconst texts = {\ndropTitle: textOf(props.dropTitle),\nchoose: textOf(props.chooseText),\ndone: textOf(props.doneText),\nuploading: textOf(props.uploadingText),\nremove: textOf(props.removeText),\nstop: textOf(props.stopText),\ndismiss: textOf(props.dismissText),\nchooseOther: textOf(props.chooseOtherText),\nfailed: textOf(props.failedText),\ntooLarge: textOf(props.tooLargeText),\nwrongType: textOf(props.wrongTypeText),\ntooMany: textOf(props.tooManyText),\nuploadFailed: textOf(props.uploadFailedText),\nrequired: textOf(props.valueRequiredMessage),\nwaitForUpload: textOf(props.waitForUploadMessage),\n};\n\nconst fill = (template, values) =>\nString(template || '').replace(/\\{(\\w+)\\}/g, (match, key) =>\nkey in values ? String(values[key]) : match,\n);\n\nconst sizeLabel = (bytes) => {\nconst size = Number(bytes) || 0;\nif (size < 1024) return `${size} B`;\nif (size < 1024 * 1024) return `${Math.round(size / 1024)} kB`;\nif (size < 1024 * 1024 * 1024) {\nconst mb = size / (1024 * 1024);\nreturn `${mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)} MB`;\n}\nreturn `${Math.round((size / (1024 * 1024 * 1024)) * 10) / 10} GB`;\n};\n\nconst nameFromUrl = (url) => {\ntry {\nconst path = new URL(url, window.location.href).pathname;\nreturn decodeURIComponent(path.split('/').pop() || url);\n} catch (e) {\nreturn String(url);\n}\n};\n\nconst toItems = (raw) => {\nif (raw === null || raw === undefined || raw === '') return [];\nif (typeof raw === 'string') {\ntry {\nreturn toItems(JSON.parse(raw));\n} catch (e) {\nreturn [raw];\n}\n}\nif (Array.isArray(raw)) {\nreturn raw.filter((item) => item !== null && item !== '');\n}\nreturn [raw];\n};\n\nconst rowOfItem = (item, index) => {\nconst isObject = typeof item === 'object';\nconst url = isObject ? item.url || '' : String(item);\nreturn {\nid: `existing-${index}`,\nname: (isObject && (item.name || item.fileName)) || nameFromUrl(url),\nsize: isObject ? item.size : undefined,\nstatus: 'done',\nurl,\nref: isObject ? item.reference || url : url,\nexisting: true,\n};\n};\n\nconst sampleRows = [\n{ id: 's1', name: 'letter.pdf', size: 98304, status: 'done', url: '#' },\n{\nid: 's2',\nname: 'house_rules.docx',\nsize: 40960,\nstatus: 'uploading',\npercent: 60,\n},\n{\nid: 's3',\nname: 'entrance.mp4',\nsize: 88080384,\nstatus: 'failed',\nreason: fill(texts.tooLarge, { max: '20 MB', size: '84 MB' }),\n},\n];\n\nconst idRef = useRef(null);\nif (idRef.current === null) {\nidRef.current = `multi-file-upload-${Math.random().toString(36).slice(2, 9)}`;\n}\nconst baseId = idRef.current;\n\nconst [rows, setRows] = useState(() => toItems(value).map(rowOfItem));\nconst [dragActive, setDragActive] = useState(false);\nconst [errorMessage, setErrorMessage] = useState('');\nconst [announcement, setAnnouncement] = useState('');\nconst rowsRef = useRef(rows);\nconst requestsRef = useRef({});\nconst artifactRef = useRef(null);\nconst fileInputRef = useRef(null);\nconst replaceInputRef = useRef(null);\nconst replaceIdRef = useRef(null);\nconst chooseRef = useRef(null);\nconst validityRef = useRef(null);\nconst lastEmittedRef = useRef(JSON.stringify(toItems(value)));\nconst onChangeRef = useRef(onChange);\nconst counterRef = useRef(0);\n\nuseEffect(() => {\nonChangeRef.current = onChange;\n});\n\nuseEffect(() => {\nrowsRef.current = rows;\n}, [rows]);\n\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nconst incoming = JSON.stringify(toItems(value));\nif (incoming === lastEmittedRef.current) return;\nlastEmittedRef.current = incoming;\nsetRows((previous) => [\n...toItems(value).map(rowOfItem),\n...previous.filter((row) => !row.existing && row.status !== 'done'),\n]);\n}, [value]);\n\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nconst emitted = rows\n.filter((row) => row.status === 'done')\n.map((row) => row.ref);\nconst serialised = JSON.stringify(emitted);\nif (serialised === lastEmittedRef.current) return;\nlastEmittedRef.current = serialised;\nif (onChangeRef.current) onChangeRef.current(emitted);\n}, [rows]);\n\nuseEffect(() => {\nif (isDev) {\nreturn undefined;\n}\nreturn () => {\nObject.values(requestsRef.current).forEach((request) => request.abort());\nrowsRef.current.forEach((row) => {\nif (row.objectUrl) URL.revokeObjectURL(row.objectUrl);\n});\n};\n}, []);\n\nconst uploading = rows.some((row) => row.status === 'uploading');\nconst doneCount = rows.filter((row) => row.status === 'done').length;\nconst validityMessage = uploading\n? texts.waitForUpload || 'Wait for the upload to finish'\n: required && doneCount === 0\n? texts.required || 'This field is required'\n: '';\n\nuseEffect(() => {\nif (isDev) {\nreturn;\n}\nif (validityRef.current) {\nvalidityRef.current.setCustomValidity(validityMessage);\n}\nif (errorMessage) setErrorMessage(validityMessage);\n}, [validityMessage]);\n\nconst updateRow = (id, changes) =>\nsetRows((previous) =>\nprevious.map((row) => (row.id === id ? { ...row, ...changes } : row)),\n);\n\nconst failRow = (id, reason, name) => {\nupdateRow(id, { status: 'failed', reason, percent: undefined });\nsetAnnouncement(`${name}: ${fill(texts.failed, { reason })}`);\n};\n\nconst loadArtifact = () => {\nif (!artifactRef.current) {\nartifactRef.current = fetch('/static/artifact.json').then((response) => {\nif (!response.ok) throw new Error(`artifact ${response.status}`);\nreturn response.json();\n});\n}\nreturn artifactRef.current;\n};\n\nconst propertyIdOf = (option) => {\nif (Array.isArray(option)) return option[0];\nif (option && typeof option === 'object') return propertyIdOf(option.id);\nreturn option;\n};\n\nconst tokenOf = () => {\nconst fromStorage = localStorage.getItem('TOKEN');\nif (fromStorage) return fromStorage;\nconst cookie = document.cookie\n.split('; ')\n.find((part) => part.startsWith('betty_jwt='));\nreturn cookie ? cookie.split('=')[1] : null;\n};\n\nconst requestUpload = async (file) => {\nconst artifact = await loadArtifact();\nconst property = artifact.properties[propertyIdOf(assetProperty)];\nconst model = property && artifact.models[property.modelId];\nif (!property || !model) {\nthrow new Error('Choose a model and an asset property');\n}\nconst token = tokenOf();\nconst response = await fetch(\n`${artifact.apiUrl}/${artifact.applicationId}`,\n{\nmethod: 'POST',\nheaders: {\n'Content-Type': 'application/json',\n...(token ? { Authorization: `Bearer ${token}` } : {}),\n},\nbody: JSON.stringify({\noperationName: 'GenerateFileUploadRequest',\nquery:\n'mutation GenerateFileUploadRequest($modelName: String!, $propertyName: String!, $contentType: String!, $fileName: String!) { generateFileUploadRequest(modelName: $modelName, propertyName: $propertyName, contentType: $contentType, fileName: $fileName) { ... on PresignedPostRequest { reference fields url } } }',\nvariables: {\nmodelName: model.name,\npropertyName: property.name,\ncontentType: file.type || 'application/octet-stream',\nfileName: file.name,\n},\n}),\n},\n);\nconst { data, errors } = await response.json();\nif (errors && errors.length) throw new Error(errors[0].message);\nconst request = data && data.generateFileUploadRequest;\nif (!request || !request.url) throw new Error('No upload request');\nreturn request;\n};\n\nconst sendFile = (id, file, request) =>\nnew Promise((resolve, reject) => {\nconst fields =\ntypeof request.fields === 'string'\n? JSON.parse(request.fields)\n: request.fields || {};\nconst formData = new FormData();\nObject.entries(fields).forEach(([key, fieldValue]) =>\nformData.append(key, fieldValue),\n);\nformData.append('file', file);\nconst xhr = new XMLHttpRequest();\nrequestsRef.current[id] = xhr;\nxhr.upload.onprogress = (event) => {\nif (event.lengthComputable) {\nupdateRow(id, {\npercent: Math.min(\n99,\nMath.round((event.loaded / event.total) * 100),\n),\n});\n}\n};\nxhr.onload = () => {\ndelete requestsRef.current[id];\nif (xhr.status >= 200 && xhr.status < 300) {\nresolve();\nreturn;\n}\nconst xml = new DOMParser().parseFromString(\nxhr.responseText || '',\n'text/xml',\n);\nconst message = xml.querySelector('Message');\nreject(new Error(message ? message.textContent : ''));\n};\nxhr.onerror = () => {\ndelete requestsRef.current[id];\nreject(new Error(''));\n};\nxhr.onabort = () => {\ndelete requestsRef.current[id];\nreject(new Error('aborted'));\n};\nxhr.open('POST', request.url);\nxhr.send(formData);\n});\n\nconst upload = async (id, file) => {\ntry {\nconst request = await requestUpload(file);\nif (!rowsRef.current.some((row) => row.id === id)) return;\nawait sendFile(id, file, request);\nupdateRow(id, {\nstatus: 'done',\npercent: 100,\nref: request.reference,\nobjectUrl: URL.createObjectURL(file),\n});\nsetAnnouncement(`${file.name}: ${texts.done}`);\n} catch (error) {\nif (error && error.message === 'aborted') return;\nif (!rowsRef.current.some((row) => row.id === id)) return;\nfailRow(id, (error && error.message) || texts.uploadFailed, file.name);\n}\n};\n\nconst typeAllowed = (file) => {\nif (!allowedFileTypes || allowedFileTypes === '*') return true;\nconst name = file.name.toLowerCase();\nconst type = (file.type || '').toLowerCase();\nreturn allowedFileTypes\n.split(',')\n.map((pattern) => pattern.trim().toLowerCase())\n.filter(Boolean)\n.some((pattern) => {\nif (pattern.startsWith('.')) return name.endsWith(pattern);\nif (pattern.endsWith('/*'))\nreturn type.startsWith(pattern.slice(0, -1));\nreturn type === pattern;\n});\n};\n\nconst addFiles = (files, replaceId) => {\nif (disabled || !files.length) return;\nconst kept = rowsRef.current.filter((row) => row.id !== replaceId);\nlet active = kept.filter((row) => row.status !== 'failed').length;\nconst added = files.map((file) => {\ncounterRef.current += 1;\nconst id = `${baseId}-${counterRef.current}`;\nconst base = { id, name: file.name, size: file.size };\nif (!typeAllowed(file)) {\nreturn { ...base, status: 'failed', reason: texts.wrongType };\n}\nif (maxFileSize && file.size > maxFileSize) {\nreturn {\n...base,\nstatus: 'failed',\nreason: fill(texts.tooLarge, {\nmax: sizeLabel(maxFileSize),\nsize: sizeLabel(file.size),\n}),\n};\n}\nif (maxFiles && active >= maxFiles) {\nreturn {\n...base,\nstatus: 'failed',\nreason: fill(texts.tooMany, { max: maxFiles }),\n};\n}\nactive += 1;\nreturn { ...base, status: 'uploading', percent: 0, file };\n});\nconst replaced = rowsRef.current.find((row) => row.id === replaceId);\nconst next = replaced\n? kept\n.slice(0, rowsRef.current.indexOf(replaced))\n.concat(added, kept.slice(rowsRef.current.indexOf(replaced)))\n: kept.concat(added);\nrowsRef.current = next;\nsetRows(next);\nsetErrorMessage('');\nadded\n.filter((row) => row.status === 'uploading')\n.forEach((row) => upload(row.id, row.file));\nadded\n.filter((row) => row.status === 'failed')\n.forEach((row) =>\nsetAnnouncement(\n`${row.name}: ${fill(texts.failed, { reason: row.reason })}`,\n),\n);\n};\n\nconst removeRow = (id) => {\nconst request = requestsRef.current[id];\nif (request) request.abort();\nconst row = rowsRef.current.find((item) => item.id === id);\nif (row && row.objectUrl) URL.revokeObjectURL(row.objectUrl);\nconst next = rowsRef.current.filter((item) => item.id !== id);\nrowsRef.current = next;\nsetRows(next);\nif (chooseRef.current) chooseRef.current.focus();\n};\n\nconst chooseFiles = () => {\nif (fileInputRef.current) fileInputRef.current.click();\n};\n\nconst onDropzoneClick = (event) => {\nif (disabled || event.target.closest('button, input')) return;\nchooseFiles();\n};\n\nconst chooseReplacement = (id) => {\nreplaceIdRef.current = id;\nif (replaceInputRef.current) replaceInputRef.current.click();\n};\n\nconst onFilesChosen = (event) => {\naddFiles(Array.from(event.target.files || []));\nevent.target.value = '';\n};\n\nconst onReplacementChosen = (event) => {\naddFiles(Array.from(event.target.files || []), replaceIdRef.current);\nreplaceIdRef.current = null;\nevent.target.value = '';\n};\n\nconst onDragOver = (event) => {\nevent.preventDefault();\nif (!disabled) setDragActive(true);\n};\n\nconst onDragLeave = (event) => {\nevent.preventDefault();\nsetDragActive(false);\n};\n\nconst onDrop = (event) => {\nevent.preventDefault();\nsetDragActive(false);\naddFiles(Array.from(event.dataTransfer.files || []));\n};\n\nconst shownRows = isDev ? sampleRows : rows;\nconst labelId = `${baseId}-label`;\nconst errorId = `${baseId}-error`;\nconst accept =\nallowedFileTypes && allowedFileTypes !== '*' ? allowedFileTypes : undefined;\n\nconst fileIcon = (\n<svg\nclassName={classes.fileIcon}\nviewBox=\"0 0 24 24\"\naria-hidden=\"true\"\nfocusable=\"false\"\n>\n<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\" />\n<path d=\"M14 3v5h5\" />\n</svg>\n);\n\nconst crossIcon = (\n<svg\nclassName={classes.crossIcon}\nviewBox=\"0 0 24 24\"\naria-hidden=\"true\"\nfocusable=\"false\"\n>\n<path d=\"M6 6l12 12\" />\n<path d=\"M18 6L6 18\" />\n</svg>\n);\n\nreturn (\n<div\nclassName={`${classes.root} ${isDev ? includeStyling() : className || ''}`}\ndata-disabled={disabled ? 'true' : 'false'}\n>\n{(label || helperText) && (\n<span id={labelId} className={classes.label}>\n{label}\n{helperText && (\n<span className={classes.labelHint}> {helperText}</span>\n)}\n</span>\n)}\n<div\nclassName={classes.list}\nrole=\"group\"\naria-labelledby={label ? labelId : undefined}\n>\n{shownRows.map((row) => (\n<div key={row.id} className={classes.row} data-status={row.status}>\n{fileIcon}\n<div className={classes.name}>\n{row.status === 'done' && (row.url || row.objectUrl) ? (\n<a\nclassName={classes.fileLink}\nhref={row.url || row.objectUrl}\ntarget=\"_blank\"\nrel=\"noopener noreferrer\"\n>\n{row.name}\n</a>\n) : (\n<span className={classes.fileName}>{row.name}</span>\n)}\n{row.status === 'uploading' && (\n<div\nclassName={classes.bar}\nrole=\"progressbar\"\naria-valuenow={row.percent || 0}\naria-valuemin={0}\naria-valuemax={100}\naria-label={row.name}\n>\n<span\nclassName={classes.barFill}\nstyle={{ width: `${row.percent || 0}%` }}\n/>\n</div>\n)}\n{row.status === 'failed' ? (\n<span className={classes.reason}>\n{fill(texts.failed, { reason: row.reason })}\n</span>\n) : (\n<span className={classes.meta}>\n{row.status === 'uploading'\n? fill(texts.uploading, { percent: row.percent || 0 })\n: [\nrow.size !== undefined ? sizeLabel(row.size) : '',\ntexts.done,\n]\n.filter(Boolean)\n.join(' · ')}\n</span>\n)}\n</div>\n{row.status === 'done' && (\n<button\ntype=\"button\"\nclassName={classes.removeButton}\ndisabled={disabled}\nonClick={() => removeRow(row.id)}\naria-label={`${texts.remove} ${row.name}`}\n>\n{texts.remove}\n</button>\n)}\n{row.status === 'failed' && (\n<button\ntype=\"button\"\nclassName={classes.textButton}\ndisabled={disabled}\nonClick={() => chooseReplacement(row.id)}\n>\n{texts.chooseOther}\n</button>\n)}\n{row.status !== 'done' && (\n<button\ntype=\"button\"\nclassName={classes.iconButton}\ndisabled={disabled && row.status !== 'uploading'}\nonClick={() => removeRow(row.id)}\naria-label={fill(\nrow.status === 'uploading' ? texts.stop : texts.dismiss,\n{ name: row.name },\n)}\n>\n{crossIcon}\n</button>\n)}\n</div>\n))}\n<div\nclassName={classes.dropzone}\ndata-active={String(dragActive)}\ndata-disabled={String(Boolean(disabled))}\nonDragOver={onDragOver}\nonDragEnter={onDragOver}\nonDragLeave={onDragLeave}\nonDrop={onDrop}\nonClick={onDropzoneClick}\n>\n<svg\nclassName={classes.uploadIcon}\nviewBox=\"0 0 24 24\"\naria-hidden=\"true\"\nfocusable=\"false\"\n>\n<path d=\"M12 16V4\" />\n<path d=\"M7 9l5-5 5 5\" />\n<path d=\"M5 20h14\" />\n</svg>\n<span>\n{texts.dropTitle}{' '}\n<button\nref={chooseRef}\ntype=\"button\"\nclassName={classes.chooseButton}\ndisabled={disabled}\nonClick={chooseFiles}\naria-describedby={errorMessage ? errorId : undefined}\n>\n{texts.choose}\n</button>\n</span>\n<input\nref={fileInputRef}\nclassName={classes.hiddenInput}\ntype=\"file\"\nmultiple\naccept={accept}\ntabIndex={-1}\naria-hidden=\"true\"\ndisabled={disabled}\nonChange={onFilesChosen}\n/>\n<input\nref={replaceInputRef}\nclassName={classes.hiddenInput}\ntype=\"file\"\naccept={accept}\ntabIndex={-1}\naria-hidden=\"true\"\ndisabled={disabled}\nonChange={onReplacementChosen}\n/>\n</div>\n</div>\n<input\nref={validityRef}\nclassName={classes.hiddenInput}\ntabIndex={-1}\naria-hidden=\"true\"\nname={label}\nvalue={String(doneCount)}\nonChange={() => {}}\ndisabled={disabled}\nonInvalid={(event) => {\nevent.preventDefault();\nsetErrorMessage(event.target.validationMessage);\nif (chooseRef.current) chooseRef.current.focus();\n}}\n/>\n{errorMessage && (\n<p id={errorId} className={classes.error} role=\"alert\">\n{errorMessage}\n</p>\n)}\n<div className={classes.srOnly} aria-live=\"polite\">\n{announcement}\n</div>\n</div>\n);\n})()",
+      "name": "MultiFileUpload",
+      "orientation": "HORIZONTAL",
+      "styles": "() => () => ({\n  root: {\n    display: 'flex',\n    flexDirection: 'column',\n    boxSizing: 'border-box',\n    width: '100%',\n    minWidth: 0,\n    color: 'var(--bb-multi-file-upload-text, #1A1F2B)',\n    fontFamily: 'inherit',\n    '&[data-disabled=\"true\"]': {\n      opacity: 0.6,\n    },\n  },\n  label: {\n    display: 'block',\n    marginBottom: '6px',\n    fontSize: '13px',\n    lineHeight: '18px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n  },\n  labelHint: {\n    fontWeight: 400,\n  },\n  list: {\n    display: 'flex',\n    flexDirection: 'column',\n    gap: 'var(--bb-multi-file-upload-gap, 8px)',\n  },\n  row: {\n    display: 'flex',\n    alignItems: 'center',\n    gap: '10px',\n    padding: '8px 12px',\n    border: '1px solid var(--bb-multi-file-upload-border, #E0D9CF)',\n    borderRadius: 'var(--bb-multi-file-upload-radius, 8px)',\n    background: 'var(--bb-multi-file-upload-row-background, #FFFFFF)',\n    boxSizing: 'border-box',\n    '&[data-status=\"failed\"]': {\n      borderColor: 'var(--bb-multi-file-upload-danger-border, #F4C7C3)',\n      background: 'var(--bb-multi-file-upload-danger-background, #FEF3F2)',\n    },\n  },\n  fileIcon: {\n    flexShrink: 0,\n    width: '18px',\n    height: '18px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  name: {\n    flex: 1,\n    minWidth: 0,\n    display: 'flex',\n    flexDirection: 'column',\n    gap: '4px',\n  },\n  fileName: {\n    fontWeight: 600,\n    fontSize: '14px',\n    overflowWrap: 'anywhere',\n  },\n  fileLink: {\n    fontWeight: 600,\n    fontSize: '14px',\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    overflowWrap: 'anywhere',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n  },\n  meta: {\n    fontSize: '12px',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    fontVariantNumeric: 'tabular-nums',\n  },\n  reason: {\n    fontSize: '12px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n  },\n  bar: {\n    height: '4px',\n    borderRadius: '2px',\n    background: 'var(--bb-multi-file-upload-track, #F0ECE6)',\n    overflow: 'hidden',\n  },\n  barFill: {\n    display: 'block',\n    height: '100%',\n    background: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    transition: 'width 150ms linear',\n    '@media (prefers-reduced-motion: reduce)': {\n      transition: 'none',\n    },\n  },\n  removeButton: {\n    flexShrink: 0,\n    minHeight: '30px',\n    padding: '0 4px',\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    font: 'inherit',\n    fontSize: '13px',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  textButton: {\n    flexShrink: 0,\n    minHeight: '30px',\n    padding: '0 4px',\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    font: 'inherit',\n    fontSize: '13px',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  iconButton: {\n    flexShrink: 0,\n    width: '30px',\n    height: '30px',\n    padding: 0,\n    border: 0,\n    borderRadius: '6px',\n    background: 'transparent',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    cursor: 'pointer',\n    display: 'inline-flex',\n    alignItems: 'center',\n    justifyContent: 'center',\n    '&:hover': {\n      background: 'var(--bb-multi-file-upload-track, #F0ECE6)',\n    },\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  crossIcon: {\n    width: '14px',\n    height: '14px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2.4,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  dropzone: {\n    display: 'flex',\n    flexWrap: 'wrap',\n    alignItems: 'center',\n    justifyContent: 'center',\n    gap: '8px',\n    minHeight: 'var(--bb-multi-file-upload-drop-height, 56px)',\n    padding: '8px 12px',\n    boxSizing: 'border-box',\n    border: '1.5px dashed var(--bb-multi-file-upload-drop-border, #8C95A3)',\n    borderRadius: 'var(--bb-multi-file-upload-radius, 8px)',\n    background: 'var(--bb-multi-file-upload-drop-background, #FBF9F6)',\n    color: 'var(--bb-multi-file-upload-muted, #5B6472)',\n    fontSize: '13px',\n    textAlign: 'center',\n    cursor: 'pointer',\n    '&:hover': {\n      background: 'var(--bb-multi-file-upload-drop-active-background, #F3EEE8)',\n    },\n    '&[data-disabled=\"true\"]': {\n      cursor: 'not-allowed',\n      background: 'var(--bb-multi-file-upload-drop-background, #FBF9F6)',\n    },\n    '&[data-active=\"true\"]': {\n      borderColor: 'var(--bb-multi-file-upload-primary, #3A475F)',\n      background: 'var(--bb-multi-file-upload-drop-active-background, #F3EEE8)',\n    },\n  },\n  uploadIcon: {\n    flexShrink: 0,\n    width: '18px',\n    height: '18px',\n    fill: 'none',\n    stroke: 'currentColor',\n    strokeWidth: 2,\n    strokeLinecap: 'round',\n    strokeLinejoin: 'round',\n  },\n  chooseButton: {\n    minHeight: '24px',\n    padding: 0,\n    border: 0,\n    background: 'transparent',\n    font: 'inherit',\n    fontWeight: 600,\n    color: 'var(--bb-multi-file-upload-primary, #3A475F)',\n    textDecoration: 'underline',\n    cursor: 'pointer',\n    '&:focus-visible': {\n      outline: '2px solid var(--bb-multi-file-upload-focus, #2E7D7A)',\n      outlineOffset: '2px',\n    },\n    '&:disabled': {\n      cursor: 'not-allowed',\n    },\n  },\n  hiddenInput: {\n    position: 'absolute',\n    width: '1px',\n    height: '1px',\n    padding: 0,\n    margin: '-1px',\n    overflow: 'hidden',\n    clip: 'rect(0, 0, 0, 0)',\n    whiteSpace: 'nowrap',\n    border: 0,\n    opacity: 0,\n    pointerEvents: 'none',\n  },\n  error: {\n    margin: '6px 0 0',\n    fontSize: '13px',\n    fontWeight: 500,\n    color: 'var(--bb-multi-file-upload-danger, #B42318)',\n  },\n  srOnly: {\n    position: 'absolute',\n    width: '1px',\n    height: '1px',\n    padding: 0,\n    margin: '-1px',\n    overflow: 'hidden',\n    clip: 'rect(0, 0, 0, 0)',\n    whiteSpace: 'nowrap',\n    border: 0,\n  },\n})",
+      "triggers": "[\"Change\"]",
+      "type": "INPUT_COMPONENT",
+      "optionDefinitions": [
+        {
+          "key": "visible",
+          "label": "Visible",
+          "type": "TOGGLE",
+          "value": true,
+          "configuration": {
+            "as": "VISIBILITY"
+          },
+          "index": 0
+        },
+        {
+          "key": "property",
+          "label": "Property",
+          "type": "SCHEMA_PROPERTY",
+          "value": "",
+          "configuration": {
+            "generatesSchemaProperty": true,
+            "showOnDrop": true,
+            "allowedKinds": [
+              "FILE_ARRAY",
+              "IMAGE_ARRAY"
+            ]
+          },
+          "index": 1
+        },
+        {
+          "key": "label",
+          "label": "Label",
+          "type": "VARIABLE",
+          "value": [
+            "Files"
+          ],
+          "configuration": {
+            "allowPropertyName": true
+          },
+          "index": 2
+        },
+        {
+          "key": "helperText",
+          "label": "Helper text",
+          "type": "VARIABLE",
+          "value": [
+            "(optional, several at once, max. 20 MB per file)"
+          ],
+          "configuration": {},
+          "index": 3
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "type": "STATIC_OR_VARIABLE",
+          "value": [
+            ""
+          ],
+          "configuration": {
+            "allowedKinds": [
+              "FILE_ARRAY",
+              "IMAGE_ARRAY"
+            ],
+            "condition": {
+              "type": "SHOW",
+              "option": "value",
+              "comparator": "EQ",
+              "value": "NEVER"
+            },
+            "isComponentState": true
+          },
+          "index": 4
+        },
+        {
+          "key": "disabled",
+          "label": "Disabled",
+          "type": "TOGGLE",
+          "value": false,
+          "configuration": {},
+          "index": 5
+        },
+        {
+          "key": "model",
+          "label": "Model",
+          "type": "MODEL",
+          "value": "",
+          "configuration": {},
+          "index": 6
+        },
+        {
+          "key": "assetProperty",
+          "label": "Asset property",
+          "type": "PROPERTY",
+          "value": "",
+          "configuration": {
+            "dependsOn": "model",
+            "allowedKinds": [
+              "FILE",
+              "IMAGE"
+            ],
+            "hasFileUpload": true
+          },
+          "index": 7
+        },
+        {
+          "key": "required",
+          "label": "Required",
+          "type": "TOGGLE",
+          "value": false,
+          "configuration": {},
+          "index": 8
+        },
+        {
+          "key": "allowedFileTypes",
+          "label": "Allowed file types",
+          "type": "VARIABLE",
+          "value": [
+            ""
+          ],
+          "configuration": {},
+          "index": 9
+        },
+        {
+          "key": "maxFiles",
+          "label": "Max files",
+          "type": "VARIABLE",
+          "value": [
+            ""
+          ],
+          "configuration": {},
+          "index": 10
+        },
+        {
+          "key": "maxFileSize",
+          "label": "Max file size (bytes)",
+          "type": "NUMBER",
+          "value": 20971520,
+          "configuration": {},
+          "index": 11
+        },
+        {
+          "key": "dropTitle",
+          "label": "Drop zone text",
+          "type": "VARIABLE",
+          "value": [
+            "Drag files here or"
+          ],
+          "configuration": {},
+          "index": 12
+        },
+        {
+          "key": "chooseText",
+          "label": "Choose button text",
+          "type": "VARIABLE",
+          "value": [
+            "choose files"
+          ],
+          "configuration": {},
+          "index": 13
+        },
+        {
+          "key": "uploadingText",
+          "label": "Uploading status",
+          "type": "VARIABLE",
+          "value": [
+            "Uploading… {percent}%"
+          ],
+          "configuration": {},
+          "index": 14
+        },
+        {
+          "key": "doneText",
+          "label": "Done status",
+          "type": "VARIABLE",
+          "value": [
+            "done"
+          ],
+          "configuration": {},
+          "index": 15
+        },
+        {
+          "key": "removeText",
+          "label": "Remove button text",
+          "type": "VARIABLE",
+          "value": [
+            "Remove"
+          ],
+          "configuration": {},
+          "index": 16
+        },
+        {
+          "key": "chooseOtherText",
+          "label": "Choose another file button text",
+          "type": "VARIABLE",
+          "value": [
+            "Choose another file"
+          ],
+          "configuration": {},
+          "index": 17
+        },
+        {
+          "key": "failedText",
+          "label": "Failed status",
+          "type": "VARIABLE",
+          "value": [
+            "Not uploaded: {reason}"
+          ],
+          "configuration": {},
+          "index": 18
+        },
+        {
+          "key": "tooLargeText",
+          "label": "Too large reason",
+          "type": "VARIABLE",
+          "value": [
+            "larger than {max} ({size})"
+          ],
+          "configuration": {},
+          "index": 19
+        },
+        {
+          "key": "wrongTypeText",
+          "label": "Wrong type reason",
+          "type": "VARIABLE",
+          "value": [
+            "this type of file is not allowed"
+          ],
+          "configuration": {},
+          "index": 20
+        },
+        {
+          "key": "tooManyText",
+          "label": "Too many files reason",
+          "type": "VARIABLE",
+          "value": [
+            "no more than {max} files"
+          ],
+          "configuration": {},
+          "index": 21
+        },
+        {
+          "key": "uploadFailedText",
+          "label": "Upload failed reason",
+          "type": "VARIABLE",
+          "value": [
+            "the upload failed, try again"
+          ],
+          "configuration": {},
+          "index": 22
+        },
+        {
+          "key": "valueRequiredMessage",
+          "label": "Value required message",
+          "type": "VARIABLE",
+          "value": [
+            "This field is required"
+          ],
+          "configuration": {},
+          "index": 23
+        },
+        {
+          "key": "waitForUploadMessage",
+          "label": "Still uploading message",
+          "type": "VARIABLE",
+          "value": [
+            "Wait for the upload to finish"
+          ],
+          "configuration": {},
+          "index": 24
+        },
+        {
+          "key": "stopText",
+          "label": "Stop upload button name",
+          "type": "VARIABLE",
+          "value": [
+            "Stop uploading {name}"
+          ],
+          "configuration": {},
+          "index": 25
+        },
+        {
+          "key": "dismissText",
+          "label": "Take away failed file button name",
+          "type": "VARIABLE",
+          "value": [
+            "Take {name} away"
+          ],
+          "configuration": {},
+          "index": 26
+        },
+        {
+          "key": "displayLogic",
+          "label": "Display logic",
+          "type": "DISPLAY_LOGIC",
+          "value": {},
+          "configuration": {},
+          "index": 27
+        }
+      ]
+    }
+  ]
+}

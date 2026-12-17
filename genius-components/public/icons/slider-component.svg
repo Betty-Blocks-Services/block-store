@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Slider component</title>
+    <g id="Slider-component" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="unfilled" fill="#E1E3EB" x="8" y="22.5" width="70" height="3" rx="1.5"></rect>
+        <rect id="filled" fill="#666D85" x="8" y="22.5" width="45" height="3" rx="1.5"></rect>
+        <circle id="outline" fill="#FFFFFF" cx="53" cy="24" r="8"></circle>
+        <circle id="knob" fill="#666D85" cx="53" cy="24" r="6"></circle>
+    </g>
+</svg>

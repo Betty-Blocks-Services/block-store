@@ -1,0 +1,4 @@
+[test]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["**/test-preload.ts", "src/store/**"]
+preload = ["./scripts/test-preload.ts"]

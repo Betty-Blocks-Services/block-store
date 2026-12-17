@@ -1,0 +1,375 @@
+[
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "runAction",
+    "label": "Run Action",
+    "description": "Runs an action",
+    "options": [
+      {
+        "meta": {
+          "type": "PageAction",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "pageAction",
+        "label": "Page action",
+        "info": "The page action that needs to be executed"
+      },
+      {
+        "meta": {
+          "type": "InputVariableMap",
+          "source": "pageAction"
+        },
+        "configuration": {
+          "dependsOn": [
+            {
+              "option": "pageAction",
+              "action": "CLEAR"
+            }
+          ]
+        },
+        "name": "input",
+        "label": "Input Variables",
+        "info": "The input variables passed to the page action"
+      },
+      {
+        "meta": {
+          "type": "ActionResponse",
+          "source": "pageAction"
+        },
+        "configuration": {
+          "dependsOn": [
+            {
+              "option": "pageAction",
+              "action": "CLEAR"
+            }
+          ]
+        },
+        "name": "response",
+        "label": "Variable returned from the action",
+        "info": "The variable returned from the action"
+      }
+    ],
+    "function": "(mutation, input) => mutation({ variables: { input } })",
+    "arguments": [
+      {
+        "type": "mutationFunction",
+        "option": "pageAction"
+      },
+      {
+        "type": "mutationVariables",
+        "option": "input"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "resetVariable",
+    "label": "Reset values",
+    "description": "Resets a page variable to its initial state",
+    "options": [
+      {
+        "meta": {
+          "type": "Component",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "variable",
+        "label": "Component",
+        "info": "The form component to reset to its initial state"
+      }
+    ],
+    "function": "(setter) => setter({})",
+    "arguments": [
+      {
+        "type": "variableSetter",
+        "option": "variable"
+      }
+    ]
+  },
+  {
+    "version": "2.0",
+    "type": "NATIVE",
+    "name": "redirect",
+    "label": "Redirect",
+    "description": "Redirect user to another page",
+    "options": [
+      {
+        "meta": {
+          "type": "Navigation",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "redirectTo",
+        "label": "Redirect to",
+        "info": "The page to redirect to"
+      }
+    ],
+    "function": "(navigation) => { const { linkType, pageUrl, url, openInNewTab } = navigation; const target = linkType === 'EXTERNAL' ? url : pageUrl; if (!target) { return; } const scheme = String(target).trim().toLowerCase(); if (scheme.startsWith('javascript:') || scheme.startsWith('data:')) { return; } if (openInNewTab) { window.open(target, '_blank', 'noopener,noreferrer'); return; } if (linkType === 'EXTERNAL') { window.location.assign(target); return; } history.push(target); }",
+    "arguments": [
+      {
+        "type": "navigation",
+        "option": "redirectTo"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "refetchPageVariable",
+    "label": "Refetch page variable",
+    "description": "Refetch a page variable",
+    "options": [
+      {
+        "meta": {
+          "type": "PageVariable",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "pageVariable",
+        "label": "Page variable",
+        "info": "The page variable to refetch"
+      }
+    ],
+    "function": "(refetch) => refetch()",
+    "arguments": [
+      {
+        "type": "pageVariable",
+        "option": "pageVariable"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "updateVariables",
+    "label": "Set values",
+    "description": "Sets one or more page variables or component state values to given values",
+    "options": [
+      {
+        "meta": {
+          "type": "VariableValueMap",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "variables",
+        "label": "Variables",
+        "info": "The (page) variables to set with their values"
+      }
+    ],
+    "function": "(assignments) => assignments.forEach(({ setter, value }) => setter(value))",
+    "arguments": [
+      {
+        "type": "variableSetterMap",
+        "option": "variables"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "loadNextPage",
+    "label": "Load next page",
+    "description": "Loads the next page of a collection page variable",
+    "options": [
+      {
+        "meta": {
+          "type": "CollectionVariable",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "collection",
+        "label": "Collection",
+        "info": "The collection page variable to load the next page for"
+      }
+    ],
+    "function": "(setPagination, metadata) => { if (metadata?.hasNextPage) { setPagination(prev => ({ ...prev, skip: prev.skip + prev.take })); } }",
+    "arguments": [
+      {
+        "type": "paginationSetter",
+        "option": "collection"
+      },
+      {
+        "type": "paginationMetadata",
+        "option": "collection"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "loadPreviousPage",
+    "label": "Load previous page",
+    "description": "Loads the previous page of a collection page variable",
+    "options": [
+      {
+        "meta": {
+          "type": "CollectionVariable",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "collection",
+        "label": "Collection",
+        "info": "The collection page variable to load the previous page for"
+      }
+    ],
+    "function": "(setPagination, metadata) => { if (metadata?.hasPreviousPage) { setPagination(prev => ({ ...prev, skip: Math.max(0, prev.skip - prev.take) })); } }",
+    "arguments": [
+      {
+        "type": "paginationSetter",
+        "option": "collection"
+      },
+      {
+        "type": "paginationMetadata",
+        "option": "collection"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "login",
+    "label": "Login",
+    "description": "Stores the access and refresh tokens in local storage",
+    "options": [
+      {
+        "meta": {
+          "type": "Value",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "accessToken",
+        "label": "Access Token",
+        "info": "The access token returned by the authenticate action"
+      },
+      {
+        "meta": {
+          "type": "Value"
+        },
+        "name": "refreshToken",
+        "label": "Refresh Token",
+        "info": "The refresh token returned by the authenticate action"
+      }
+    ],
+    "function": "(accessToken, refreshToken) => { if (accessToken != null) { localStorage.setItem('TOKEN', accessToken); } if (refreshToken != null) { localStorage.setItem('REFRESH_TOKEN', refreshToken); } const d = new Date(0); document.cookie = `betty_jwt=none; expires=${d.toUTCString()}; SameSite=Lax; path=/`; }",
+    "arguments": [
+      {
+        "type": "value",
+        "option": "accessToken"
+      },
+      {
+        "type": "value",
+        "option": "refreshToken"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "logout",
+    "label": "Logout",
+    "description": "Removes the access and refresh tokens and clears the session cookie",
+    "options": [],
+    "function": "() => { localStorage.removeItem('TOKEN'); localStorage.removeItem('REFRESH_TOKEN'); const d = new Date(0); document.cookie = `betty_jwt=none; expires=${d.toUTCString()}; SameSite=Lax; path=/`; }",
+    "arguments": []
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "setLanguage",
+    "label": "Set language",
+    "description": "Switches the application language without reloading the page",
+    "options": [
+      {
+        "meta": {
+          "type": "Value",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "locale",
+        "label": "Language code",
+        "info": "The language to switch to, for example en or nl"
+      },
+      {
+        "info": "this will be injected in the page via useTranslation",
+        "label": "",
+        "meta": {
+          "type": "Dependency",
+          "hidden": true
+        },
+        "name": "useTranslation-i18n"
+      }
+    ],
+    "function": "(i18n, locale) => { if (!i18n || typeof i18n.changeLanguage !== 'function') { console.warn('i18n cannot change language'); return; } const requested = typeof locale === 'string' ? locale.trim() : ''; if (!requested) { return; } const supported = i18n.options?.supportedLngs ?? []; if (supported.length && !supported.includes(requested)) { console.error(`SetLanguageInteraction locale \"${requested}\" is not one of the supported languages: ${supported.join(', ')};`); return; } i18n.changeLanguage(requested); }",
+    "arguments": [
+      {
+        "option": "useTranslation-i18n",
+        "type": "function"
+      },
+      {
+        "type": "value",
+        "option": "locale"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "type": "NATIVE",
+    "name": "toggleItemInCollection",
+    "label": "Toggle item in collection",
+    "description": "Adds an item to a custom collection page variable when it is absent, removes it when it is present",
+    "options": [
+      {
+        "meta": {
+          "type": "CollectionVariable",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "collection",
+        "label": "Custom collection",
+        "info": "The custom collection page variable (Text or Number) to toggle the item in",
+        "configuration": {
+          "allowedKinds": [
+            "INTEGER_ARRAY",
+            "STRING_ARRAY"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "source": "collection",
+          "type": "PageVariableProperty",
+          "validations": {
+            "required": true
+          }
+        },
+        "name": "item",
+        "label": "Item to toggle",
+        "info": "The value to add or remove depending on the type of the custom collection."
+      }
+    ],
+    "function": "(setCollection, item) => { if (item === null || item === undefined) { return; } setCollection(current => { const list = Array.isArray(current) ? current : []; const index = list.findIndex(entry => String(entry) === String(item)); return index === -1 ? [...list, item] : [...list.slice(0, index), ...list.slice(index + 1)]; }); }",
+    "arguments": [
+      {
+        "type": "variableSetter",
+        "option": "collection"
+      },
+      {
+        "type": "value",
+        "option": "item"
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Material-UI / Menu - Item</title>
+    <defs>
+        <path d="M0,1.39118135 C0,0.622853106 0.619541049,0 1.40055941,0 L47.5994406,0 C48.3729482,0 49,0.625200465 49,1.39118135 L49,15.6088187 C49,16.3771469 48.380459,17 47.5994406,17 L1.40055941,17 C0.627051807,17 0,16.3747995 0,15.6088187 L0,1.39118135 Z" id="path-1"></path>
+        <filter x="-1.0%" y="-2.9%" width="102.0%" height="111.8%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feComposite in="shadowOffsetOuter1" in2="SourceAlpha" operator="out" result="shadowOffsetOuter1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.68627451   0 0 0 0 0.709803922   0 0 0 0 0.784313725  0 0 0 1 0" type="matrix" in="shadowOffsetOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="Icon-/-Material-UI-/-Menu---Item" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Rectangle-18-Copy" transform="translate(18.500000, 15.500000)">
+            <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+            <path stroke="#AFB5C8" stroke-width="0.7" d="M47.5994406,0.35 C47.8895734,0.35 48.152294,0.467105608 48.3425492,0.656086932 C48.5322582,0.844525617 48.65,1.10457347 48.65,1.39118135 L48.65,1.39118135 L48.65,15.6088187 C48.65,15.8968171 48.5338147,16.1576093 48.3441158,16.3460379 C48.1545364,16.5343479 47.8918687,16.65 47.5994406,16.65 L47.5994406,16.65 L1.40055941,16.65 C1.11042663,16.65 0.84770604,16.5328944 0.657450779,16.3439131 C0.467741813,16.1554744 0.35,15.8954265 0.35,15.6088187 L0.35,15.6088187 L0.35,1.39118135 C0.35,1.10318288 0.466185309,0.842390722 0.655884152,0.653962091 C0.845463583,0.465652073 1.10813129,0.35 1.40055941,0.35 L1.40055941,0.35 Z" stroke-linejoin="square" fill="#FFFFFF" fill-rule="evenodd"></path>
+        </g>
+        <circle id="Oval" fill="#AFB5C8" cx="26.5" cy="24.5" r="1.5"></circle>
+        <rect id="Rectangle" fill="#AFB5C8" x="30" y="23.5" width="31" height="2" rx="1"></rect>
+    </g>
+</svg>

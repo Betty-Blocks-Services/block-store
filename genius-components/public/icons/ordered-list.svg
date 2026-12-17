@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/ordered_list</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/ordered_list" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group" transform="translate(23.000000, 8.000000)">
+            <rect id="Combined-Shape" stroke="#DADDE4" fill="#F7F8FA" x="9.5" y="4.5" width="31" height="3" rx="1.5"></rect>
+            <rect id="Combined-Shape" stroke="#DADDE4" fill="#F7F8FA" x="9.5" y="14.5" width="31" height="3" rx="1.5"></rect>
+            <rect id="Combined-Shape" stroke="#DADDE4" fill="#F7F8FA" x="9.5" y="24.5" width="31" height="3" rx="1.5"></rect>
+            <text id="1" font-family="Fustat-Bold, Fustat" font-size="8" font-weight="bold" fill="#666D85">
+                <tspan x="0" y="8">1</tspan>
+            </text>
+            <text id="2" font-family="Fustat-Bold, Fustat" font-size="8" font-weight="bold" fill="#666D85">
+                <tspan x="0" y="18.5">2</tspan>
+            </text>
+            <text id="3" font-family="Fustat-Bold, Fustat" font-size="8" font-weight="bold" fill="#666D85">
+                <tspan x="0" y="29">3</tspan>
+            </text>
+        </g>
+    </g>
+</svg>

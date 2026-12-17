@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" viewBox="0 0 86 48" xmlns="http://www.w3.org/2000/svg">
+<title>Icon / Material-UI / Switcher</title>
+<g fill-rule="evenodd" stroke="#D3D7DF">
+<g transform="translate(22 18)" fill="#AFB5C8">
+<rect x=".5" y=".5" width="41" height="11" rx="5.5"/>
+</g>
+<circle cx="55" cy="24" r="8.5" fill="#666D85"/>
+</g>
+</svg>

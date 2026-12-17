@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="86px" height="48px" viewBox="0 0 86 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>PB-Light/Component-icon/paragraph</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="PB-Light/Component-icon/paragraph" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-2" transform="translate(19.000000, 14.000000)">
+            <path d="M8.75,0 L6.25,0 L3.75,0 C1.67875,0 0,1.67875 0,3.75 C0,5.82125 1.71375,7.5 3.785,7.5 L3.785,20 L6.285,20 L6.285,2.5 L8.785,2.5 L8.785,20 L11.285,20 L11.285,0 L8.75,0 Z" id="paragraph" fill="#666D85"></path>
+            <path d="M17,3 L49,3 L49,6 L17,6 L17,3 Z M17,9 L49,9 L49,12 L17,12 L17,9 Z M17,15 L41.6153846,15 L41.6153846,18 L17,18 L17,15 Z" id="Combined-Shape" fill="#DADDE4"></path>
+        </g>
+    </g>
+</svg>
